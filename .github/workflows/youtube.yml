@@ -145,7 +145,7 @@ jobs:
           import sys
           from pathlib import Path
 
-          path = Path("output/mystery-short/quality.json")
+          path = Path("output/automotive-short/quality.json")
 
           if not path.exists():
               print("ERROR: quality.json was not generated.")
@@ -189,11 +189,11 @@ jobs:
 
       - name: Upload to YouTube through guarded adapter
         run: |
-          python -m src.guarded_youtube_upload output/mystery-short
+          python -m src.guarded_youtube_upload output/automotive-short
 
       - name: Record story only after confirmed upload
         run: |
-          python scripts/record_story_after_upload.py output/mystery-short
+          python scripts/record_story_after_upload.py output/automotive-short
 
       - name: Persist confirmed publication state
         if: always()
