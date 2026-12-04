@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "language": "fa",
+  "topic": "تعویض روغن و نگهداری خودرو",
+  "content_policy": "Evergreen educational topics; verify vehicle-specific specifications against the owner's manual.",
+  "stories": [
+    {
+      "id": "oil-interval",
+      "title": "هر چند وقت روغن موتور را عوض کنیم؟",
+      "beats": [
+        {
+          "text": "فاصله تعویض روغن برای همه خودروها یکسان نیست؛ عدد روی قوطی کافی نیست.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "اول دفترچه خودرو را ببین؛ سازنده برای موتور و شرایط رانندگی بازه مشخص کرده است.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "ترافیک سنگین، مسیرهای کوتاه و گردوغبار می‌توانند روغن را زودتر فرسوده کنند.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "اگر بیشتر در شهر و توقف‌حرکت رانندگی می‌کنی، شرایط سخت‌کارکرد را جدی بگیر.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "سطح روغن را هم مرتب بررسی کن؛ کم شدن روغن با موعد تعویض فرق دارد.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "بهترین برنامه، ترکیب توصیه سازنده، کیلومتر، زمان و شرایط واقعی رانندگی توست.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#تعویض_روغن",
+        "#سرویس_خودرو"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "oil-viscosity",
+      "title": "عدد 5W-30 روی روغن یعنی چه؟",
+      "beats": [
+        {
+          "text": "روی قوطی روغن دو عدد می‌بینی؛ مثل پنج دبلیو سی.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "عدد قبل از W رفتار روغن در سرما را نشان می‌دهد؛ عدد دوم در دمای کارکرد مهم است.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "این اعداد رتبه گرانروی‌اند، نه کیفیت یا میزان مرغوبیت روغن.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "روغن غلیظ‌تر همیشه محافظت بهتر نمی‌دهد؛ موتور برای گرانروی مشخصی طراحی شده است.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "درپوش موتور یا دفترچه خودرو را برای استاندارد و گرید مجاز بررسی کن.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "انتخاب درست یعنی گرید توصیه‌شده سازنده، نه صرفاً گران‌ترین روغن بازار.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#روغن_موتور",
+        "#گرانروی"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "oil-filter",
+      "title": "چرا فیلتر روغن را هم‌زمان عوض می‌کنیم؟",
+      "beats": [
+        {
+          "text": "تعویض روغن بدون توجه به فیلتر، سرویس را ناقص می‌کند.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "فیلتر ذرات و آلودگی‌های معلق را می‌گیرد تا دوباره در موتور نچرخند.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "با گذشت زمان، ظرفیت فیلتر پر می‌شود و جریان روغن می‌تواند محدود شود.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "فیلتر کهنه ممکن است آلودگی قبلی را در خود نگه دارد.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "فیلتر باید با مدل موتور سازگار باشد و درست نصب شود.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "هنگام سرویس، فیلتر مناسب و آب‌بندی صحیح را کنار روغن تازه بخواه.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#فیلتر_روغن",
+        "#سرویس_دوره‌ای"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "oil-warning",
+      "title": "چراغ روغن روشن شد؛ چه کار کنیم؟",
+      "beats": [
+        {
+          "text": "اگر چراغ قرمز روغن هنگام حرکت روشن شد، آن را هشدار جدی بدان.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "در محل امن توقف کن و موتور را خاموش کن؛ ادامه رانندگی ممکن است آسیب سنگین بزند.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "پس از چند دقیقه، سطح روغن را روی سطح صاف و طبق دفترچه بررسی کن.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "اگر روغن کم است، فقط روغن با مشخصات مناسب اضافه کن و نشتی را بررسی کن.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "اگر چراغ خاموش نشد، موتور را دوباره روشن نکن و کمک تخصصی بگیر.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "چراغ فشار روغن با یادآور سرویس فرق دارد؛ هر دو را اشتباه نگیر.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#چراغ_روغن",
+        "#ایمنی_خودرو"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "synthetic-oil",
+      "title": "روغن سنتتیک بهتر است یا معمولی؟",
+      "beats": [
+        {
+          "text": "سنتتیک بودن به‌تنهایی تضمین نمی‌کند هر روغنی برای هر موتوری مناسب باشد.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "روغن‌های سنتتیک معمولاً برای پایداری و عملکرد در بازه دمایی گسترده‌تر فرموله می‌شوند.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "اما استانداردهای عملکرد و تأییدیه سازنده از نام روی بطری مهم‌ترند.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "برخی موتورها به روغن با استاندارد خاص نیاز دارند؛ حتی اگر گران‌تر باشد.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "روغن نامناسب می‌تواند مصرف، رسوب یا سایش را بیشتر کند.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "دفترچه خودرو را ملاک بگذار و فقط روغن دارای مشخصات تأییدشده انتخاب کن.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#روغن_سنتتیک",
+        "#نگهداری_موتور"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "check-dipstick",
+      "title": "سطح روغن را درست چطور اندازه بگیریم؟",
+      "beats": [
+        {
+          "text": "برای اندازه‌گیری دقیق، خودرو را روی سطح صاف پارک کن.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "موتور را خاموش کن و طبق دفترچه چند دقیقه صبر کن تا روغن برگردد.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "گیج را بیرون بکش، با دستمال پاک کن و دوباره تا انتها جا بزن.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "بار دوم بیرون بیاور و سطح را بین علامت حداقل و حداکثر بخوان.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "اگر پایین‌تر از حداقل است، روغن مناسب را کم‌کم اضافه کن و دوباره بسنج.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "بیشتر ریختن هم خوب نیست؛ سطح باید در محدوده مجاز بماند.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#گیج_روغن",
+        "#چکاپ_خودرو"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "oil-color",
+      "title": "روغن سیاه یعنی حتماً باید عوض شود؟",
+      "beats": [
+        {
+          "text": "تیره شدن روغن به‌تنهایی معیار قطعی زمان تعویض نیست.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "روغن هنگام کار آلودگی‌ها را در خود نگه می‌دارد و ممکن است رنگش تغییر کند.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "بعضی روغن‌ها حتی زود پس از تعویض هم تیره می‌شوند؛ این لزوماً خرابی نیست.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "زمان تعویض را با دفترچه، کیلومتر، مدت استفاده و شرایط رانندگی بسنج.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "بوی سوختگی، ذرات غیرعادی یا تغییر سطح روغن نیاز به بررسی تخصصی دارد.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "به رنگ تنها اعتماد نکن؛ برنامه سرویس و نشانه‌های واقعی را کنار هم ببین.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#رنگ_روغن",
+        "#نکات_فنی"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "oil-leak",
+      "title": "چند قطره روغن زیر ماشین را جدی بگیریم؟",
+      "beats": [
+        {
+          "text": "لکه روغن زیر خودرو را نادیده نگیر؛ حتی نشتی کوچک ارزش بررسی دارد.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "اول مطمئن شو مایع واقعاً روغن موتور است، نه آب کولر یا مایع دیگر.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "محل نشتی می‌تواند از فیلتر، پیچ تخلیه، واشر یا آب‌بندها باشد.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "سطح روغن را بررسی کن و اگر افت سریع یا چراغ هشدار داری رانندگی نکن.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "پیچ تخلیه را بیش از حد سفت نکن؛ رزوه و کارتل ممکن است آسیب ببیند.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "نشتی را زود پیدا کن تا از کمبود روغن و هزینه تعمیر بزرگ جلوگیری شود.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#نشتی_روغن",
+        "#تعمیرگاه"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "short-trips",
+      "title": "چرا رانندگی کوتاه می‌تواند برای روغن سخت باشد؟",
+      "beats": [
+        {
+          "text": "روشن کردن موتور برای مسیرهای خیلی کوتاه همیشه آسان‌ترین شرایط کاری نیست.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "در مسیر کوتاه، روغن ممکن است به دمای پایدار کارکرد نرسد.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "رطوبت و سوخت رقیق‌شده می‌توانند فرصت کمتری برای تبخیر و خروج داشته باشند.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "توقف‌حرکت و استارت‌های مکرر هم فشار بیشتری به چرخه روانکاری وارد می‌کنند.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "اگر بیشتر مسیرهایت کوتاه است، برنامه شرایط سخت‌کارکرد دفترچه را بررسی کن.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "فاصله سرویس را با نوع استفاده تنظیم کن، نه فقط عدد عمومی اینترنت.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#رانندگی_شهری",
+        "#عمر_موتور"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "turbo-oil",
+      "title": "موتور توربو به چه روغنی نیاز دارد؟",
+      "beats": [
+        {
+          "text": "موتور توربوشارژ به روغنی نیاز دارد که دقیقاً با مشخصات سازنده هماهنگ باشد.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "توربو با سرعت و دمای بالا کار می‌کند و روانکاری درست اهمیت زیادی دارد.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "گرانروی به‌تنهایی کافی نیست؛ استاندارد عملکرد و تأییدیه موتور را هم بررسی کن.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "تعویض دیرهنگام یا روغن نامناسب می‌تواند رسوب و آسیب در مجموعه توربو ایجاد کند.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "پس از رانندگی پرفشار، روش خاموش کردن را طبق راهنمای خودرو انجام بده.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "برای موتور توربو حدس نزن؛ کد استاندارد دفترچه را دقیق تطبیق بده.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#موتور_توربو",
+        "#روغن_مناسب"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "oil-overfill",
+      "title": "اگر روغن موتور را بیش از حد بریزیم چه می‌شود؟",
+      "beats": [
+        {
+          "text": "بیشتر بودن روغن از خط حداکثر، نشانه سرویس بهتر نیست.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "سطح بیش از حد می‌تواند باعث کف کردن روغن یا تماس با قطعات چرخان شود.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "کف، توان روانکاری را کم می‌کند و فشار اضافی به آب‌بندها وارد می‌شود.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "بعد از تعویض، سطح را با روش درست و روی سطح صاف اندازه بگیر.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "اگر بیش از حد پر شده، مقدار اضافی باید اصولی تخلیه شود.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "همیشه بین دو علامت گیج بمان؛ نه پایین‌تر و نه بالاتر.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#سطح_روغن",
+        "#اشتباهات_سرویس"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "oil-disposal",
+      "title": "روغن سوخته را کجا بریزیم؟",
+      "beats": [
+        {
+          "text": "روغن کارکرده زباله معمولی نیست و نباید وارد خاک یا فاضلاب شود.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "روغن مصرف‌شده می‌تواند آب و خاک را آلوده کند و جمع‌آوری اصولی لازم دارد.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "آن را در ظرف دربسته و مقاوم نگه دار؛ با مایعات دیگر مخلوط نکن.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "فیلتر روغن هم روغن باقی‌مانده دارد و باید جداگانه تحویل شود.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "از تعمیرگاه یا مرکز جمع‌آوری مجاز درباره تحویل روغن کارکرده سؤال کن.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "سرویس درست فقط تعویض نیست؛ دفع مسئولانه روغن هم بخشی از کار است.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#روغن_سوخته",
+        "#محیط_زیست"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "oil-cap",
+      "title": "کف شیری‌رنگ زیر درپوش روغن یعنی چه؟",
+      "beats": [
+        {
+          "text": "رسوب کرم‌رنگ زیر درپوش روغن همیشه به معنی خرابی واشر سرسیلندر نیست.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "در هوای سرد و مسیرهای کوتاه، بخار آب می‌تواند زیر درپوش جمع شود.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "اما اگر روغن روی گیج هم شیری شده یا مایع خنک‌کننده کم می‌شود، بررسی لازم است.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "دود سفید مداوم، داغ کردن یا مخلوط شدن مایعات نشانه‌های مهم‌تری هستند.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "در صورت مشاهده چند علامت هم‌زمان، موتور را تحت فشار قرار نده.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "تشخیص قطعی با بررسی سیستم خنک‌کاری و روغن انجام می‌شود، نه فقط نگاه به درپوش.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#عیب_یابی",
+        "#واشر_سرسیلندر"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    },
+    {
+      "id": "service-record",
+      "title": "چرا ثبت تاریخ و کیلومتر تعویض روغن مهم است؟",
+      "beats": [
+        {
+          "text": "اگر تاریخ آخرین سرویس را یادت نمی‌ماند، دفترچه ثبت سرویس کمکت می‌کند.",
+          "visual": "photorealistic close-up of an automotive mechanic checking engine oil in a clean workshop, vertical 9:16, no text"
+        },
+        {
+          "text": "تاریخ، کیلومتر، نوع روغن و کد فیلتر را هر بار یادداشت کن.",
+          "visual": "macro shot of motor oil bottle and engine components, professional automotive service bay, vertical 9:16, no text"
+        },
+        {
+          "text": "این سابقه نشان می‌دهد سرویس بعدی بر اساس زمان یا کیلومتر چه موقع است.",
+          "visual": "mechanic hands inspecting oil filter and engine bay, realistic workshop lighting, vertical 9:16, no text"
+        },
+        {
+          "text": "ثبت منظم به تشخیص مصرف غیرعادی روغن هم کمک می‌کند.",
+          "visual": "modern passenger car on service lift, detailed engine maintenance scene, vertical 9:16, no text"
+        },
+        {
+          "text": "هنگام فروش خودرو، سوابق واقعی سرویس اعتماد خریدار را بیشتر می‌کند.",
+          "visual": "close-up automotive dipstick and clean engine bay, photorealistic, vertical 9:16, no text"
+        },
+        {
+          "text": "یک یادداشت ساده می‌تواند جلوی تعویض دیرهنگام و هزینه اضافه را بگیرد.",
+          "visual": "professional oil change service, technician working carefully, realistic, vertical 9:16, no text"
+        }
+      ],
+      "tags": [
+        "#سرویس_دوره‌ای",
+        "#تاریخچه_خودرو"
+      ],
+      "challenge": "برای سرویس بعدی، مشخصات دفترچه خودرویت را بررسی کن و این نکته را ذخیره کن."
+    }
+  ]
+}
