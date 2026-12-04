@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "output" / "mystery-short"
+OUT = ROOT / "output" / "automotive-short"
 REVIEW = ROOT / "review"
 BANK_ALERT_AT = 15
 
