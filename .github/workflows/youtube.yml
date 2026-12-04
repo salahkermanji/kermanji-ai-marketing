@@ -77,7 +77,7 @@ jobs:
       NABZ_RECORD_STORY: "0"
 
       # صدای مورد قبول برای انتشار
-      NABZ_REQUIRE_VOICE: "edge:fa-IR-FaridNeural"
+      NABZ_REQUIRE_VOICE: "edge"
 
       NABZ_VOICE_CHECK_TRIES: "1"
 
