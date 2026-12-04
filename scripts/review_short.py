@@ -2,7 +2,7 @@
 
 Writes review/contact-sheet.jpg, review/transcript.txt, review/metrics.json and
 review/review.md. Uses the ffmpeg binary bundled with imageio-ffmpeg (no system
-ffprobe needed). It also reports how many mystery stories are left in the bank
+ffprobe needed). It also reports how many automotive topics are left in the bank
 and raises a workflow warning when 15 or fewer remain.
 It NEVER fails the workflow: any error is reported and the script exits 0, so
 the YouTube upload step always runs.
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output" / "automotive-short"
 REVIEW = ROOT / "review"
-BANK_ALERT_AT = 15
+BANK_ALERT_AT = 3
 
 
 def ffmpeg_exe() -> str:
@@ -93,7 +93,7 @@ def contact_sheet(paths: list[Path]) -> None:
 
 
 def bank_status() -> dict:
-    """How many unpublished mystery stories are left in the effective bank."""
+    """How many unpublished automotive topics are left in the effective bank."""
     from src import mystery_short
     loaded = mystery_short.load_bank()
     ids = [str(s["id"]) for s in loaded]
@@ -114,7 +114,7 @@ def report_bank() -> str:
     line = f"Story bank: {b['remaining']} of {b['total']} stories left (next: {', '.join(b['next'])})"
     print("review: " + line)
     if b["low"]:
-        print(f"::warning title=Story bank low::Only {b['remaining']} mystery stories left. Add a new batch to the effective bank.")
+        print(f"::warning title=Story bank low::Only {b['remaining']} automotive topics left. Add a new batch to the effective bank.")
         line = "LOW: " + line
     return line
 
