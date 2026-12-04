@@ -43,7 +43,8 @@ def repeat_check(bank_ids, state, forced=""):
 def forced_story():
     try:
         payload = json.loads(Path(os.getenv("GITHUB_EVENT_PATH", "")).read_text(encoding="utf-8"))
-        inputs = payload.get("inputs") or {}\n        return str(inputs.get("content_id") or inputs.get("story_id") or "").strip()
+        inputs = payload.get("inputs") or {}
+        return str(inputs.get("content_id") or inputs.get("story_id") or "").strip()
     except Exception:
         return ""
 
