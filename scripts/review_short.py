@@ -94,8 +94,8 @@ def contact_sheet(paths: list[Path]) -> None:
 
 def bank_status() -> dict:
     """How many unpublished mystery stories are left in the effective bank."""
-    from src.effective_bank import stories
-    loaded = stories()
+    from src import mystery_short
+    loaded = mystery_short.load_bank()
     ids = [str(s["id"]) for s in loaded]
     pub_path = ROOT / "content" / "published.json"
     done = set()
