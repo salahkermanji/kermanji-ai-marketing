@@ -37,7 +37,8 @@ def repeat_check(bank_ids, state, forced=""):
         if forced in used:
             return f"story '{forced}' was already published; not repeating it"
         return ""
-    # The bank is permanent; pick_story rotates from the oldest item after a full cycle.\n    return ""
+    # The bank is permanent; pick_story rotates from the oldest item after a full cycle.
+    return ""
 
 
 def forced_story():
