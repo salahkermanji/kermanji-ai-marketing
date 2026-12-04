@@ -37,15 +37,13 @@ def repeat_check(bank_ids, state, forced=""):
         if forced in used:
             return f"story '{forced}' was already published; not repeating it"
         return ""
-    if bank_ids and not [s for s in bank_ids if s not in used]:
-        return "every story in the effective bank is already published; add new stories (no repeats)"
-    return ""
+    # The bank is permanent; pick_story rotates from the oldest item after a full cycle.\n    return ""
 
 
 def forced_story():
     try:
         payload = json.loads(Path(os.getenv("GITHUB_EVENT_PATH", "")).read_text(encoding="utf-8"))
-        return str((payload.get("inputs") or {}).get("story_id") or "").strip()
+        inputs = payload.get("inputs") or {}\n        return str(inputs.get("content_id") or inputs.get("story_id") or "").strip()
     except Exception:
         return ""
 
