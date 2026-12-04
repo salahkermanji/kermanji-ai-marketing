@@ -1,4 +1,4 @@
-"""NABZ Mysteries: vertical YouTube Shorts (1080x1920, ~30 s).
+"""Kermanji Auto Care: Persian vertical automotive-care Shorts (1080x1920, ~30 s).
 
 Pipeline: curated script -> AI images (Pollinations FLUX, Hugging Face fallback)
 -> deep native-English narration (Gemini TTS, then free Kokoro, then Edge TTS) with word timings -> procedural dark ambient music with
@@ -887,7 +887,10 @@ def render_badge(text: str, path: Path) -> None:
     img = Image.new("RGBA", (tw + pad_x * 2, 46 + pad_y * 2 + 6), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([0, 0, img.width - 1, img.height - 1], radius=18, fill=(200, 16, 32, 235))
-    d.text((pad_x, pad_y - 2), text, font=f, fill=(255, 255, 255, 255), direction="rtl")
+    try:
+        d.text((pad_x, pad_y - 2), text, font=f, fill=(255, 255, 255, 255), direction="rtl")
+    except (TypeError, ValueError):
+        d.text((pad_x, pad_y - 2), text, font=f, fill=(255, 255, 255, 255))
     img.save(path)
 
 
