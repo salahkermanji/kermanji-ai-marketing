@@ -28,7 +28,7 @@ def duplicate(s,used):
  n=norm(s); h=fp(s)
  for row in used:
   if row.get("fingerprint")==h:return True
-  old=norm(row.get("text",""))
+  old=norm(row.get("source_text") or row.get("text",""))
   if old and SequenceMatcher(None,n,old).ratio()>=0.84:return True
  return False
 def choose_category(used):
@@ -83,6 +83,7 @@ def generate(day=None,count=1,commit=True):
   selected=None
   for seed in options:
    x=dict(seed)
+   if any(row.get("topic_id")==seed["id"] for row in used):continue
    if not duplicate(candidate_text(x),used):selected=x;break
   if selected is None:
    # Generate new topics on demand after seed exhaustion; API outage is a safe pause, never publish duplicates.
@@ -91,7 +92,7 @@ def generate(day=None,count=1,commit=True):
    if duplicate(candidate_text(selected),used):raise RuntimeError("Generated topic failed semantic duplicate check; retry on next run.")
   item=make_item(selected,day,seq); results.append(item)
   combined="\n".join(item["beats"])+"\n"+item["caption"]
-  used.append({"id":item["id"],"topic_id":selected["id"],"category":cat,"date":day.isoformat(),"fingerprint":fp(combined),"text":combined})
+  used.append({"id":item["id"],"topic_id":selected["id"],"category":cat,"date":day.isoformat(),"fingerprint":fp(combined),"text":combined,"source_text":candidate_text(selected)})
  if commit:
   a.update(schema_version=1,used=used,updated_at=datetime.now(timezone.utc).isoformat())
   ARCHIVE.parent.mkdir(parents=True,exist_ok=True); ARCHIVE.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
