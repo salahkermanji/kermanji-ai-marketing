@@ -57,13 +57,19 @@ def gemini_topic(category,seed):
    if attempt==2:raise
    time.sleep(2**attempt)
 def make_item(topic,day,seq):
- beats=[topic["hook"],topic["explain"],topic["symptom"],topic["action"],topic["caution"],"جمع‌بندی: مشخصات و برنامه سرویس را با دفترچه سازنده خودروی خود تطبیق بده."]
+ hook=topic.get("hook") or f"یک نکته مهم درباره {topic['title']} وجود دارد که در انتخاب و سرویس خودرو نباید نادیده بگیری."
+ explain=topic.get("explain") or "مشخصات قطعه و سیال به طراحی خودرو و الزامات سازنده وابسته است."
+ symptom=topic.get("symptom") or "انتخاب نامتناسب ممکن است باعث عملکرد نامطلوب یا هزینه تعمیر شود."
+ action=topic.get("action") or "کد قطعه و مشخصات لازم را در دفترچه یا منبع رسمی سازنده بررسی کن."
+ caution=topic.get("caution") or "برای نتیجه‌گیری درباره یک خودرو، مدل، سال و کد موتور باید مشخص باشد."
+ question=topic.get("question") or "تا حالا این مورد را در سرویس خودرو بررسی کرده‌ای؟"
+ beats=[hook,explain,symptom,action,caution,"جمع‌بندی: مشخصات و برنامه سرویس را با دفترچه سازنده خودروی خود تطبیق بده."]
  tags=["#KermanjiAutoCare","#AutoService_Kermanji","#نگهداری_خودرو"]
  if topic["category"]=="روغن موتور":tags += ["#روغن_موتور","#سرویس_خودرو"]
  elif topic["category"]=="سوخت و فیلترها":tags += ["#فیلتر_خودرو","#سیستم_سوخت"]
  else:tags += ["#آموزش_خودرو"]
- caption=topic["title"]+"\n\n"+topic["explain"]+" "+topic["action"]+"\n\nتوصیه مدل‌محور فقط با دفترچه و مشخصات دقیق خودرو معتبر است.\n\n"+" ".join(tags)
- story={"title":topic["title"],"frame_1":"سؤال امروز: "+topic["question"],"frame_2":"نکته: "+topic["action"],"frame_3":"برای توضیح کامل، ریلز امروز را ببین.","handle":"@AutoService_Kermanji"}
+ caption=topic["title"]+"\n\n"+explain+" "+action+"\n\nتوصیه مدل‌محور فقط با دفترچه و مشخصات دقیق خودرو معتبر است.\n\n"+" ".join(tags)
+ story={"title":topic["title"],"frame_1":"سؤال امروز: "+question,"frame_2":"نکته: "+topic["action"],"frame_3":"برای توضیح کامل، ریلز امروز را ببین.","handle":"@AutoService_Kermanji"}
  return {"id":f"auto-{day.isoformat()}-{topic['id']}-{seq}","date":day.isoformat(),"brand":"Kermanji Auto Care","handle":"@AutoService_Kermanji","category":topic["category"],"topic_id":topic["id"],"title":topic["title"],"beats":beats,"caption":caption,"hashtags":tags,"story":story,"watermark":"@AutoService_Kermanji","logo_text":"Kermanji Auto Care","technical_review":"Model/year/engine-specific claims require OEM manual or official bulletin and a review date."}
 def generate(day=None,count=1,commit=True):
  day=day or date.today()
