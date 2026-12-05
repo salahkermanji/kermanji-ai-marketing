@@ -930,18 +930,22 @@ def render_hook_title(title: str, path: Path) -> None:
     img.save(path)
 
 def render_watermark(path: Path) -> None:
-    """Small premium brand mark; the box is sized to the text so it is never clipped."""
-    f = font(34)
-    text = "KERMANJI AUTO CARE"
-    tw = int(ImageDraw.Draw(Image.new("RGBA", (10, 10))).textlength(text, font=f))
-    w = 74 + tw + 22
-    img = Image.new("RGBA", (w, 72), (0, 0, 0, 0))
+    """Kermanji Auto Care brand lockup, rendered into every finished vertical video."""
+    title_font = font(25)
+    handle_font = font(22)
+    title = "KERMANJI AUTO CARE"
+    handle = "@AutoService_Kermanji"
+    measure = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    tw = max(measure.textlength(title, font=title_font), measure.textlength(handle, font=handle_font))
+    w = int(tw + 92)
+    img = Image.new("RGBA", (w, 104), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, w - 1, 71], radius=20, fill=(8, 8, 8, 150),
-                        outline=(205, 155, 58, 180), width=2)
-    d.ellipse([14, 14, 58, 58], fill=(190, 25, 35, 230), outline=(255, 215, 130, 220), width=2)
-    d.text((36, 36), "?", font=font(31), fill=(255, 235, 180, 255), anchor="mm")
-    d.text((74, 36), text, font=f, fill=(246, 220, 160, 235), anchor="lm")
+    d.rounded_rectangle([0, 0, w - 1, 103], radius=22, fill=(8, 16, 24, 178),
+                        outline=(194, 151, 82, 220), width=2)
+    d.rounded_rectangle([13, 17, 66, 87], radius=14, fill=(194, 151, 82, 245))
+    d.text((39, 51), "K", font=font(36), fill=(12, 24, 34, 255), anchor="mm")
+    d.text((78, 28), title, font=title_font, fill=(255, 255, 255, 245), anchor="lm")
+    d.text((78, 69), handle, font=handle_font, fill=(232, 205, 157, 255), anchor="lm")
     img.save(path)
 
 
