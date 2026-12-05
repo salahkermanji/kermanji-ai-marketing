@@ -1,8 +1,8 @@
-name: Automotive video engine tests
+name: Automotive content engine tests
 
 on:
   push:
-    branches: [main, feature/instagram-autoservice]
+    branches: [feature/instagram-autoservice]
   pull_request:
     branches: [main]
 
