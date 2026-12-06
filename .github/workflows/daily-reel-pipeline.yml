@@ -1,15 +1,26 @@
 name: Kermanji Auto Care — Daily Reel + Stories to Buffer (automatic)
 
 # همه‌روزه ساعت ۰۹:۰۰ تهران: رندر ریلز + چهار کارت استوری، انتشار رسانه در ریپو
-# و زمان‌بندی در بافر — بدون هیچ کار دستی. اجرای دوم ساعت ۱۰:۳۰ تهران فقط
-# در صورتی انجام می‌شود که اجرای اول این تاریخ را کامل نکرده باشد (تلاش دوباره).
-# حالت cards فقط کارت‌های استوری را بازسازی می‌کند و به بافر دست نمی‌زند.
+# و زمان‌بندی در بافر — بدون هیچ کار دستی. تلاش‌های دوبارهٔ ۱۰:۳۰ و ۱۲:۳۰ تهران
+# فقط وقتی اجرا می‌شوند که اجرای قبلی همین تاریخ را کامل نکرده باشد؛ سهمیهٔ
+# روزانهٔ Gemini ساعت ۰۰:۰۰ وقت پاسیفیک (۰۸:۰۰ UTC) از نو پر می‌شود، پس تلاش
+# ۱۲:۳۰ تهران معمولاً اولین شانسی است که صدا در دسترس است.
+#
+# حالت‌ها:
+#   full  = رندر کامل + زمان‌بندی در بافر (پیش‌فرض)
+#   cards = فقط بازسازی کارت‌های استوری
+#   voice = رندر کامل با صدای اصلاح‌شده و بازنویسی رسانه، بدون دست‌زدن به بافر
+#
+# ضدتکرار: هر پست بافر بلافاصله در دفتر media/scheduled/<date>-buffer.json
+# ثبت می‌شود و پستی که ثبت شده دوباره فرستاده نمی‌شود؛ بنابراین شکست یک
+# استوری باعث ساخت ریلز تکراری نمی‌شود (باگ ۲۰۲۶-۱۲-۰۶).
 # ساعت ایران = UTC+3:30
 
 on:
   schedule:
     - cron: "30 5 * * *"   # 09:00 تهران
-    - cron: "0 7 * * *"    # 10:30 تهران — تلاش دوباره اگر اجرای اول ناکام مانده باشد
+    - cron: "0 7 * * *"    # 10:30 تهران — تلاش دوباره
+    - cron: "0 9 * * *"    # 12:30 تهران — بعد از بازنشانی سهمیهٔ Gemini
   workflow_dispatch:
     inputs:
       date:
@@ -17,10 +28,10 @@ on:
         required: false
         type: string
       mode:
-        description: "full = رندر و زمان‌بندی در بافر؛ cards = فقط بازسازی کارت‌های استوری"
+        description: "full = رندر و زمان‌بندی در بافر؛ cards = فقط کارت‌های استوری؛ voice = رندر مجدد با صدای Gemini بدون ارسال به بافر"
         required: false
         type: choice
-        options: ["full", "cards"]
+        options: ["full", "cards", "voice"]
         default: "full"
       force:
         description: "Run again even if this date is already scheduled"
@@ -86,16 +97,35 @@ jobs:
       - name: Resolve date and check idempotency
         id: gate
         run: |
+          MODE="${{ inputs.mode }}"
+          if [ -z "$MODE" ]; then MODE="full"; fi
           DAY="${{ inputs.date }}"
           if [ -z "$DAY" ]; then DAY="$(TZ=Asia/Tehran date +%F)"; fi
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
-          if [ -f "media/scheduled/$DAY.txt" ] && [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.mode }}" != "cards" ]; then
+          SCHEDULED="no"
+          if [ -f "media/scheduled/$DAY.txt" ]; then SCHEDULED="yes"; fi
+          if [ -f "media/scheduled/$DAY-buffer.json" ] && grep -q "\"$DAY:reel\"" "media/scheduled/$DAY-buffer.json"; then
+            SCHEDULED="yes"
+          fi
+          # اگر روزی زمان‌بندی شده اما ریلزش با تأیید صدای Gemini ثبت نشده باشد
+          # (مثل ویدیوهای ساخته‌شده با موتور edge) خودکار دوباره رندر می‌شود،
+          # بدون ارسال دوباره به بافر؛ بافر رسانه را هنگام انتشار دانلود می‌کند.
+          if [ "$SCHEDULED" = "yes" ] && [ "$MODE" = "full" ] && [ ! -f "media/reels/$DAY.voice" ]; then
+            MODE="voice"
+            echo "صدای Gemini برای $DAY تأیید نشده؛ رندر مجدد با صدای درست (بدون ارسال دوباره به بافر)."
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          if [ "$SCHEDULED" = "yes" ] && [ "$MODE" = "full" ] && [ "${{ inputs.force }}" != "true" ]; then
             echo "done=yes" >> "$GITHUB_OUTPUT"
             echo "این تاریخ قبلاً کامل زمان‌بندی شده است ($DAY) — کاری لازم نیست."
           else
             echo "done=no" >> "$GITHUB_OUTPUT"
-            echo "در حال انجام برای $DAY"
+            echo "در حال انجام برای $DAY (حالت: $MODE)"
           fi
+
+      - name: Preflight the Gemini Persian voice
+        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.mode != 'cards'
+        run: python -m src.automotive_reel --voice-check
 
       - name: Restore TTS cache
         if: steps.gate.outputs.done == 'no'
@@ -107,20 +137,20 @@ jobs:
             kermanji-tts-${{ runner.os }}-
 
       - name: Render four story cards
-        if: steps.gate.outputs.done == 'no'
+        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.mode != 'voice'
         run: |
           set -o pipefail
           python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --story-cards 2>&1 | tee /tmp/story-cards.log | tail -20
 
       - name: Render the Reel (quality gated)
-        if: steps.gate.outputs.done == 'no' && inputs.mode != 'cards'
+        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.mode != 'cards'
         id: render
         run: |
           set -o pipefail
           python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --render 2>&1 | tee /tmp/render.log | tail -80
 
       - name: Save render diagnostics
-        if: always() && steps.gate.outputs.done == 'no' && inputs.mode != 'cards'
+        if: always() && steps.gate.outputs.done == 'no' && steps.gate.outputs.mode != 'cards'
         run: |
           DAY="${{ steps.gate.outputs.day }}"
           mkdir -p media/diagnostics
@@ -145,11 +175,17 @@ jobs:
           DAY="${{ steps.gate.outputs.day }}"
           mkdir -p media/reels media/stories
           if [ -f output/automotive-short/final_short.mp4 ]; then
-            cp output/automotive-short/final_short.mp4 "media/reels/$DAY.mp4"
+            if [ -f "media/reels/$DAY.mp4" ] && [ "${{ steps.gate.outputs.mode }}" != "voice" ] && [ "${{ inputs.force }}" != "true" ]; then
+              echo "::warning::ریلز $DAY از قبل در ریپو هست؛ بازنویسی نشد."
+            else
+              cp output/automotive-short/final_short.mp4 "media/reels/$DAY.mp4"
+              # تأیید صدای Gemini؛ اگر این فایل نباشد اجرای بعدی دوباره رندر می‌کند.
+              printf 'gemini\n' > "media/reels/$DAY.voice"
+            fi
           else
             echo "::warning::ویدیویی ساخته نشد؛ فقط کارت‌های استوری کامیت می‌شوند."
           fi
-          if compgen -G "output/automotive-short/stories/$DAY-*.jpg" > /dev/null; then
+          if compgen -G "output/automotive-short/stories/$DAY-*.jpg" > /dev/null && [ "${{ steps.gate.outputs.mode }}" != "voice" ]; then
             cp output/automotive-short/stories/$DAY-*.jpg media/stories/
           fi
           ls -la media/reels media/stories | head -20
@@ -162,7 +198,7 @@ jobs:
           git push origin HEAD:main
 
       - name: Schedule in Buffer (Reel + stories)
-        if: steps.gate.outputs.done == 'no' && inputs.mode != 'cards'
+        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.mode == 'full'
         env:
           MEDIA_BASE: ${{ vars.BUFFER_MEDIA_BASE }}
         run: |
@@ -177,23 +213,60 @@ jobs:
           fi
           sleep 10
           curl -sI "$MEDIA_BASE/reels/$DAY.mp4" | head -3
+          set +e
           if [ -f "media/stories/$DAY-4.jpg" ]; then
-            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" --push
+            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" --push 2>&1 | tee /tmp/buffer.log
           else
             echo "چهار کارت استوری کامل نیست؛ فقط ریلز زمان‌بندی می‌شود."
-            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" --no-stories --push
+            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" --no-stories --push 2>&1 | tee /tmp/buffer.log
           fi
+          STATUS=${PIPESTATUS[0]}
+          mkdir -p media/diagnostics
+          {
+            echo
+            echo "--- buffer ---"
+            tail -40 /tmp/buffer.log 2>/dev/null
+          } >> "media/diagnostics/$DAY-render.log"
+          exit "$STATUS"
 
-      - name: Mark the date as scheduled
-        if: success() && steps.gate.outputs.done == 'no' && inputs.mode != 'cards'
+      - name: Commit the Buffer ledger
+        if: always() && steps.gate.outputs.done == 'no' && steps.gate.outputs.mode == 'full'
         run: |
           DAY="${{ steps.gate.outputs.day }}"
+          git add -f media/scheduled 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "دفتر ثبت بافر تغییر نکرد"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: buffer ledger for $DAY [skip ci]" || exit 0
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "::warning::دفتر بافر کامیت نشد؛ اجرای بعدی ممکن است پست‌های جامانده را دوباره بسازد."
+
+      - name: Mark the date as scheduled
+        if: always() && steps.gate.outputs.done == 'no' && steps.gate.outputs.mode == 'full'
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          LEDGER="media/scheduled/$DAY-buffer.json"
           mkdir -p media/scheduled
+          if [ ! -f "$LEDGER" ] || ! grep -q "\"$DAY:reel\"" "$LEDGER"; then
+            echo "::warning::ریلز $DAY در بافر ثبت نشد؛ نشانگر نوشته نشد تا اجرای بعدی دوباره تلاش کند."
+            exit 0
+          fi
           printf 'scheduled %s\n' "$DAY" > "media/scheduled/$DAY.txt"
           git add -f "media/scheduled/$DAY.txt"
           git commit -m "chore: mark $DAY as scheduled [skip ci]" || exit 0
-          git pull --rebase --autostash origin main || true
-          git push origin HEAD:main || true
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "::warning::نشانگر زمان‌بندی کامیت نشد."
 
       - name: Upload review media
         if: always()
@@ -216,8 +289,9 @@ jobs:
           {
             echo "### Kermanji Auto Care — $DAY"
             echo ""
-            echo "- حالت: ${{ inputs.mode || 'full' }}"
+            echo "- حالت: ${{ steps.gate.outputs.mode }}"
             echo "- رندر: ${{ steps.render.outcome }}"
             echo "- استوری: $(ls media/stories/$DAY-*.jpg 2>/dev/null | wc -l) کارت"
             echo "- وضعیت زمان‌بندی: $( [ -f \"media/scheduled/$DAY.txt\" ] && echo 'در بافر ثبت شد' || echo 'ثبت نشد' )"
+            echo "- پست‌های ثبت‌شده در بافر: $(python -m src.buffer_schedule --days 1 --start \"$DAY\" --check-day && echo 'همه' || echo 'ناقص')"
           } >> "$GITHUB_STEP_SUMMARY"
