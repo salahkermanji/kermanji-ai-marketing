@@ -3,7 +3,14 @@ from datetime import date, timedelta
 
 from src import automotive_content_bank as bank
 from src import automotive_content_engine as engine
-from src.automotive_daily_pack import build_pack, gregorian_to_jalali, render_markdown
+from src.automotive_daily_pack import (
+    build_pack,
+    gregorian_to_jalali,
+    render_markdown,
+    render_schedule_csv,
+    render_schedule_ics,
+    schedule_rows,
+)
 
 
 class LibraryTests(unittest.TestCase):
@@ -123,6 +130,30 @@ class DailyPackTests(unittest.TestCase):
     def test_jalali_conversion(self):
         self.assertEqual(gregorian_to_jalali(date(2026, 3, 21)), (1405, 1, 1))
         self.assertEqual(gregorian_to_jalali(date(2026, 12, 6)), (1405, 9, 15))
+
+    def test_schedule_rows_put_one_reel_per_day(self):
+        packs = [build_pack(date(2026, 12, 6) + timedelta(days=offset)) for offset in range(3)]
+        rows = [row for pack in packs for row in schedule_rows(pack)]
+        self.assertEqual(len(rows), 15)  # هر روز یک ریلز و چهار استوری
+        reels = [row for row in rows if row["kind"] == "reel"]
+        self.assertEqual([row["time"] for row in reels], ["20:30"] * 3)
+        stories = [row["time"] for row in rows if row["kind"] == "story"]
+        self.assertEqual(set(stories), {"12:45", "21:00", "21:45"})
+
+    def test_schedule_csv_is_excel_safe(self):
+        text = render_schedule_csv([build_pack(date(2026, 12, 6))])
+        self.assertTrue(text.startswith("\ufeff"), "CSV باید BOM داشته باشد")
+        self.assertEqual(text.count("\r\n"), 6)  # سرستون + یک ریلز + چهار استوری
+        self.assertIn("time_tehran", text)
+
+    def test_schedule_ics_uses_tehran_time_in_utc(self):
+        ics = render_schedule_ics([build_pack(date(2026, 12, 6))])
+        self.assertEqual(ics.count("BEGIN:VEVENT"), 5)
+        self.assertIn("DTSTART:20261206T170000Z", ics)  # ۲۰:۳۰ تهران
+        self.assertIn("DTSTART:20261206T091500Z", ics)  # ۱۲:۴۵ تهران
+        self.assertIn("DTSTART:20261206T181500Z", ics)  # ۲۱:۴۵ تهران
+        self.assertIn("BEGIN:VALARM", ics)
+        self.assertTrue(ics.rstrip().endswith("END:VCALENDAR"))
 
 
 if __name__ == "__main__":
