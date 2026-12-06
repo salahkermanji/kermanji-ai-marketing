@@ -15,6 +15,16 @@ from src import mystery_short as renderer
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _unavailable_azure_fa(*_args, **_kwargs):
+    raise RuntimeError("engine azure-fa در این نسخه فعال نیست")
+
+
+# نسخهٔ فعلی رندرر نام موتور azure-fa را در نگاشت صداهایش دارد ولی تابع آن را
+# تعریف نکرده است؛ بدون این مقدار، ساختن نگاشت پیش از هر رندری NameError می‌دهد.
+if not hasattr(renderer, "_azure_fa_synth"):
+    renderer._azure_fa_synth = _unavailable_azure_fa
+
+
 def to_renderer_story(item: dict) -> dict:
     """Adapt the content engine schema to the existing vertical-video renderer."""
     raw_beats = item.get("beats") or []
