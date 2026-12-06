@@ -56,6 +56,10 @@ jobs:
           assert len({x["id"] for x in seeds}) == len(seeds), "duplicate topic IDs"
           print(f"Validated {len(seeds)} unique Persian automotive topics")
           PY
+      - name: Validate year-long content bank
+        run: python -m src.automotive_content_bank --check
+      - name: Build a content pack (dry run)
+        run: python -m src.automotive_daily_pack --date 2026-12-06 --write
       - name: Run automotive engine dry-run
         run: python -m src.automotive_content_engine --dry-run --count 1
       - name: Run offline regression tests
