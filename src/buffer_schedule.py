@@ -70,6 +70,7 @@ def build_posts(
     story_pattern: str = "stories/{date}-{frame}.jpg",
     channel_id: str = "CHANNEL_ID",
     share_to_feed: bool = True,
+    include_stories: bool = True,
 ) -> list[dict]:
     """payload آمادهٔ createPost برای هر ریلز و هر فریم استوری."""
     base = media_base or PLACEHOLDER_BASE
@@ -79,6 +80,8 @@ def build_posts(
         day = date.fromisoformat(pack["date"])
         frame_number = 0
         for row in schedule_rows(pack):
+            if row["kind"] != "reel" and not include_stories:
+                continue
             if row["kind"] == "reel":
                 url = _asset_url(base, reel_pattern, date=pack["date"])
                 assets = [
@@ -230,6 +233,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--story-pattern", default="stories/{date}-{frame}.jpg")
     parser.add_argument("--channel-id", default=os.environ.get("BUFFER_CHANNEL_ID", "CHANNEL_ID"))
     parser.add_argument("--no-share-to-feed", action="store_true", help="ریلز در گرید پروفایل نباشد")
+    parser.add_argument("--no-stories", action="store_true", help="فقط ریلز را زمان‌بندی کن (وقتی عکس استوری آماده نیست)")
     parser.add_argument("--push", action="store_true", help="ارسال واقعی به بافر (نیازمند BUFFER_API_KEY)")
     parser.add_argument("--allow-placeholder", action="store_true", help="اجازه ارسال با آدرس رسانه ساختگی")
     parser.add_argument(
@@ -261,6 +265,7 @@ def main(argv: list[str] | None = None) -> int:
         story_pattern=args.story_pattern,
         channel_id=args.channel_id,
         share_to_feed=not args.no_share_to_feed,
+        include_stories=not args.no_stories,
     )
     plan_path = write_plan(posts)
     reels = [post for post in posts if post["kind"] == "reel"]
