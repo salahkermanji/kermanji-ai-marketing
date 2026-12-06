@@ -219,6 +219,64 @@ def request(text: str, style: str = STYLE, voice: str = VOICE, model: str = MODE
     raise RuntimeError(f"Gemini TTS kept failing: {type(last).__name__}: {last}")
 
 
+
+def request_vertex(text: str, style: str = STYLE, voice: str = VOICE,
+                   model: str = "gemini-3.8-flash-tts") -> tuple[bytes, str]:
+    """Gemini 3.8 TTS via Vertex AI (OAuth access token from GitHub OIDC/WIF)."""
+    project = os.getenv("GOOGLE_CLOUD_PROJECT", "").strip()
+    location = os.getenv("GOOGLE_CLOUD_LOCATION", "global").strip() or "global"
+    token = os.getenv("GEMINI_ACCESS_TOKEN", "").strip()
+    if not project or not token:
+        raise RuntimeError(
+            "Gemini 3.8 TTS requires GOOGLE_CLOUD_PROJECT and an OAuth GEMINI_ACCESS_TOKEN "
+            "from Google Cloud Workload Identity Federation."
+        )
+    ckey = _cache_key(text, style, voice, model)
+    hit = _cache_get(ckey)
+    if hit:
+        STATS["cache_hits"] += 1
+        return hit
+    url = (
+        f"https://aiplatform.googleapis.com/v1/projects/{urllib.parse.quote(project, safe='')}"
+        f"/locations/{urllib.parse.quote(location, safe='')}/publishers/google/models/"
+        f"{urllib.parse.quote(model, safe='')}:generateContent"
+    )
+    body = json.dumps({
+        "contents": [{
+            "role": "user",
+            "parts": [{"text": text, "speechMetadata": {"style": style}}],
+        }],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "languageCode": "fa-IR",
+                "voiceConfig": {"voice": voice},
+            },
+        },
+    }, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(
+        url, data=body,
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+    )
+    try:
+        STATS["calls"] += 1
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        parts = data["candidates"][0]["content"]["parts"]
+        for part in parts:
+            inline = part.get("inlineData") or part.get("inline_data")
+            if inline and inline.get("data"):
+                audio = base64.b64decode(inline["data"])
+                mime = str(inline.get("mimeType") or inline.get("mime_type") or "audio/wav")
+                _cache_put(ckey, audio, mime)
+                return audio, mime
+        raise RuntimeError("Vertex Gemini TTS returned no audio data")
+    except urllib.error.HTTPError as exc:
+        detail = exc.read()[:800].decode("utf-8", "replace")
+        raise RuntimeError(f"Vertex Gemini TTS HTTP {exc.code}: {detail}") from exc
+    except (urllib.error.URLError, TimeoutError) as exc:
+        raise RuntimeError(f"Vertex Gemini TTS connection failed: {type(exc).__name__}: {exc}") from exc
+
 def synth(text: str, wav: Path, sr: int = 44100, style: str = STYLE, voice: str = VOICE,
           deepen: float = DEEPEN) -> float:
     audio, mime = request(text, style, voice)
