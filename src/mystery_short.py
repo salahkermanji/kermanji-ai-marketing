@@ -48,6 +48,17 @@ XFADE = 0.45
 BEAT_GAP = 0.18
 TAIL = 0.5  # short tail so the last line runs straight back into the first (loop)
 VOICE = os.getenv("NABZ_MYSTERY_VOICE", "fa-IR-FaridNeural")
+# Persian Gemini narrator: friendly, smooth mid-range male voice for a trusted workshop advisor.
+GEMINI_FA_MODEL = os.getenv("NABZ_FA_GEMINI_MODEL", "gemini-3.8-flash-tts")
+GEMINI_FA_VOICE = os.getenv("NABZ_FA_GEMINI_VOICE", "Achird")
+GEMINI_FA_STYLE = os.getenv(
+    "NABZ_FA_GEMINI_STYLE",
+    "Native Iranian Persian, male voice, warm clear mid-range tone, smooth and naturally resonant, "
+    "friendly and confident professional automotive service advisor, approachable and trustworthy, "
+    "crisp Persian articulation, natural Tehran Persian rhythm, moderate conversational pace, "
+    "gentle emphasis on important maintenance advice, no deep bass, no gravelly texture, "
+    "no movie-trailer delivery, no exaggerated drama."
+)
 RATE = os.getenv("NABZ_MYSTERY_RATE", "+2%")
 PITCH = os.getenv("NABZ_MYSTERY_PITCH", "-2Hz")
 STYLE = (
@@ -537,21 +548,44 @@ def _kokoro_synth(text: str, wav: Path) -> list[dict]:
     from src import kokoro_tts
     return estimate_words(text, kokoro_tts.synth(text, wav, SR))
 
-def _azure_fa_synth(text: str, wav: Path) -> list[dict]:
-    """Native Iranian Persian neural narration; no non-Persian fallback."""
-    from src import azure_fa_tts
-    return estimate_words(text, azure_fa_tts.synth(text, wav, SR))
+def _gemini_fa_synth(text: str, wav: Path) -> list[dict]:
+    """Gemini 3.8 Persian narration with a clear mid-range voice and gentle presence EQ."""
+    audio, mime = gemini_tts.request(text, GEMINI_FA_STYLE, GEMINI_FA_VOICE, GEMINI_FA_MODEL)
+    raw = wav.with_name(wav.stem + "_gem_fa.wav")
+    if audio[:4] == b"RIFF":
+        raw.write_bytes(audio)
+    else:
+        found = re.search(r"rate=(\\d+)", mime)
+        with wave.open(str(raw), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(int(found.group(1)) if found else 24000)
+            wf.writeframes(audio)
+    # Preserve natural pitch; no pitch-down/deepening. Add light presence and level control.
+    run_ffmpeg([
+        "-i", str(raw), "-af",
+        "highpass=f=85,equalizer=f=2800:t=q:w=1:g=1.2,"
+        "acompressor=threshold=0.10:ratio=1.8:attack=15:release=120:makeup=1.2,"
+        "loudnorm=I=-17:TP=-1.5:LRA=8",
+        "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", str(wav)
+    ])
+    raw.unlink(missing_ok=True)
+    dur = len(read_wav(wav)) / SR
+    if dur < max(1.0, len(text.split()) * 0.12):
+        gemini_tts.forget(text, GEMINI_FA_STYLE, GEMINI_FA_VOICE, GEMINI_FA_MODEL)
+        raise RuntimeError(f"Gemini Persian audio too short: {dur:.1f}s")
+    return estimate_words(text, dur)
 
 
 def narrate(story: dict, engine: str = "edge") -> tuple[np.ndarray, list[float], list[dict]]:
     """Returns mono narration, per-beat slot durations and global word timings."""
     pieces, durations, words = [], [], []
     clock = 0.0
-    synth = {"azure-fa": _azure_fa_synth, "gemini": _gemini_synth, "kokoro": _kokoro_synth}.get(engine, _synth)
+    synth = {"gemini-fa": _gemini_fa_synth, "azure-fa": _azure_fa_synth, "gemini": _gemini_synth, "kokoro": _kokoro_synth}.get(engine, _synth)
     for i, beat in enumerate(story["beats"]):
         mp3, wav = WORK / f"voice_{i}.mp3", WORK / f"voice_{i}.wav"
         spoken, parts = pronounce(beat["text"])
-        if engine in ("azure-fa", "gemini", "kokoro"):
+        if engine in ("gemini-fa", "azure-fa", "gemini", "kokoro"):
             bwords = synth(spoken, wav)
         else:
             bwords = asyncio.run(_tts(spoken, mp3))
@@ -564,7 +598,7 @@ def narrate(story: dict, engine: str = "edge") -> tuple[np.ndarray, list[float],
         dur = len(audio) / SR
         if dur < 1.0:
             raise RuntimeError(f"beat {i} narration too short")
-        if engine in ("gemini", "kokoro"):
+        if engine in ("gemini-fa", "gemini", "kokoro"):
             # No word boundaries from these voices: take real word times from the listening model
             # (owner, Oct 9: captions ran ahead of the voice), else spread the script over the speech.
             real = voice_check.align(beat["text"], wav, "fa") if voice_check.ENABLED else None
@@ -1117,40 +1151,12 @@ def build(story: dict) -> dict:
             log(f"second shot {i + 1} skipped: {type(exc).__name__}: {str(exc)[:160]}")
             extras.append(None)
 
-    # Persian narration is fail-closed: no non-Persian fallback is permitted.
-    from src import azure_fa_tts
-    if not azure_fa_tts.configured():
-        raise RuntimeError(
-            "Native Persian narration is not configured. Add AZURE_SPEECH_KEY and "
-            "AZURE_SPEECH_REGION GitHub Actions secrets before rendering."
-        )
-    voice, durations, words = narrate(story, "azure-fa")
-    engine = f"azure:{os.getenv('AZURE_SPEECH_VOICE', 'fa-IR-FaridNeural')}"
+    # Persian narration is Gemini-only: do not silently switch to Edge or another voice.
+    if not gemini_tts.KEYS:
+        raise RuntimeError("Persian Gemini narration requires GEMINI_API_KEY (or GEMINI_API_KEY_2.._5).")
+    voice, durations, words = narrate(story, "gemini-fa")
+    engine = f"gemini:{GEMINI_FA_MODEL}:{GEMINI_FA_VOICE}"
     log(f"Persian voice selected: {engine}")
-
-    if False and gemini_tts.available():
-        try:
-            voice, durations, words = narrate(story, "gemini")
-            engine = f"gemini:{gemini_tts.MODEL}:{gemini_tts.VOICE}"
-        except Exception as exc:  # one voice for the whole Short: redo every beat with the next layer
-            log(f"Gemini voice failed, trying the free Kokoro voice: {type(exc).__name__}: {str(exc)[:300]}")
-            print(f"::warning title=English voice fallback::{type(exc).__name__}: {str(exc)[:300]}", flush=True)
-            voice_check.EVENTS.clear()
-    else:
-        log("Gemini voice off (no GEMINI_API_KEY or NABZ_EN_TTS=edge)")
-    if False and engine == "edge" and os.getenv("NABZ_KOKORO", "1") == "1":
-        try:
-            from src import kokoro_tts
-            voice, durations, words = narrate(story, "kokoro")
-            engine = f"kokoro:{kokoro_tts.VOICE}"
-        except Exception as exc:
-            log(f"Kokoro voice failed, using Edge for the whole Short: {type(exc).__name__}: {str(exc)[:300]}")
-            print(f"::warning title=Kokoro voice fallback::{type(exc).__name__}: {str(exc)[:300]}", flush=True)
-            voice_check.EVENTS.clear()
-    if engine == "edge":
-        voice, durations, words = narrate(story, "edge")
-        engine = f"edge:{VOICE}"
-    log(f"voice: {engine}")
     voice_check.write_report(story["id"], "fa")
     total = sum(durations)
     log(f"narration {total:.1f}s, {len(words)} words")
