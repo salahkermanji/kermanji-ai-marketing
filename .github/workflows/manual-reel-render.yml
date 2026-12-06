@@ -13,6 +13,12 @@ on:
         type: choice
         options: ["no", "yes"]
         default: "no"
+      push_to_buffer:
+        description: Schedule the rendered Reel in Buffer after it renders?
+        required: false
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
 
 permissions:
   contents: write
@@ -77,6 +83,41 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "content(automotive): archive quality-gated Reel script [skip ci]"
           git push origin "HEAD:${{ github.ref_name }}"
+      - name: Publish rendered media for Buffer
+        run: |
+          DAY="${{ inputs.date }}"
+          if [ -z "$DAY" ]; then DAY="$(TZ=Asia/Tehran date +%F)"; fi
+          echo "روز محتوا: $DAY"
+          mkdir -p media/reels media/stories
+          cp output/automotive-short/final_short.mp4 "media/reels/$DAY.mp4"
+          if [ -f output/automotive-short/thumbnail.jpg ]; then
+            cp output/automotive-short/thumbnail.jpg "media/stories/$DAY-1.jpg"
+          fi
+          # رسانه‌های قدیمی‌تر از ۴ روز پاک می‌شوند تا ریپو سنگین نشود
+          find media/reels media/stories -type f \( -name '*.mp4' -o -name '*.jpg' \) -mtime +4 -print -delete || true
+          git add -A media/reels media/stories
+          git diff --cached --quiet && { echo "چیزی برای کامیت نیست"; exit 0; }
+          git commit -m "media(automotive): reel media for $DAY [skip ci]"
+          git push origin "HEAD:${{ github.ref_name }}"
+      - name: Schedule Reel in Buffer
+        if: inputs.push_to_buffer == 'yes'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
+          MEDIA_BASE: ${{ vars.BUFFER_MEDIA_BASE }}
+        run: |
+          DAY="${{ inputs.date }}"
+          if [ -z "$DAY" ]; then DAY="$(TZ=Asia/Tehran date +%F)"; fi
+          if [ -z "$BUFFER_API_KEY" ] || [ -z "$BUFFER_CHANNEL_ID" ] || [ -z "$MEDIA_BASE" ]; then
+            echo "::error::BUFFER_API_KEY / BUFFER_CHANNEL_ID / BUFFER_MEDIA_BASE کامل نیست."
+            exit 1
+          fi
+          if [ -f "media/reels/$DAY.mp4" ] && [ -f "media/stories/$DAY-4.jpg" ]; then
+            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" --push
+          else
+            echo "عکس استوری کامل نیست؛ فقط ریلز زمان‌بندی می‌شود."
+            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" --no-stories --push
+          fi
       - name: Upload review package
         uses: actions/upload-artifact@v4
         with:
