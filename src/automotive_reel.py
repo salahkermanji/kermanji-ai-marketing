@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from datetime import date
 from pathlib import Path
 
@@ -13,6 +14,19 @@ from src import automotive_content_engine as engine
 from src import mystery_short as renderer
 
 ROOT = Path(__file__).resolve().parents[1]
+
+STORY_DIR = ROOT / "output" / "automotive-short" / "stories"
+STORY_SIZE = (1080, 1920)
+STORY_FONT_ENV = "NABZ_CAPTION_FONT"
+ACCENT = (232, 205, 157)
+BRAND = "Kermanji Auto Care"
+HANDLE = "@AutoService_Kermanji"
+
+FALLBACK_FONTS = [
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+]
 
 
 def _unavailable_azure_fa(*_args, **_kwargs):
@@ -23,6 +37,19 @@ def _unavailable_azure_fa(*_args, **_kwargs):
 # تعریف نکرده است؛ بدون این مقدار، ساختن نگاشت پیش از هر رندری NameError می‌دهد.
 if not hasattr(renderer, "_azure_fa_synth"):
     renderer._azure_fa_synth = _unavailable_azure_fa
+
+
+def caption_font_path() -> str | None:
+    """فونت کپشن: متغیر محیطی، بعد فونت داخل ریپو، بعد فونت‌های سیستم."""
+    candidates = [
+        os.getenv(STORY_FONT_ENV, "").strip(),
+        str(ROOT / "assets" / "fonts" / "Vazirmatn-Bold.ttf"),
+        *FALLBACK_FONTS,
+    ]
+    for path in candidates:
+        if path and Path(path).is_file():
+            return path
+    return None
 
 
 def to_renderer_story(item: dict) -> dict:
@@ -47,13 +74,168 @@ def to_renderer_story(item: dict) -> dict:
         ],
         "tags": item.get("hashtags") or ["#نگهداری_خودرو"],
         "challenge": item.get("story", {}).get("frame_1", ""),
-        "brand": "Kermanji Auto Care",
-        "handle": "@AutoService_Kermanji",
+        "brand": item.get("brand") or BRAND,
+        "handle": item.get("handle") or HANDLE,
         "caption": item.get("caption", ""),
         "technical_review": item.get("technical_review", ""),
     }
     renderer.validate_story(story)
     return story
+
+
+# ---------------------------------------------------------------- story cards
+def _gradient(size: tuple[int, int]):
+    from PIL import Image
+
+    width, height = size
+    top, bottom = (11, 27, 35), (4, 8, 11)
+    strip = Image.new("RGB", (1, height))
+    pixels = strip.load()
+    for y in range(height):
+        ratio = y / max(height - 1, 1)
+        pixels[0, y] = tuple(
+            int(top[i] + (bottom[i] - top[i]) * ratio) for i in range(3)
+        )
+    return strip.resize((width, height))
+
+
+def _wrap(draw, text: str, font, limit: int) -> list[str]:
+    words, lines, current = str(text).split(), [], ""
+    for word in words:
+        candidate = f"{current} {word}".strip()
+        width = draw.textlength(candidate, font=font)
+        if width <= limit or not current:
+            current = candidate
+        else:
+            lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines or [""]
+
+
+def _visual_order(text: str) -> str:
+    """وقتی Pillow بدون libraqm است، متن فارسی را دستی به ترتیب نمایش می‌آوریم."""
+    try:
+        import arabic_reshaper
+        from bidi.algorithm import get_display
+
+        return get_display(arabic_reshaper.reshape(str(text)))
+    except Exception:
+        return str(text)
+
+
+def _draw_rtl(draw, position, text, font, fill, stroke_width=0, stroke_fill=None):
+    try:
+        draw.text(
+            position,
+            text,
+            font=font,
+            fill=fill,
+            stroke_width=stroke_width,
+            stroke_fill=stroke_fill,
+            direction="rtl",
+        )
+    except Exception:
+        draw.text(
+            position,
+            _visual_order(text),
+            font=font,
+            fill=fill,
+            stroke_width=stroke_width,
+            stroke_fill=stroke_fill,
+        )
+
+
+def _fit_font(draw, text: str, start: int, limit_width: int, limit_height: int, path):
+    from PIL import ImageFont
+
+    size = start
+    while size > 34:
+        font = ImageFont.truetype(path, size) if path else ImageFont.load_default()
+        lines = _wrap(draw, text, font, limit_width)
+        line_height = int(size * 1.45)
+        if len(lines) * line_height <= limit_height:
+            return font, lines, line_height
+        size -= 4
+    font = ImageFont.truetype(path, 34) if path else ImageFont.load_default()
+    return font, _wrap(draw, text, font, limit_width), int(34 * 1.45)
+
+
+def render_story_cards(item: dict, day: date | None = None) -> list[Path]:
+    """چهار کارت استوری ۱۰۸۰×۱۹۲۰ از متن‌های story_kitِ همان محتوا."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    frames = [f for f in (item.get("story_kit") or []) if str(f.get("text", "")).strip()][:4]
+    if not frames:
+        return []
+    path = caption_font_path()
+    out_dir = STORY_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stamp = (day or date.fromisoformat(item["date"])).isoformat()
+    saved: list[Path] = []
+    background = _gradient(STORY_SIZE)
+    width, height = STORY_SIZE
+    for index, frame in enumerate(frames, start=1):
+        card = background.copy()
+        draw = ImageDraw.Draw(card, "RGBA")
+
+        # هالهٔ نرم پایین کادر برای خوانایی متن
+        glow = Image.new("RGBA", (width, 720), (0, 0, 0, 0))
+        glow_draw = ImageDraw.Draw(glow)
+        for step in range(24):
+            alpha = int(120 * (step / 23) ** 1.6)
+            glow_draw.rectangle(
+                [0, 720 - (step + 1) * 30, width, 720], fill=(4, 8, 11, alpha)
+            )
+        card.paste(glow, (0, height - 720), glow)
+
+        # نوار تزئینی بالا و نام برند
+        draw.rectangle([0, 0, width, 12], fill=ACCENT + (255,))
+        brand_font = ImageFont.truetype(path, 40) if path else ImageFont.load_default()
+        _draw_rtl(draw, (width // 2, 120), BRAND, brand_font, ACCENT + (235,))
+
+        text = str(frame["text"]).strip()
+        start_size = 108 if index == 1 else 84
+        font, lines, line_height = _fit_font(
+            draw, text, start_size, width - 190, 900, path
+        )
+        total = len(lines) * line_height
+        y = (height - total) // 2 + (40 if index == 1 else 0)
+        for line in lines:
+            line_width = draw.textlength(line, font=font)
+            x = (width - line_width) / 2
+            _draw_rtl(draw, (x + 3, y + 5), line, font, (0, 0, 0, 150))
+            _draw_rtl(
+                draw,
+                (x, y),
+                line,
+                font,
+                (255, 255, 255, 255),
+                stroke_width=2,
+                stroke_fill=(0, 0, 0, 90),
+            )
+            y += line_height
+
+        handle_font = ImageFont.truetype(path, 36) if path else ImageFont.load_default()
+        _draw_rtl(draw, (width // 2, height - 210), HANDLE, handle_font, (255, 255, 255, 220))
+
+        # نقطه‌های پیشرفت
+        dot, gap = 14, 34
+        total_width = len(frames) * gap
+        start_x = (width - total_width) // 2 + gap // 2
+        for dot_index in range(len(frames)):
+            color = ACCENT + (255,) if dot_index == index - 1 else (255, 255, 255, 90)
+            cx = start_x + dot_index * gap
+            draw.ellipse(
+                [cx - dot // 2, height - 130, cx + dot // 2, height - 130 + dot],
+                fill=color,
+            )
+
+        target = out_dir / f"{stamp}-{index}.jpg"
+        card.convert("RGB").save(target, "JPEG", quality=92, optimize=True)
+        saved.append(target)
+    return saved
 
 
 def render_one(day: date, count: int = 1) -> list[dict]:
@@ -80,7 +262,9 @@ def render_one(day: date, count: int = 1) -> list[dict]:
         "platform": "instagram",
         "publish_state": "review_only",
     })
-    metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    metadata_path.write_text(
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     return report
 
 
@@ -88,14 +272,22 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", default=date.today().isoformat())
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--render", action="store_true", help="Generate images/voice/video for local review only")
+    parser.add_argument("--render", action="store_true", help="Render images/voice/video for local review only")
+    parser.add_argument("--story-cards", action="store_true", help="فقط چهار کارت استوری را بساز")
     args = parser.parse_args()
     day = date.fromisoformat(args.date)
     preview = engine.generate(day=day, count=1, commit=False)[0]
     story = to_renderer_story(preview)
     print(f"{story['id']} | {story['title']} | {len(story['beats'])} beats")
+    print(f"FONT: {caption_font_path() or 'سیستمی'}")
+    if args.story_cards:
+        cards = render_story_cards(preview, day)
+        print("STORY_CARDS:", ", ".join(str(card) for card in cards) or "خالی")
+        return 0 if cards else 1
     if args.render:
         report = render_one(day)
+        cards = render_story_cards(preview, day)
+        print("STORY_CARDS:", ", ".join(str(card) for card in cards) or "خالی")
         print("RENDER_QUALITY:", "PASS" if report["passed"] else "FAIL")
         print("OUTPUT:", renderer.OUT / "final_short.mp4")
     elif not args.dry_run:
