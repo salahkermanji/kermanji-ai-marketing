@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "فرمت‌های چهارفریمی استوری",
+  "story_formats": [
+    {"id": "poll", "name": "نظرسنجی", "purpose": "تعامل", "frames": [
+      {"text": "برای «{s}» انتخاب تو کدومه؟", "sticker": {"type": "poll", "options": ["همون که الان دارم", "مطمئن نیستم"]}, "visual": "دو قطعه یا دو بطری در یک قاب"},
+      {"text": "بیشتر جواب‌ها نشون می‌ده که این انتخاب با حدس انجام می‌شه.", "sticker": {"type": "none"}, "visual": "نمودار ساده نتیجه نظرسنجی"},
+      {"text": "{a}", "sticker": {"type": "link", "label": "رزرو نوبت"}, "visual": "دکمه CTA و لوگوی کارگاه"}]},
+    {"id": "quiz", "name": "کوییز کوتاه", "purpose": "تعامل", "frames": [
+      {"text": "این جمله درسته یا غلط؟ «{s}»", "sticker": {"type": "quiz", "options": ["درسته", "غلطه"]}, "visual": "کردیتل با متن موضوع"},
+      {"text": "جواب درست رو تو اسلاید بعدی می‌بینی.", "sticker": {"type": "none"}, "visual": "شمارش معکوس سه‌ثانیه‌ای"},
+      {"text": "دلیل فنی: {w}", "sticker": {"type": "none"}, "visual": "نمای نزدیک از قطعه"}]},
+    {"id": "behind", "name": "پشت صحنه کارگاه", "purpose": "اعتماد", "frames": [
+      {"text": "صبح ما با این شروع می‌شه.", "sticker": {"type": "none"}, "visual": "ویدیوی کوتاه از باز شدن کارگاه"},
+      {"text": "امروز یه خودرو با «{s}» اومد.", "sticker": {"type": "none"}, "visual": "خودرو در جایگاه، پلاک محو"},
+      {"text": "{a}", "sticker": {"type": "question", "label": "سؤالت رو بپرس"}, "visual": "دست کارگر و ابزار"}]},
+    {"id": "before_after", "name": "قبل و بعد", "purpose": "اعتماد", "frames": [
+      {"text": "قبل: این مشکل داشت.", "sticker": {"type": "none"}, "visual": "قطعه کثیف یا فرسوده"},
+      {"text": "بعد: این شد.", "sticker": {"type": "none"}, "visual": "قطعه نو و تمیز"},
+      {"text": "فرقش رو حس می‌کنی؛ {a}", "sticker": {"type": "link", "label": "نوبت بگیر"}, "visual": "نور روی قطعه تازه"}]},
+    {"id": "quick_lesson", "name": "آموزش سه‌فریمی", "purpose": "آگاهی", "frames": [
+      {"text": "سه چیز درباره «{s}» که باید بدونی.", "sticker": {"type": "none"}, "visual": "تایپوگرافی عنوان"},
+      {"text": "۱) {w}", "sticker": {"type": "none"}, "visual": "تصویر مرتبط با علت"},
+      {"text": "۲) {a}", "sticker": {"type": "slider", "label": "چقدر برات مفید بود؟"}, "visual": "نمای کار و ابزار"}]},
+    {"id": "service_intro", "name": "معرفی سرویس", "purpose": "فروش", "frames": [
+      {"text": "این سرویس چه کاری برای ماشینت می‌کنه؟", "sticker": {"type": "none"}, "visual": "چیدمان قطعات سرویس"},
+      {"text": "{w}", "sticker": {"type": "none"}, "visual": "نمودار ساده از عملکرد"},
+      {"text": "{c}", "sticker": {"type": "link", "label": "رزرو"}, "visual": "لوگو و دکمه رزرو نوبت"}]},
+    {"id": "testimonial", "name": "رضایت مشتری", "purpose": "اعتماد", "frames": [
+      {"text": "این پیام امروز از یه مشتری رسید.", "sticker": {"type": "none"}, "visual": "اسکرین‌شات با نام محو"},
+      {"text": "خودرو با «{s}» اومده بود.", "sticker": {"type": "none"}, "visual": "خودرو در کارگاه"},
+      {"text": "{a}", "sticker": {"type": "question", "label": "تو هم تجربه‌ات رو بگو"}, "visual": "پایان کار و تحویل خودرو"}]},
+    {"id": "urgent", "name": "هشدار فوری", "purpose": "آگاهی", "frames": [
+      {"text": "این هشدار رو جدی بگیر: {c}", "sticker": {"type": "none"}, "visual": "چراغ هشدار یا قطعه فرسوده در کادر"},
+      {"text": "{a}", "sticker": {"type": "none"}, "visual": "نمای نزدیک از قطعه در دست کارشناس"},
+      {"text": "برای بررسی فوری، دایرکت بده.", "sticker": {"type": "link", "label": "رزرو نوبت"}, "visual": "دکمه دایرکت و لوگوی کارگاه"}]},
+    {"id": "offer_countdown", "name": "شمارش معکوس پیشنهاد", "purpose": "فروش", "frames": [
+      {"text": "این هفته فقط: بازرسی رایگان.", "sticker": {"type": "countdown"}, "visual": "تایمر و لوگو"},
+      {"text": "برای خودروهایی با «{s}».", "sticker": {"type": "none"}, "visual": "خودرو در جایگاه"},
+      {"text": "جای محدود؛ دایرکت بده.", "sticker": {"type": "link", "label": "رزرو نوبت"}, "visual": "دکمه CTA"}]},
+    {"id": "day_in_life", "name": "یک روز در کارگاه", "purpose": "اعتماد", "frames": [
+      {"text": "ساعت ۸ صبح، در باز می‌شه.", "sticker": {"type": "none"}, "visual": "ویدیوی ورود به کارگاه"},
+      {"text": "امروز ۶ خودرو، یکی‌شون با «{s}».", "sticker": {"type": "none"}, "visual": "جدول نوبت‌های روز"},
+      {"text": "شب که می‌بندیم، همه‌چیز مرتبه.", "sticker": {"type": "question", "label": "سؤال بپرس"}, "visual": "کارگاه تمیز در پایان روز"}]},
+    {"id": "checklist_story", "name": "چک‌لیست استوری", "purpose": "آگاهی", "frames": [
+      {"text": "قبل از حرکت، این‌ها رو چک کن.", "sticker": {"type": "none"}, "visual": "لیست روی کاغذ"},
+      {"text": "مهم‌ترینش: {a}", "sticker": {"type": "none"}, "visual": "نمای نزدیک از گیج یا قطعه"},
+      {"text": "بقیه لیست رو سیو کن.", "sticker": {"type": "slider", "label": "چک کردی؟"}, "visual": "تصویر پایانی با لوگو"}]},
+    {"id": "myth_story", "name": "باور غلط", "purpose": "آگاهی", "frames": [
+      {"text": "این جمله رو زیاد شنیدم...", "sticker": {"type": "poll", "options": ["درسته", "غلطه"]}, "visual": "متن باور غلط روی کادر"},
+      {"text": "ولی واقعیت اینه: {w}", "sticker": {"type": "none"}, "visual": "قطعه واقعی در دست"},
+      {"text": "{a}", "sticker": {"type": "link", "label": "مشاوره"}, "visual": "پایان با لوگو"}]}
+  ]
+}
