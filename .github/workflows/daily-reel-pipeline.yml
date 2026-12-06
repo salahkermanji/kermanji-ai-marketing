@@ -3,6 +3,7 @@ name: Kermanji Auto Care — Daily Reel + Stories to Buffer (automatic)
 # همه‌روزه ساعت ۰۹:۰۰ تهران: رندر ریلز + چهار کارت استوری، انتشار رسانه در ریپو
 # و زمان‌بندی در بافر — بدون هیچ کار دستی. اجرای دوم ساعت ۱۰:۳۰ تهران فقط
 # در صورتی انجام می‌شود که اجرای اول این تاریخ را کامل نکرده باشد (تلاش دوباره).
+# حالت cards فقط کارت‌های استوری را بازسازی می‌کند و به بافر دست نمی‌زند.
 # ساعت ایران = UTC+3:30
 
 on:
@@ -15,6 +16,12 @@ on:
         description: "Content date (YYYY-MM-DD). Empty = today in Tehran."
         required: false
         type: string
+      mode:
+        description: "full = رندر و زمان‌بندی در بافر؛ cards = فقط بازسازی کارت‌های استوری"
+        required: false
+        type: choice
+        options: ["full", "cards"]
+        default: "full"
       force:
         description: "Run again even if this date is already scheduled"
         required: false
@@ -82,7 +89,7 @@ jobs:
           DAY="${{ inputs.date }}"
           if [ -z "$DAY" ]; then DAY="$(TZ=Asia/Tehran date +%F)"; fi
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
-          if [ -f "media/scheduled/$DAY.txt" ] && [ "${{ inputs.force }}" != "true" ]; then
+          if [ -f "media/scheduled/$DAY.txt" ] && [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.mode }}" != "cards" ]; then
             echo "done=yes" >> "$GITHUB_OUTPUT"
             echo "این تاریخ قبلاً کامل زمان‌بندی شده است ($DAY) — کاری لازم نیست."
           else
@@ -106,14 +113,14 @@ jobs:
           python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --story-cards 2>&1 | tee /tmp/story-cards.log | tail -20
 
       - name: Render the Reel (quality gated)
-        if: steps.gate.outputs.done == 'no'
+        if: steps.gate.outputs.done == 'no' && inputs.mode != 'cards'
         id: render
         run: |
           set -o pipefail
           python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --render 2>&1 | tee /tmp/render.log | tail -80
 
       - name: Save render diagnostics
-        if: always() && steps.gate.outputs.done == 'no'
+        if: always() && steps.gate.outputs.done == 'no' && inputs.mode != 'cards'
         run: |
           DAY="${{ steps.gate.outputs.day }}"
           mkdir -p media/diagnostics
@@ -146,6 +153,8 @@ jobs:
             cp output/automotive-short/stories/$DAY-*.jpg media/stories/
           fi
           ls -la media/reels media/stories | head -20
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f media/reels media/stories
           if git diff --cached --quiet; then echo "چیزی برای کامیت نیست"; exit 0; fi
           git commit -m "media(automotive): reel and stories for $DAY [skip ci]"
@@ -153,7 +162,7 @@ jobs:
           git push origin HEAD:main
 
       - name: Schedule in Buffer (Reel + stories)
-        if: steps.gate.outputs.done == 'no'
+        if: steps.gate.outputs.done == 'no' && inputs.mode != 'cards'
         env:
           MEDIA_BASE: ${{ vars.BUFFER_MEDIA_BASE }}
         run: |
@@ -176,7 +185,7 @@ jobs:
           fi
 
       - name: Mark the date as scheduled
-        if: success() && steps.gate.outputs.done == 'no'
+        if: success() && steps.gate.outputs.done == 'no' && inputs.mode != 'cards'
         run: |
           DAY="${{ steps.gate.outputs.day }}"
           mkdir -p media/scheduled
@@ -207,6 +216,7 @@ jobs:
           {
             echo "### Kermanji Auto Care — $DAY"
             echo ""
+            echo "- حالت: ${{ inputs.mode || 'full' }}"
             echo "- رندر: ${{ steps.render.outcome }}"
             echo "- استوری: $(ls media/stories/$DAY-*.jpg 2>/dev/null | wc -l) کارت"
             echo "- وضعیت زمان‌بندی: $( [ -f \"media/scheduled/$DAY.txt\" ] && echo 'در بافر ثبت شد' || echo 'ثبت نشد' )"
