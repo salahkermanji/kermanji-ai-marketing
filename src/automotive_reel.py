@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 from datetime import date
 from pathlib import Path
 
@@ -21,6 +22,7 @@ STORY_FONT_ENV = "NABZ_CAPTION_FONT"
 ACCENT = (232, 205, 157)
 BRAND = "Kermanji Auto Care"
 HANDLE = "@AutoService_Kermanji"
+ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
 
 FALLBACK_FONTS = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -143,25 +145,20 @@ def _visual_order(text: str) -> str:
 
 
 def _draw_rtl(draw, position, text, font, fill, stroke_width=0, stroke_fill=None):
+    """متن فارسی را راست‌به‌چپ می‌کشد؛ متن لاتین (مثل هندل) دست‌نخورده می‌ماند."""
+    plain = dict(
+        font=font,
+        fill=fill,
+        stroke_width=stroke_width,
+        stroke_fill=stroke_fill,
+    )
+    if not ARABIC_RE.search(str(text)):
+        draw.text(position, str(text), **plain)
+        return
     try:
-        draw.text(
-            position,
-            text,
-            font=font,
-            fill=fill,
-            stroke_width=stroke_width,
-            stroke_fill=stroke_fill,
-            direction="rtl",
-        )
+        draw.text(position, text, direction="rtl", **plain)
     except Exception:
-        draw.text(
-            position,
-            _visual_order(text),
-            font=font,
-            fill=fill,
-            stroke_width=stroke_width,
-            stroke_fill=stroke_fill,
-        )
+        draw.text(position, _visual_order(text), **plain)
 
 
 def _fit_font(draw, text: str, start: int, limit_width: int, limit_height: int, path):
@@ -210,7 +207,8 @@ def render_story_cards(item: dict, day: date | None = None) -> list[Path]:
         # نوار تزئینی بالا و نام برند
         draw.rectangle([0, 0, width, 12], fill=ACCENT + (255,))
         brand_font = ImageFont.truetype(path, 40) if path else ImageFont.load_default()
-        _draw_rtl(draw, (width // 2, 120), BRAND, brand_font, ACCENT + (235,))
+        brand_width = draw.textlength(BRAND, font=brand_font)
+        _draw_rtl(draw, ((width - brand_width) / 2, 120), BRAND, brand_font, ACCENT + (235,))
 
         text = str(frame["text"]).strip()
         start_size = 108 if index == 1 else 84
@@ -235,7 +233,14 @@ def render_story_cards(item: dict, day: date | None = None) -> list[Path]:
             y += line_height
 
         handle_font = ImageFont.truetype(path, 36) if path else ImageFont.load_default()
-        _draw_rtl(draw, (width // 2, height - 210), HANDLE, handle_font, (255, 255, 255, 220))
+        handle_width = draw.textlength(HANDLE, font=handle_font)
+        _draw_rtl(
+            draw,
+            ((width - handle_width) / 2, height - 210),
+            HANDLE,
+            handle_font,
+            (255, 255, 255, 220),
+        )
 
         # نقطه‌های پیشرفت
         dot, gap = 14, 34
