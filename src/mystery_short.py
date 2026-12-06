@@ -553,7 +553,7 @@ def _kokoro_synth(text: str, wav: Path) -> list[dict]:
 
 def _gemini_fa_synth(text: str, wav: Path) -> list[dict]:
     """Gemini 3.8 Persian narration with a clear mid-range voice and gentle presence EQ."""
-    audio, mime = gemini_tts.request_vertex(text, GEMINI_FA_STYLE, GEMINI_FA_VOICE, GEMINI_FA_MODEL)
+    audio, mime = gemini_tts.request(text, GEMINI_FA_STYLE, GEMINI_FA_VOICE, GEMINI_FA_MODEL)
     raw = wav.with_name(wav.stem + "_gem_fa.wav")
     if audio[:4] == b"RIFF":
         raw.write_bytes(audio)
@@ -1155,11 +1155,8 @@ def build(story: dict) -> dict:
             extras.append(None)
 
     # Persian narration is Gemini-only: do not silently switch to Edge or another voice.
-    if not os.getenv("GOOGLE_CLOUD_PROJECT") or not os.getenv("GEMINI_ACCESS_TOKEN"):
-        raise RuntimeError(
-            "Persian Gemini 3.8 TTS requires Google Cloud Workload Identity Federation: "
-            "configure GOOGLE_CLOUD_PROJECT, GCP_WORKLOAD_IDENTITY_PROVIDER and GCP_SERVICE_ACCOUNT."
-        )
+    if not gemini_tts.KEYS:
+        raise RuntimeError("Persian Gemini narration requires GEMINI_API_KEY (or GEMINI_API_KEY_2.._5).")
     voice, durations, words = narrate(story, "gemini-fa")
     engine = f"gemini:{GEMINI_FA_MODEL}:{GEMINI_FA_VOICE}"
     log(f"Persian voice selected: {engine}")
