@@ -3,20 +3,21 @@
 بافر آپلود گروهی CSV را فقط برای «متن و یک عکس» پشتیبانی می‌کند و ویدیو/ریلز را
 نمی‌پذیرد؛ بنابراین ریلز و استوری از راه Buffer API زمان‌بندی می‌شوند:
 
-- Endpoint: https://api.buffer.com (GraphQL، هدر Authorization: Bearer <API key>)
-- کلید API شخصی از publish.buffer.com/settings/api گرفته می‌شود و فقط در
-  متغیر محیطی BUFFER_API_KEY نگهداری می‌شود؛ هرگز در فایل یا لاگ نوشته نمی‌شود.
-- شناسه کانال اینستاگرام در BUFFER_CHANNEL_ID یا با --channel-id.
-- زمان انتشار با dueAt (UTC) و mode: customScheduled تعیین می‌شود؛ ۲۰:۳۰ تهران
+- Endpoint: `https://api.buffer.com` (GraphQL، هدر `Authorization: Bearer <API key>`)
+- کلید API شخصی از `publish.buffer.com/settings/api` گرفته می‌شود و فقط در
+  متغیر محیطی `BUFFER_API_KEY` نگه‌داری می‌شود؛ هرگز در فایل یا لاگ نوشته نمی‌شود.
+- شناسه کانال اینستاگرام در `BUFFER_CHANNEL_ID` یا با `--channel-id`.
+- زمان انتشار با `dueAt` (UTC) و `mode: customScheduled` تعیین می‌شود؛ ۲۰:۳۰ تهران
   می‌شود ۱۷:۰۰Z.
-- ریلز: metadata.instagram.type = reel و shouldShareToFeed = true.
-  استوری: metadata.instagram.type = story و shouldShareToFeed = false.
+- ریلز: `metadata.instagram.type = reel` و `shouldShareToFeed = true`.
+  استوری: `metadata.instagram.type = story` و `shouldShareToFeed = false`.
 - فایل‌ها باید روی یک آدرس عمومی و پایدار باشند (بافر هنگام انتشار دانلود می‌کند).
 
 اجرا:
     python -m src.buffer_schedule --days 7                  # فقط ساخت payload (dry-run)
     python -m src.buffer_schedule --days 1 --media-base https://cdn.example.com/kermanji
     BUFFER_API_KEY=... BUFFER_CHANNEL_ID=... python -m src.buffer_schedule --push
+    BUFFER_API_KEY=... python -m src.buffer_schedule --list-channels
 """
 from __future__ import annotations
 
@@ -133,25 +134,75 @@ def write_plan(posts: list[dict], path: Path | None = None) -> Path:
     return target
 
 
-def _post_graphql(api_key: str, post: dict, timeout: int = 30) -> dict:
-    body = json.dumps({"query": MUTATION, "variables": {"input": post["input"]}}).encode("utf-8")
+def _graphql(api_key: str, query: str, variables: dict | None = None, timeout: int = 30) -> dict:
+    """یک درخواست GraphQL به بافر؛ داده‌های `data` را برمی‌گرداند."""
+    body = json.dumps({"query": query, "variables": variables or {}}).encode("utf-8")
     request = urllib.request.Request(
         ENDPOINT,
         data=body,
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
         method="POST",
     )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
         payload = json.loads(response.read().decode("utf-8"))
-    result = (payload.get("data") or {}).get("createPost") or {}
+    if payload.get("errors"):
+        message = (payload["errors"][0] or {}).get("message") or "خطای نامشخص"
+        raise RuntimeError(message)
+    return payload.get("data") or {}
+
+
+ORGS_QUERY = "query { account { organizations { id name } } }"
+CHANNELS_QUERY = 'query {{ channels(input: {{organizationId: "{org_id}"}}) {{ id name service }} }}'
+
+
+def discover(api_key: str, request=None) -> dict:
+    """سازمان‌ها و کانال‌های حساب بافر را می‌خواند تا شناسه کانال اینستاگرام پیدا شود."""
+    call = request or (lambda query: _graphql(api_key, query))
+    organizations = ((call(ORGS_QUERY).get("account") or {}).get("organizations")) or []
+    channels: list[dict] = []
+    for organization in organizations:
+        org_id = str(organization.get("id") or "").replace('"', "")
+        if not org_id:
+            continue
+        found = call(CHANNELS_QUERY.format(org_id=org_id))
+        for channel in found.get("channels") or []:
+            entry = dict(channel)
+            entry["organization"] = organization.get("name") or org_id
+            channels.append(entry)
+    instagram = [c for c in channels if str(c.get("service", "")).lower() == "instagram"]
+    return {"organizations": organizations, "channels": channels, "instagram": instagram}
+
+
+def render_channels(info: dict) -> str:
+    """خروجی خوانا برای پیدا کردن شناسه کانال."""
+    organizations = info.get("organizations") or []
+    lines = [
+        "سازمان‌ها: "
+        + (", ".join(f"{o.get('name')} ({o.get('id')})" for o in organizations) or "پیدا نشد")
+    ]
+    if not info.get("channels"):
+        lines.append("کانالی پیدا نشد؛ مطمئن شو پیج اینستاگرام در بافر وصل شده است.")
+        return "\n".join(lines)
+    lines.append("کانال‌ها:")
+    for channel in info["channels"]:
+        lines.append(f"  {channel.get('service')} | {channel.get('id')} | {channel.get('name')}")
+    if info.get("instagram"):
+        lines.append("")
+        lines.append("این مقدار را در متغیر BUFFER_CHANNEL_ID بگذار:")
+        for channel in info["instagram"]:
+            lines.append(f"  BUFFER_CHANNEL_ID = {channel.get('id')}")
+    else:
+        lines.append("هیچ کانال اینستاگرامی وصل نیست.")
+    return "\n".join(lines)
+
+
+def _post_graphql(api_key: str, post: dict, timeout: int = 30) -> dict:
+    data = _graphql(api_key, MUTATION, {"input": post["input"]}, timeout=timeout)
+    result = data.get("createPost") or {}
     if result.get("message"):
         return {"ok": False, "message": result["message"]}
     post_data = result.get("post") or {}
-    return {
-        "ok": bool(post_data.get("id")),
-        "id": post_data.get("id"),
-        "dueAt": post_data.get("dueAt"),
-    }
+    return {"ok": bool(post_data.get("id")), "id": post_data.get("id"), "dueAt": post_data.get("dueAt")}
 
 
 def push(api_key: str, posts: list[dict], timeout: int = 30) -> list[dict]:
@@ -180,10 +231,26 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--channel-id", default=os.environ.get("BUFFER_CHANNEL_ID", "CHANNEL_ID"))
     parser.add_argument("--no-share-to-feed", action="store_true", help="ریلز در گرید پروفایل نباشد")
     parser.add_argument("--push", action="store_true", help="ارسال واقعی به بافر (نیازمند BUFFER_API_KEY)")
+    parser.add_argument("--allow-placeholder", action="store_true", help="اجازه ارسال با آدرس رسانه ساختگی")
     parser.add_argument(
-        "--allow-placeholder", action="store_true", help="اجازه ارسال با آدرس رسانه ساختگی"
+        "--list-channels",
+        action="store_true",
+        help="نمایش شناسه سازمان‌ها و کانال‌ها برای پر کردن BUFFER_CHANNEL_ID",
     )
     args = parser.parse_args(argv)
+
+    api_key = os.environ.get("BUFFER_API_KEY", "").strip()
+    if args.list_channels:
+        if not api_key:
+            print("BUFFER_API_KEY تنظیم نشده است؛ از publish.buffer.com/settings/api بگیرید.", file=sys.stderr)
+            return 2
+        try:
+            info = discover(api_key)
+        except (urllib.error.URLError, TimeoutError, ValueError, RuntimeError) as error:
+            print(f"دریافت کانال‌ها ناموفق بود: {error}", file=sys.stderr)
+            return 2
+        print(render_channels(info))
+        return 0 if info.get("instagram") else 1
 
     start = date.fromisoformat(args.start) if args.start else today_tehran()
     packs = [build_pack(start + timedelta(days=offset)) for offset in range(max(args.days, 1))]
@@ -207,13 +274,6 @@ def main(argv: list[str] | None = None) -> int:
         print("حالت خشک: چیزی به بافر ارسال نشد. برای ارسال --push و BUFFER_API_KEY را بدهید.")
         return 0
 
-    api_key = os.environ.get("BUFFER_API_KEY", "").strip()
-    if not api_key:
-        print(
-            "BUFFER_API_KEY تنظیم نشده است؛ از publish.buffer.com/settings/api بگیرید.",
-            file=sys.stderr,
-        )
-        return 2
     if args.channel_id == "CHANNEL_ID" and not os.environ.get("BUFFER_CHANNEL_ID"):
         print("شناسه کانال اینستاگرام مشخص نیست: --channel-id یا BUFFER_CHANNEL_ID.", file=sys.stderr)
         return 2
@@ -225,8 +285,7 @@ def main(argv: list[str] | None = None) -> int:
     failed = [result for result in results if not result.get("ok")]
     for result in results:
         mark = "OK" if result.get("ok") else "FAIL"
-        detail = result.get("id") or result.get("message") or ""
-        print(f"{mark} {result['post']} {detail}".strip())
+        print(f"{mark} {result['post']} {result.get('id') or result.get('message') or ''}".strip())
     print(f"{len(results) - len(failed)} موفق، {len(failed)} ناموفق.")
     return 1 if failed else 0
 
