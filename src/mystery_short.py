@@ -1,7 +1,7 @@
 """Kermanji Auto Care: Persian vertical automotive-care Shorts (1080x1920, ~30 s).
 
 Pipeline: curated script -> AI images (Pollinations FLUX, Hugging Face fallback)
--> deep native-English narration (Gemini TTS, then free Kokoro, then Edge TTS) with word timings -> procedural dark ambient music with
+-> warm, clear mid-range native-Persian narration (Gemini 3.8 Flash TTS, Achird) with word timings -> procedural dark ambient music with
 ducking -> Ken Burns motion + crossfades -> word-by-word burned captions ->
 quality gate -> metadata for upload. No paid service is required.
 
