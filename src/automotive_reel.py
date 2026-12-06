@@ -41,21 +41,52 @@ if not hasattr(renderer, "_azure_fa_synth"):
     renderer._azure_fa_synth = _unavailable_azure_fa
 
 
+# صدای ریلزها فقط Gemini فارسی است.
+#
+# قبلاً اگر سهمیهٔ Gemini تمام می‌شد، رندر به‌طور خودکار روی موتور edge
+# (fa-IR-FaridNeural) می‌افتاد؛ آن صدا تلفظ و لحن نامناسبی داشت و ویدیوهای
+# ۲۰۲۶-۱۲-۰۶ و ۲۰۲۶-۱۲-۰۷ با آن ساخته شدند. از این پس هیچ موتور دیگری
+# مجاز نیست: اگر Gemini در دسترس نباشد رندر با خطا متوقف می‌شود تا هیچ
+# ویدیوی بدصدایی ساخته یا منتشر نشود.
+ALLOWED_TTS_ENGINES = {"gemini-fa"}
 _ORIGINAL_NARRATE = renderer.narrate
 
 
-def _narrate_with_fallback(story, engine: str = "gemini-fa"):
-    """اگر سهمیهٔ Gemini تمام شده باشد، روایت با موتور edge ساخته می‌شود."""
+def _narrate_gemini_only(story, engine: str = "gemini-fa"):
+    if engine not in ALLOWED_TTS_ENGINES:
+        raise RuntimeError(
+            f"موتور صدا «{engine}» برای ریلز مجاز نیست؛ تنها gemini-fa استفاده می‌شود."
+        )
     try:
         return _ORIGINAL_NARRATE(story, engine)
     except RuntimeError as exc:
-        if os.getenv("NABZ_VOICE_FALLBACK", "1") == "0":
-            raise
-        print(f"[auto-care] {engine} ناموفق بود ({exc})؛ ساخت صدا با موتور edge")
-        return _ORIGINAL_NARRATE(story, "edge")
+        raise RuntimeError(
+            f"ساخت صدای فارسی با Gemini ناموفق بود ({exc}). "
+            "برای اینکه ویدیوی بدصدا منتشر نشود رندر متوقف شد؛ "
+            "سهمیهٔ Gemini را بررسی کن یا کلید دوم را در GEMINI_API_KEY_2 بگذار."
+        ) from exc
 
 
-renderer.narrate = _narrate_with_fallback
+renderer.narrate = _narrate_gemini_only
+
+
+def preflight_voice() -> int:
+    """پیش از رندر ۲۰ دقیقه‌ای، یک جملهٔ کوتاه با Gemini می‌سازد.
+
+    اگر سهمیه تمام شده باشد اجرا در چند ثانیه با خطا تمام می‌شود (به‌جای
+    سوزاندن بیست دقیقه رندر تصویر و بعد شکست خوردن روی صدا).
+    """
+    gemini = renderer.gemini_tts
+    if not getattr(gemini, "KEYS", None):
+        print("::error::GEMINI_API_KEY تنظیم نشده است؛ صدای فارسی Gemini لازم است.")
+        return 2
+    try:
+        gemini.request("سلام", renderer.GEMINI_FA_STYLE, renderer.GEMINI_FA_VOICE, renderer.GEMINI_FA_MODEL)
+    except Exception as exc:  # noqa: BLE001 - هر خطایی یعنی صدا آماده نیست
+        print(f"::error::صدای Gemini در دسترس نیست: {exc}")
+        return 1
+    print("VOICE: ready")
+    return 0
 
 
 def caption_font_path() -> str | None:
@@ -296,7 +327,14 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--render", action="store_true", help="Render images/voice/video for local review only")
     parser.add_argument("--story-cards", action="store_true", help="فقط چهار کارت استوری را بساز")
+    parser.add_argument(
+        "--voice-check",
+        action="store_true",
+        help="فقط بررسی کن صدای Gemini در دسترس است (بدون رندر)",
+    )
     args = parser.parse_args()
+    if args.voice_check:
+        return preflight_voice()
     day = date.fromisoformat(args.date)
     preview = engine.generate(day=day, count=1, commit=False)[0]
     story = to_renderer_story(preview)
