@@ -555,7 +555,7 @@ def _gemini_fa_synth(text: str, wav: Path) -> list[dict]:
     if audio[:4] == b"RIFF":
         raw.write_bytes(audio)
     else:
-        found = re.search(r"rate=(\\d+)", mime)
+        found = re.search(r"rate=(\d+)", mime)
         with wave.open(str(raw), "wb") as wf:
             wf.setnchannels(1)
             wf.setsampwidth(2)
