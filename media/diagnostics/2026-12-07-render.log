@@ -1,0 +1,45 @@
+# 2026-12-07 — outcome: failure
+
+--- log tail ---
+bank-2026-12-07-1 | مکمل روغن، لازم یا تبلیغ | 6 beats
+FONT: /opt/kermanji/Vazirmatn-Bold.ttf
+[auto-care] story: bank-2026-12-07-1 - مکمل روغن، لازم یا تبلیغ
+[auto-care] cloudflare#1: RuntimeError: HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. 
+[auto-care] image 1/6 via pollinations
+[auto-care] image 2/6 via pollinations
+[auto-care] image 3/6 via pollinations
+[auto-care] image 4/6 via pollinations
+[auto-care] image 5/6 via pollinations
+[auto-care] image 6/6 via pollinations
+[auto-care] second shot 1/6 via pollinations
+[auto-care] second shot 2/6 via pollinations
+[auto-care] second shot 3/6 via pollinations
+[auto-care] second shot 4/6 via pollinations
+[auto-care] second shot 5/6 via pollinations
+[auto-care] second shot 6/6 via pollinations
+[voice-check] model ready: small
+[gemini] key #1 out of quota (HTTP 429 daily quota); 0 key(s) left
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 299, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 288, in main
+    report = render_one(day)
+             ^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 246, in render_one
+    report = renderer.build(story)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/mystery_short.py", line 1160, in build
+    voice, durations, words = narrate(story, "gemini-fa")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/mystery_short.py", line 592, in narrate
+    bwords = synth(spoken, wav)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/mystery_short.py", line 556, in _gemini_fa_synth
+    audio, mime = gemini_tts.request(text, GEMINI_FA_STYLE, GEMINI_FA_VOICE, GEMINI_FA_MODEL)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/gemini_tts.py", line 172, in request
+    raise RuntimeError(f"every Gemini key is out of quota ({len(KEYS)} key(s))")
+RuntimeError: every Gemini key is out of quota (1 key(s))
