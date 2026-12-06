@@ -54,7 +54,8 @@ jobs:
 
       - name: آرشیو بسته روز
         run: |
-          git add output/automotive-content/
+          # output/ در .gitignore است؛ آرشیو بسته روز عمداً force می‌شود.
+          git add -f output/automotive-content/
           if git diff --cached --quiet; then
             echo "بسته امروز از قبل در مخزن هست؛ نیازی به کامیت نیست."
             exit 0
