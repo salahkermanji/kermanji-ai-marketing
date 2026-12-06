@@ -1,7 +1,10 @@
-"""بسته محتوای روزانه اینستاگرام: دو ریلز + استوری + کپشن + تقویم.
+"""بسته محتوای روزانه: یک ریلز در بهترین زمان ایران + استوری‌های همان محتوا.
 
-این ماژول خروجی انسانی و ماشین‌خوان روز را می‌سازد و هیچ‌جا منتشر نمی‌کند.
-انتشار همچنان دستی و با تأیید صاحب برند است.
+هر روز یک ریلز (پیش‌فرض ۲۰:۳۰ به وقت تهران، پیک مصرف اینستاگرام در ایران) و
+چهار فریم استوری که از همان موضوع روز ساخته می‌شوند: تیزر پیش از ریلز و دو
+فریم پس از آن. یک ریلز ذخیره هم برای روزهای پرکار کنار گذاشته می‌شود.
+
+این ماژول هیچ‌جا منتشر نمی‌کند؛ انتشار دستی و با تأیید صاحب برند است.
 
 اجرا:
     python -m src.automotive_daily_pack --date 2026-12-06
@@ -79,45 +82,45 @@ def kpi_targets() -> dict:
     }
 
 
+def _reel(entry: dict, key: str) -> dict:
+    reel = entry[key]
+    return {
+        "publish_at": reel["slot"],
+        "hook": reel["hook"],
+        "beats": reel["beats"],
+        "on_screen": reel["on_screen"],
+        "caption": reel["caption"],
+        "hashtags": reel["hashtags"],
+        "cta": reel["cta"],
+        "edit_note": reel["edit_note"],
+    }
+
+
 def build_pack(day: date | None = None) -> dict:
     day = day or today_tehran()
     entry = day_entry(day)
+    reel = _reel(entry, "reel_1")
     return {
         "brand": "Kermanji Auto Care",
         "handle": "@AutoService_Kermanji",
         "date": day.isoformat(),
         "jalali": jalali_label(day),
         "weekday": WEEKDAYS[day.weekday()],
+        "local_time": "Asia/Tehran",
         "season": entry["season"],
         "seasonal_angle": entry["seasonal_angle"],
         "title": entry["title"],
         "category": entry["category"],
         "format": entry["format_name"],
         "funnel_goal": entry["funnel"],
-        "reels": [
-            {
-                "kind": "reel_1",
-                "publish_at": entry["reel_1"]["slot"],
-                "hook": entry["reel_1"]["hook"],
-                "beats": entry["reel_1"]["beats"],
-                "on_screen": entry["reel_1"]["on_screen"],
-                "caption": entry["reel_1"]["caption"],
-                "hashtags": entry["reel_1"]["hashtags"],
-                "cta": entry["reel_1"]["cta"],
-                "edit_note": entry["reel_1"]["edit_note"],
-            },
-            {
-                "kind": "reel_2",
-                "publish_at": entry["reel_2"]["slot"],
-                "hook": entry["reel_2"]["hook"],
-                "beats": entry["reel_2"]["beats"],
-                "on_screen": entry["reel_2"]["on_screen"],
-                "caption": entry["reel_2"]["caption"],
-                "hashtags": entry["reel_2"]["hashtags"],
-                "cta": entry["reel_2"]["cta"],
-                "edit_note": entry["reel_2"]["edit_note"],
-            },
-        ],
+        "schedule": {
+            "reel": reel["publish_at"],
+            "stories": entry["story_times"],
+            "why": "بازه ۲۰:۰۰ تا ۲۲:۳۰ پیک مصرف اینستاگرام در ایران است؛ ۲۰:۳۰ برای ریلز "
+            "انتخاب شده و استوری اول پیش از ریلز، دو استوری پس از آن.",
+        },
+        "reel": reel,
+        "spare_reel": _reel(entry, "reel_2"),
         "stories": entry["stories"],
         "story_format": entry["story_format"],
         "story_times": entry["story_times"],
@@ -131,8 +134,8 @@ def build_pack(day: date | None = None) -> dict:
             "پلاک و چهره مشتری محو شده",
             "زیرنویس کامل فارسی روی ریلز",
             "کپشن بدون غلط املایی و با CTA روشن",
+            "ریلز ساعت ۲۰:۳۰ و استوری‌ها در سه بازه همان روز",
             "هشتگ‌ها در انتهای کپشن و در کامنت اول تکرار نشود",
-            "استوری‌ها با استیکر و در چهار بازه زمانی",
         ],
     }
 
@@ -145,31 +148,33 @@ def render_markdown(pack: dict) -> str:
         f"**موضوع:** {pack['title']}",
         f"**دسته:** {pack['category']} | **قالب:** {pack['format']} | **هدف:** {pack['funnel_goal']}",
         f"**فصل:** {pack['season']} — {pack['seasonal_angle']}",
+        f"**زمان‌بندی:** ریلز {pack['schedule']['reel']} — استوری‌ها "
+        f"{'، '.join(pack['schedule']['stories'])} (به وقت تهران)",
         "",
+        f"## ریلز روز — انتشار {pack['reel']['publish_at']}",
+        "",
+        f"**هوک:** {pack['reel']['hook']}",
+        "",
+        "**بیت‌ها:**",
     ]
-    for reel in pack["reels"]:
-        lines += [
-            f"## {'ریلز اول' if reel['kind'] == 'reel_1' else 'ریلز دوم'} — انتشار {reel['publish_at']}",
-            "",
-            f"**هوک:** {reel['hook']}",
-            "",
-            "**بیت‌ها:**",
-        ]
-        lines += [f"{index}. {beat}" for index, beat in enumerate(reel["beats"], start=1)]
-        lines += ["", "**زیرنویس روی تصویر:**"]
-        lines += [f"- {line}" for line in reel["on_screen"]]
-        lines += [
-            "",
-            "**کپشن:**",
-            "",
-            "```",
-            reel["caption"],
-            "```",
-            "",
-            f"**راهنمای تدوین:** {reel['edit_note']}",
-            "",
-        ]
-    lines += ["## استوری‌ها", "", "| فریم | زمان | متن | استیکر | تصویر |", "| --- | --- | --- | --- | --- |"]
+    lines += [f"{index}. {beat}" for index, beat in enumerate(pack["reel"]["beats"], start=1)]
+    lines += ["", "**زیرنویس روی تصویر:**"]
+    lines += [f"- {line}" for line in pack["reel"]["on_screen"]]
+    lines += [
+        "",
+        "**کپشن:**",
+        "",
+        "```",
+        pack["reel"]["caption"],
+        "```",
+        "",
+        f"**راهنمای تدوین:** {pack['reel']['edit_note']}",
+        "",
+        "## استوری‌های همان محتوا",
+        "",
+        "| فریم | زمان | متن | استیکر | تصویر |",
+        "| --- | --- | --- | --- | --- |",
+    ]
     times = pack["story_times"]
     for frame in pack["stories"]:
         slot = times[min(frame["frame"] - 1, len(times) - 1)]
@@ -181,6 +186,8 @@ def render_markdown(pack: dict) -> str:
     lines += [
         "",
         f"**کامنت اول:** {pack['first_comment']}",
+        "",
+        f"**ریلز ذخیره (اختیاری):** {pack['spare_reel']['publish_at']} — هوک: {pack['spare_reel']['hook']}",
         "",
         f"**یادآوری فنی:** {pack['technical_review']}",
         "",
