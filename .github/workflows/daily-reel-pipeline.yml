@@ -1,0 +1,194 @@
+name: Kermanji Auto Care — Daily Reel + Stories to Buffer (automatic)
+
+# همه‌روزه ساعت ۰۹:۰۰ تهران: رندر ریلز + چهار کارت استوری، انتشار رسانه در ریپو
+# و زمان‌بندی در بافر. هیچ کار دستی لازم نیست.
+# ساعت ایران = UTC+3:30 → 09:00 تهران = 05:30 UTC
+
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Content date (YYYY-MM-DD). Empty = today in Tehran."
+        required: false
+        type: string
+      force:
+        description: "Run again even if this date is already scheduled"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kermanji-daily-reel
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NABZ_FA_GEMINI_MODEL: "gemini-3.8-flash-tts"
+      NABZ_FA_GEMINI_VOICE: "Achird"
+      NABZ_VOICE_CHECK: "1"
+      NABZ_GEMINI_GAP: "21"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      NABZ_RECORD_STORY: "0"
+      NABZ_PRECHECK_YOUTUBE: "0"
+      NABZ_IMAGE_PROVIDERS: "cloudflare,pollinations,huggingface,horde"
+      # فونت فارسی زیبا (وزیرمتن) — توسط مرحلهٔ بعد دانلود می‌شود
+      NABZ_CAPTION_FONT: "/opt/kermanji/Vazirmatn-Bold.ttf"
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install gradio_client huggingface_hub "faster-whisper>=1.1,<2"
+
+      - name: Fetch Vazirmatn font
+        run: |
+          sudo mkdir -p /opt/kermanji
+          sudo curl -fsSL -o "$NABZ_CAPTION_FONT" \
+            "https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Bold.ttf"
+          sudo chmod 644 "$NABZ_CAPTION_FONT"
+          ls -l "$NABZ_CAPTION_FONT"
+
+      - name: Resolve date and check idempotency
+        id: gate
+        run: |
+          DAY="${{ inputs.date }}"
+          if [ -z "$DAY" ]; then DAY="$(TZ=Asia/Tehran date +%F)"; fi
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          if [ -f "media/scheduled/$DAY.txt" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "done=yes" >> "$GITHUB_OUTPUT"
+            echo "این تاریخ قبلاً زمان‌بندی شده است ($DAY) — دوباره ارسال نمی‌شود."
+          else
+            echo "done=no" >> "$GITHUB_OUTPUT"
+            echo "در حال انجام برای $DAY"
+          fi
+
+      - name: Restore TTS cache
+        if: steps.gate.outputs.done == 'no'
+        uses: actions/cache@v4
+        with:
+          path: .tts_cache
+          key: kermanji-tts-${{ runner.os }}-${{ steps.gate.outputs.day }}-${{ github.run_id }}
+          restore-keys: |
+            kermanji-tts-${{ runner.os }}-
+
+      - name: Render four story cards
+        if: steps.gate.outputs.done == 'no'
+        run: |
+          set -o pipefail
+          python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --story-cards 2>&1 | tail -20
+
+      - name: Render the Reel (quality gated)
+        if: steps.gate.outputs.done == 'no'
+        continue-on-error: true
+        id: render
+        run: |
+          set -o pipefail
+          python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --render 2>&1 | tail -80
+
+      - name: Commit media into the repo
+        if: always() && steps.gate.outputs.done == 'no'
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          mkdir -p media/reels media/stories
+          if [ -f output/automotive-short/final_short.mp4 ]; then
+            cp output/automotive-short/final_short.mp4 "media/reels/$DAY.mp4"
+          else
+            echo "::warning::ویدیویی ساخته نشد؛ فقط کارت‌های استوری کامیت می‌شوند."
+          fi
+          if compgen -G "output/automotive-short/stories/$DAY-*.jpg" > /dev/null; then
+            cp output/automotive-short/stories/$DAY-*.jpg media/stories/
+          fi
+          ls -la media/reels media/stories | head -20
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f media/reels media/stories
+          if git diff --cached --quiet; then echo "چیزی برای کامیت نیست"; exit 0; fi
+          git commit -m "media(automotive): reel and stories for $DAY [skip ci]"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
+
+      - name: Schedule in Buffer (Reel + stories)
+        if: steps.gate.outputs.done == 'no'
+        env:
+          MEDIA_BASE: ${{ vars.BUFFER_MEDIA_BASE }}
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          if [ -z "$BUFFER_API_KEY" ] || [ -z "$BUFFER_CHANNEL_ID" ] || [ -z "$MEDIA_BASE" ]; then
+            echo "::error::تنظیمات بافر کامل نیست."
+            exit 1
+          fi
+          if [ ! -f "media/reels/$DAY.mp4" ]; then
+            echo "::error::ویدیوی $DAY در ریپو نیست؛ زمان‌بندی ریلز انجام نشد."
+            exit 1
+          fi
+          sleep 10
+          curl -sI "$MEDIA_BASE/reels/$DAY.mp4" | head -3
+          if [ -f "media/stories/$DAY-4.jpg" ]; then
+            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" --push
+          else
+            echo "چهار کارت استوری کامل نیست؛ فقط ریلز زمان‌بندی می‌شود."
+            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" --no-stories --push
+          fi
+
+      - name: Mark the date as scheduled
+        if: success() && steps.gate.outputs.done == 'no'
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          mkdir -p media/scheduled
+          printf 'scheduled %s\n' "$DAY" > "media/scheduled/$DAY.txt"
+          git add -f "media/scheduled/$DAY.txt"
+          git commit -m "chore: mark $DAY as scheduled [skip ci]" || exit 0
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Upload review media
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kermanji-daily-${{ steps.gate.outputs.day }}
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            output/automotive-short/final_short.mp4
+            output/automotive-short/thumbnail.jpg
+            output/automotive-short/metadata.json
+            output/automotive-short/stories/*.jpg
+
+      - name: Summary
+        if: always()
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          {
+            echo "### Kermanji Auto Care — $DAY"
+            echo ""
+            echo "- رندر: ${{ steps.render.outcome }}"
+            echo "- ریلز: $( [ -f \"media/reels/$DAY.mp4\" ] && echo 'آماده' || echo 'ساخته نشد' )"
+            echo "- استوری: $(ls media/stories/$DAY-*.jpg 2>/dev/null | wc -l) کارت"
+            echo "- وضعیت زمان‌بندی: $( [ -f \"media/scheduled/$DAY.txt\" ] && echo 'در بافر ثبت شد' || echo 'ثبت نشد' )"
+          } >> "$GITHUB_STEP_SUMMARY"
