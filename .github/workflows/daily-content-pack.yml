@@ -1,7 +1,7 @@
 name: Kermanji Auto Care — Daily Content Pack
 
-# بسته محتوای روزانه (یک ریلز ۲۰:۳۰ + استوری‌های همان محتوا) را می‌سازد
-# و در output/ کامیت می‌کند. هیچ چیزی در اینستاگرام منتشر نمی‌کند؛
+# بسته محتوای روزانه (یک ریلز ۲۰:۳۰ + استوری‌های همان محتوا) و تقویم ۱۴ روزه را
+# می‌سازد و در output/ کامیت می‌کند. هیچ چیزی در اینستاگرام منتشر نمی‌کند؛
 # انتشار دستی و با تأیید صاحب برند است.
 
 on:
@@ -52,9 +52,17 @@ jobs:
       - name: تست‌های محتوا
         run: python -m unittest tests.test_content_bank -v
 
-      - name: آرشیو بسته روز
+      - name: تقویم انتشار ۱۴ روزه
         run: |
-          # output/ در .gitignore است؛ آرشیو بسته روز عمداً force می‌شود.
+          START="$PACK_DATE"
+          if [ -z "$START" ]; then
+            START=$(python -c "from src.automotive_content_engine import today_tehran; print(today_tehran().isoformat())")
+          fi
+          python -m src.automotive_daily_pack --date "$START" --schedule 14
+
+      - name: آرشیو بسته و تقویم روز
+        run: |
+          # output/ در .gitignore است؛ آرشیو عمداً force می‌شود.
           git add -f output/automotive-content/
           if git diff --cached --quiet; then
             echo "بسته امروز از قبل در مخزن هست؛ نیازی به کامیت نیست."
