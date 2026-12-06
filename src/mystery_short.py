@@ -551,7 +551,7 @@ def narrate(story: dict, engine: str = "edge") -> tuple[np.ndarray, list[float],
     for i, beat in enumerate(story["beats"]):
         mp3, wav = WORK / f"voice_{i}.mp3", WORK / f"voice_{i}.wav"
         spoken, parts = pronounce(beat["text"])
-        if engine in ("gemini", "kokoro"):
+        if engine in ("azure-fa", "gemini", "kokoro"):
             bwords = synth(spoken, wav)
         else:
             bwords = asyncio.run(_tts(spoken, mp3))
