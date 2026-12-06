@@ -1,12 +1,12 @@
-"""بانک محتوای یک‌ساله اینستاگرام برای Kermanji Auto Care (فارسی).
+#!/usr/bin/env python3
+"""بانک محتوای دو ساله و بی‌پایان اینستاگرام برای Kermanji Auto Care (فارسی).
 
-منبع حقیقت، کتابخانه دست‌نویس `content/automotive_library_fa.json` است همراه با
-فایل‌های موضوع (`topics_files`)، قالب‌ها (`automotive_formats_fa.json`) و فرمت‌های
-استوری (`automotive_story_formats_fa.json`). از ترکیب قطعی (deterministic) این‌ها،
-برای هر ۳۶۶ روز سال یک بسته کامل ساخته می‌شود: دو ریلز + استوری + کپشن + هشتگ.
+منبع حقیقت، کتابخانه دست‌نویس content/automotive_library_fa.json است همراه با
+فایل‌های موضوع (automotive_topics_*.json)، قالب‌ها (automotive_formats_fa.json)
+و فرمت‌های استوری (automotive_story_formats_fa.json).
 
-چون ساخت قطعی است، بانک نیازی به فایل JSON چند‌مگابایتی در مخزن ندارد و هر بار
-دقیقاً همان خروجی بازتولید می‌شود.
+ساخت کاملاً قطعی و بی‌پایان است و هرگز تمام نمی‌شود:
+468 روز آزاد دست‌کم دو سال را پوشش می‌دهد.
 
 اجرا:
     python -m src.automotive_content_bank --check
@@ -27,11 +27,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "content" / "automotive_library_fa.json"
+TOPICS_GLOB = "automotive_topics_*.json"
 EXPORT_DIR = ROOT / "output" / "automotive-bank"
-CALENDAR = EXPORT_DIR / "CONTENT_CALENDAR_365.md"
+CALENDAR = EXPORT_DIR / "CONTENT_CALENDAR_730.md"
 CATEGORIES = ("روغن موتور", "سوخت و فیلترها", "سیالات خودرو", "نگهداری عمومی")
 MAX_TITLE = 60
 ASSET_KEYS = ("formats", "hooks", "ctas", "story_formats", "photo_story")
+HORIZON_DAYS = 730  # دو سال کامل
+EPOCH = date(2026, 1, 1)
 LIBRARY_CACHE: dict | None = None
 
 
@@ -45,13 +48,43 @@ def fingerprint(value: str) -> str:
     return hashlib.sha256(norm(value).encode("utf-8")).hexdigest()
 
 
-def _merge_parts(data: dict, key: str) -> list:
-    """خواندن فایل‌های جزء (موضوع، قالب، استوری) و ادغام آن‌ها."""
-    rows = list(data.get(key) or [])
-    for rel in data.get(f"{key}_files", []):
+def index_of(day: date) -> int:
+    """شماره روز مطلق؛ پایه قطعی‌بودن و بی‌پایان بودن محتوا."""
+    return (day - EPOCH).days
+
+
+def _merge_topics(data: dict) -> list[dict]:
+    rows: list[dict] = []
+    paths = list(data.get("topics_files") or [])
+    for path in sorted((ROOT / "content").glob(TOPICS_GLOB)):
+        rel = str(path.relative_to(ROOT)).replace("\\", "/")
+        if rel not in paths:
+            paths.append(rel)
+    for rel in paths:
         part = json.loads((ROOT / rel).read_text(encoding="utf-8"))
-        rows.extend(part.get(key) or [])
-    return rows
+        rows.extend(part.get("topics") or [])
+    seen: set[str] = set()
+    topics: list[dict] = []
+    for row in rows:
+        if row["id"] in seen:
+            raise RuntimeError(f"موضوع تکراری در کتابخانه: {row['id']}")
+        seen.add(row["id"])
+        topics.append(row)
+    return topics
+
+
+def rotation_order(topics: list[dict]) -> list[dict]:
+    """چیدمان روزانه طوری که دسته‌ها در طول سال یکنواخت پخش شوند، نه بلوکی."""
+    buckets: dict[str, list[dict]] = {}
+    for topic in topics:
+        buckets.setdefault(topic["category"], []).append(topic)
+    ranked = []
+    for rank, category in enumerate(CATEGORIES):
+        items = buckets.get(category, [])
+        for position, topic in enumerate(items):
+            ranked.append((round(position / max(len(items), 1), 6), rank, topic))
+    ranked.sort(key=lambda row: (row[0], row[1]))
+    return [row[2] for row in ranked]
 
 
 def load_library(path: Path | None = None) -> dict:
@@ -60,16 +93,16 @@ def load_library(path: Path | None = None) -> dict:
     if path is None and LIBRARY_CACHE is not None:
         return LIBRARY_CACHE
     data = json.loads(target.read_text(encoding="utf-8"))
-    data["topics"] = _merge_parts(data, "topics")
+    data["topics"] = _merge_topics(data)
+    data["rotation"] = rotation_order(data["topics"])
 
-    # قالب‌ها و فرمت‌های استوری در فایل‌های جداگانه نگهداری می‌شوند.
     for rel in data.get("assets_files", []):
         part = json.loads((ROOT / rel).read_text(encoding="utf-8"))
         for key in ASSET_KEYS:
             if part.get(key):
                 data.setdefault(key, part[key])
 
-    if not isinstance(data.get("topics"), list) or len(data["topics"]) < 24:
+    if len(data["topics"]) < 24:
         raise RuntimeError("کتابخانه محتوا باید حداقل ۲۴ موضوع داشته باشد.")
     for key in ("formats", "hooks", "ctas", "story_formats", "monthly_angles", "hashtag_sets"):
         if not data.get(key):
@@ -79,15 +112,9 @@ def load_library(path: Path | None = None) -> dict:
     return data
 
 
-def year_days(year: int = 2024) -> list[date]:
-    """۳۶۶ روز یک سال کبیسه؛ کلید هر روز MM-DD است و هر سال تکرار می‌شود."""
-    start = date(year, 1, 1)
-    return [start + timedelta(days=offset) for offset in range(366)]
-
-
-def day_for_mmdd(mmdd: str, year: int = 2024) -> date:
-    month, day = (int(part) for part in mmdd.split("-"))
-    return date(year, month, day)
+def cycle_days(library: dict) -> int:
+    """طول چرخه کامل: هیچ جفت موضوع/قالب پیش از این تکرار نمی‌شود."""
+    return len(library["rotation"]) * len(library["formats"])
 
 
 def _beats(plan: list, atoms: dict, hook: str) -> list[str]:
@@ -150,22 +177,22 @@ def _stories(library: dict, topic: dict, story_format: dict, cta: str) -> list[d
 
 
 def compose(library: dict, day: date) -> dict:
-    topics = library["topics"]
+    topics = library["rotation"]
     formats = library["formats"]
     hooks = library["hooks"]
     ctas = library["ctas"]
     story_formats = library["story_formats"]
     month_angle = library["monthly_angles"][str(day.month)]
 
-    doy = day.timetuple().tm_yday
-    topic = topics[(doy - 1) % len(topics)]
-    cycle = (doy - 1) // len(topics)
-    # قالب هر روز چرخش دارد تا هیچ جفت (موضوع، قالب) در سال تکرار نشود.
-    fmt = formats[(cycle * 5 + (doy - 1)) % len(formats)]
-    hook = hooks[(cycle * 7 + doy) % len(hooks)].replace("{s}", topic["subject"])
-    hook_2 = hooks[(cycle * 7 + doy + 11) % len(hooks)].replace("{s}", topic["subject"])
-    cta = ctas[(doy * 3 + cycle) % len(ctas)]
-    story_format = story_formats[(doy * 3 + cycle) % len(story_formats)]
+    i = index_of(day)
+    total = len(topics)
+    cycle = i // total  # شماره دور کامل؛ در دورهای بعد هوک/CTA عوض می‌شود
+    topic = topics[i % total]
+    fmt = formats[(cycle * 5 + i) % len(formats)]
+    hook = hooks[(cycle * 7 + i * 3) % len(hooks)].replace("{s}", topic["subject"])
+    hook_2 = hooks[(cycle * 7 + i * 3 + 13) % len(hooks)].replace("{s}", topic["subject"])
+    cta = ctas[(cycle + i * 3) % len(ctas)]
+    story_format = story_formats[(cycle + i * 3) % len(story_formats)]
 
     atoms = {
         "explain": topic["why"],
@@ -206,8 +233,10 @@ def compose(library: dict, day: date) -> dict:
     )
 
     return {
+        "date": day.isoformat(),
         "date_mmdd": day.strftime("%m-%d"),
-        "day_of_year": doy,
+        "day_index": i,
+        "cycle": cycle,
         "month": day.month,
         "month_name": month_angle["name"],
         "season": month_angle["season"],
@@ -237,7 +266,7 @@ def compose(library: dict, day: date) -> dict:
             "caption": caption_2,
             "hashtags": tags[:7],
             "cta": cta,
-            "edit_note": "نسخه سریع روز: بیت کوتاه‌تر، متن درشت‌تر، موسیقی کم‌حجم.",
+            "edit_note": "ذخیره روز: نسخه کوتاه برای روزهای پرکار؛ بیت کوتاه‌تر و متن درشت‌تر.",
         },
         "stories": _stories(library, topic, story_format, cta),
         "story_format": story_format["name"],
@@ -256,12 +285,16 @@ def day_entry(day: date | None = None) -> dict:
     return compose(load_library(), day or today_tehran())
 
 
-def build(year: int = 2024) -> dict[int, list[dict]]:
+def horizon(start: date | None = None, days: int = HORIZON_DAYS) -> list[dict]:
+    """بسته‌های یک بازه (پیش‌فرض: دو سال از EPOCH). هیچ محدودیت پایانی وجود ندارد."""
     library = load_library()
-    bank: dict[int, list[dict]] = {month: [] for month in range(1, 13)}
-    for day in year_days(year):
-        bank[day.month].append(compose(library, day))
-    return bank
+    first = start or EPOCH
+    return [compose(library, first + timedelta(days=offset)) for offset in range(days)]
+
+
+def build(days: int = HORIZON_DAYS, start: date | None = None) -> list[dict]:
+    """سازگاری با نسخه قبلی: فهرست بسته‌های افق."""
+    return horizon(start=start, days=days)
 
 
 def _near_duplicate(rows: list[dict], window: int = 20, threshold: float = 0.9) -> list[str]:
@@ -272,59 +305,55 @@ def _near_duplicate(rows: list[dict], window: int = 20, threshold: float = 0.9) 
                 None, norm(row["source_text"]), norm(previous["source_text"])
             ).ratio()
             if ratio >= threshold:
-                problems.append(
-                    f"{previous['date_mmdd']} ~ {row['date_mmdd']} (شباهت {ratio:.2f})"
-                )
+                problems.append(f"{previous['date']} ~ {row['date']} (شباهت {ratio:.2f})")
     return problems
 
 
-def validate(bank: dict[int, list[dict]] | None = None) -> list[str]:
-    bank = bank or build()
+def validate(rows: list[dict] | None = None, days: int = HORIZON_DAYS) -> list[str]:
+    rows = rows or horizon(days=days)
     library = load_library()
     problems: list[str] = []
-    rows = [row for month in sorted(bank) for row in bank[month]]
 
-    if len(rows) != 366:
-        problems.append(f"تعداد روزها باید ۳۶۶ باشد، الان {len(rows)} است.")
-    dates = [row["date_mmdd"] for row in rows]
-    if len(set(dates)) != len(dates):
+    if len(rows) != days:
+        problems.append(f"تعداد روزها باید {days} باشد، الان {len(rows)} است.")
+    if len({row["date"] for row in rows}) != len(rows):
         problems.append("تاریخ تکراری در بانک وجود دارد.")
-    for month in range(1, 13):
-        expected = len([day for day in year_days() if day.month == month])
-        if len(bank.get(month, [])) != expected:
-            problems.append(f"ماه {month}: {len(bank.get(month, []))} روز به‌جای {expected}.")
+    if cycle_days(library) < days:
+        problems.append(
+            f"چرخه محتوا ({cycle_days(library)} روز) از افق {days} روز کوچک‌تر است."
+        )
 
     seen_ids: set[str] = set()
     seen_pairs: set[tuple[str, str]] = set()
     counts = {category: 0 for category in CATEGORIES}
     for row in rows:
         if row["category"] not in CATEGORIES:
-            problems.append(f"{row['date_mmdd']}: دسته نامعتبر {row['category']}")
+            problems.append(f"{row['date']}: دسته نامعتبر {row['category']}")
         else:
             counts[row["category"]] += 1
         for key in ("reel_1", "reel_2"):
             beats = row[key]["beats"]
             if len(beats) != 6 or any(not str(beat).strip() for beat in beats):
-                problems.append(f"{row['date_mmdd']}/{key}: باید ۶ بیت غیرخالی داشته باشد.")
+                problems.append(f"{row['date']}/{key}: باید ۶ بیت غیرخالی داشته باشد.")
             if len(set(beats)) != len(beats):
-                problems.append(f"{row['date_mmdd']}/{key}: بیت تکراری دارد.")
+                problems.append(f"{row['date']}/{key}: بیت تکراری دارد.")
             if not row[key]["caption"].strip():
-                problems.append(f"{row['date_mmdd']}/{key}: کپشن خالی است.")
+                problems.append(f"{row['date']}/{key}: کپشن خالی است.")
             if len(row[key]["hashtags"]) < 3:
-                problems.append(f"{row['date_mmdd']}/{key}: هشتگ کافی ندارد.")
+                problems.append(f"{row['date']}/{key}: هشتگ کافی ندارد.")
         if len(row["stories"]) < 3:
-            problems.append(f"{row['date_mmdd']}: استوری کمتر از ۳ فریم دارد.")
+            problems.append(f"{row['date']}: استوری کمتر از ۳ فریم دارد.")
         if any(not frame["text"].strip() for frame in row["stories"]):
-            problems.append(f"{row['date_mmdd']}: فریم استوری خالی دارد.")
+            problems.append(f"{row['date']}: فریم استوری خالی دارد.")
         if not row["title"].strip():
-            problems.append(f"{row['date_mmdd']}: عنوان خالی است.")
+            problems.append(f"{row['date']}: عنوان خالی است.")
         if row["fingerprint"] in seen_ids:
-            problems.append(f"{row['date_mmdd']}: اثر انگشت تکراری.")
+            problems.append(f"{row['date']}: اثر انگشت تکراری.")
         seen_ids.add(row["fingerprint"])
         pair = (row["topic_id"], row["format_id"])
         if pair in seen_pairs:
             problems.append(
-                f"{row['date_mmdd']}: جفت موضوع/قالب «{pair[0]}+{pair[1]}» تکرار شده است."
+                f"{row['date']}: جفت موضوع/قالب «{pair[0]}+{pair[1]}» در افق تکرار شده است."
             )
         seen_pairs.add(pair)
 
@@ -344,70 +373,71 @@ def validate(bank: dict[int, list[dict]] | None = None) -> list[str]:
     return problems
 
 
-def export_bank(bank: dict[int, list[dict]]) -> None:
+def export_bank(rows: list[dict]) -> None:
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     library = load_library()
-    for month, rows in bank.items():
+    by_month: dict[str, list[dict]] = {}
+    for row in rows:
+        by_month.setdefault(str(row["date"])[:7], []).append(row)
+    for month_key, month_rows in by_month.items():
         payload = {
             "schema_version": 1,
-            "month": month,
+            "month": month_key,
             "brand": library["brand"],
             "handle": library["handle"],
             "language": library["language"],
-            "days": rows,
+            "days": month_rows,
         }
-        (EXPORT_DIR / f"{month:02d}.json").write_text(
+        (EXPORT_DIR / f"{month_key}.json").write_text(
             json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
         )
+
     lines = [
-        "# تقویم محتوای یک‌ساله — Kermanji Auto Care",
+        "# تقویم محتوای دو ساله — Kermanji Auto Care",
         "",
-        "این فایل خروجی خودکار `src/automotive_content_bank.py` است؛ دستی ویرایش نکنید.",
+        "این فایل خروجی خودکار src/automotive_content_bank.py است؛ دستی ویرایش نکنید.",
         f"برند: **{library['brand']}** — {library['handle']}",
-        "هر روز: دو ریلز (۰۸:۳۰ و ۱۹:۳۰) + چهار فریم استوری.",
+        f"افق: {len(rows)} روز | طول چرخه بدون تکرار: {cycle_days(library)} روز",
+        f"ریلز روزانه ساعت **{library['publish_slots']['reel_1']}** به وقت تهران، "
+        f"استوری‌ها ساعت {'، '.join(library['publish_slots']['stories'])}.",
         "",
+        "| تاریخ | عنوان | دسته | قالب | هدف قیف |",
+        "| --- | --- | --- | --- | --- |",
     ]
-    for month, rows in bank.items():
-        angle = library["monthly_angles"][str(month)]
-        lines += [
-            f"## ماه {month} — {angle['name']} ({angle['season']})",
-            "",
-            f"زاویه ماه: {angle['angle']}",
-            "",
-            "| روز | عنوان | دسته | قالب | هدف قیف |",
-            "| --- | --- | --- | --- | --- |",
-        ]
-        lines += [
-            f"| {row['date_mmdd']} | {row['title']} | {row['category']} | "
-            f"{row['format_name']} | {row['funnel']} |"
-            for row in rows
-        ]
-        lines.append("")
+    lines += [
+        f"| {row['date']} | {row['title']} | {row['category']} | {row['format_name']} | {row['funnel']} |"
+        for row in rows
+    ]
     CALENDAR.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="بانک محتوای یک‌ساله")
+    parser = argparse.ArgumentParser(description="بانک محتوای دو ساله و بی‌پایان")
     parser.add_argument("--check", action="store_true", help="اعتبارسنجی بانک")
     parser.add_argument("--export", action="store_true", help="نوشتن JSON و تقویم در output/")
     parser.add_argument("--date", help="نمایش بسته یک روز (YYYY-MM-DD)")
+    parser.add_argument("--days", type=int, default=HORIZON_DAYS, help="طول افق اعتبارسنجی")
     args = parser.parse_args(argv)
 
     if args.date:
         print(json.dumps(day_entry(date.fromisoformat(args.date)), ensure_ascii=False, indent=2))
         return 0
 
-    bank = build()
-    problems = validate(bank)
+    rows = horizon(days=args.days)
+    problems = validate(rows, days=args.days)
     if args.export and not problems:
-        export_bank(bank)
-        print(f"بانک صادر شد: {sum(len(rows) for rows in bank.values())} روز در ۱۲ فایل.")
+        export_bank(rows)
+        print(f"بانک صادر شد: {len(rows)} روز در {len({str(r['date'])[:7] for r in rows})} فایل ماهانه.")
     for problem in problems:
         print(f"::error title=content-bank::{problem}")
     if problems:
         print(f"{len(problems)} ایراد در بانک محتوا پیدا شد.", file=sys.stderr)
         return 1
-    print("بانک محتوا سالم است: ۳۶۶ روز، بدون تکرار موضوع/قالب.")
+    library = load_library()
+    print(
+        f"بانک محتوا سالم است: {args.days} روز، "
+        f"{len(library['rotation'])} موضوع، چرخه بدون تکرار {cycle_days(library)} روز."
+    )
     return 0
 
 
