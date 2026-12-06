@@ -1,8 +1,8 @@
 name: Kermanji Auto Care — Daily Content Pack
 
-# بسته محتوای روزانه (یک ریلز ۲۰:۳۰ + استوری‌های همان محتوا) و تقویم ۱۴ روزه را
-# می‌سازد و در output/ کامیت می‌کند. هیچ چیزی در اینستاگرام منتشر نمی‌کند؛
-# انتشار دستی و با تأیید صاحب برند است.
+# بسته محتوای روزانه (یک ریلز ۲۰:۳۰ + استوری‌های همان محتوا)، تقویم ۱۴ روزه و
+# طرح زمان‌بندی بافر را می‌سازد و در output/ کامیت می‌کند. هیچ چیزی در اینستاگرام
+# منتشر نمی‌کند؛ ارسال به بافر دستی و با تأیید صاحب برند است.
 
 on:
   workflow_dispatch:
@@ -59,6 +59,15 @@ jobs:
             START=$(python -c "from src.automotive_content_engine import today_tehran; print(today_tehran().isoformat())")
           fi
           python -m src.automotive_daily_pack --date "$START" --schedule 14
+
+      - name: طرح زمان‌بندی بافر
+        run: |
+          if [ -n "${{ vars.BUFFER_MEDIA_BASE }}" ]; then
+            python -m src.buffer_schedule --days 14 --media-base "${{ vars.BUFFER_MEDIA_BASE }}"
+          else
+            echo "BUFFER_MEDIA_BASE تنظیم نشده؛ طرح با آدرس‌های نمونه ساخته می‌شود."
+            python -m src.buffer_schedule --days 14
+          fi
 
       - name: آرشیو بسته و تقویم روز
         run: |
