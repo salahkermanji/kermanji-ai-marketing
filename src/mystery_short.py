@@ -537,12 +537,17 @@ def _kokoro_synth(text: str, wav: Path) -> list[dict]:
     from src import kokoro_tts
     return estimate_words(text, kokoro_tts.synth(text, wav, SR))
 
+def _azure_fa_synth(text: str, wav: Path) -> list[dict]:
+    """Native Iranian Persian neural narration; no non-Persian fallback."""
+    from src import azure_fa_tts
+    return estimate_words(text, azure_fa_tts.synth(text, wav, SR))
+
 
 def narrate(story: dict, engine: str = "edge") -> tuple[np.ndarray, list[float], list[dict]]:
     """Returns mono narration, per-beat slot durations and global word timings."""
     pieces, durations, words = [], [], []
     clock = 0.0
-    synth = {"gemini": _gemini_synth, "kokoro": _kokoro_synth}.get(engine, _synth)
+    synth = {"azure-fa": _azure_fa_synth, "gemini": _gemini_synth, "kokoro": _kokoro_synth}.get(engine, _synth)
     for i, beat in enumerate(story["beats"]):
         mp3, wav = WORK / f"voice_{i}.mp3", WORK / f"voice_{i}.wav"
         spoken, parts = pronounce(beat["text"])
@@ -552,7 +557,7 @@ def narrate(story: dict, engine: str = "edge") -> tuple[np.ndarray, list[float],
             bwords = asyncio.run(_tts(spoken, mp3))
             to_wav(mp3, wav)
         if voice_check.ENABLED:
-            parts, bwords = voice_check.review_beat(beat["text"], parts, bwords, wav, "en", synth,
+            parts, bwords = voice_check.review_beat(beat["text"], parts, bwords, wav, "fa", synth,
                                                     key=str.lower)
             spoken = " ".join(parts)
         audio = read_wav(wav)
@@ -562,7 +567,7 @@ def narrate(story: dict, engine: str = "edge") -> tuple[np.ndarray, list[float],
         if engine in ("gemini", "kokoro"):
             # No word boundaries from these voices: take real word times from the listening model
             # (owner, Oct 9: captions ran ahead of the voice), else spread the script over the speech.
-            real = voice_check.align(beat["text"], wav, "en") if voice_check.ENABLED else None
+            real = voice_check.align(beat["text"], wav, "fa") if voice_check.ENABLED else None
             if real:
                 bwords = [{"text": w["text"].strip(_EDGE), "start": w["start"], "end": w["end"],
                            "punct": bool(re.search(r"[.?!,:;]$", w["text"]))} for w in real]
@@ -1112,8 +1117,18 @@ def build(story: dict) -> dict:
             log(f"second shot {i + 1} skipped: {type(exc).__name__}: {str(exc)[:160]}")
             extras.append(None)
 
-    engine = "edge"
-    if gemini_tts.available():
+    # Persian narration is fail-closed: no non-Persian fallback is permitted.
+    from src import azure_fa_tts
+    if not azure_fa_tts.configured():
+        raise RuntimeError(
+            "Native Persian narration is not configured. Add AZURE_SPEECH_KEY and "
+            "AZURE_SPEECH_REGION GitHub Actions secrets before rendering."
+        )
+    voice, durations, words = narrate(story, "azure-fa")
+    engine = f"azure:{os.getenv('AZURE_SPEECH_VOICE', 'fa-IR-FaridNeural')}"
+    log(f"Persian voice selected: {engine}")
+
+    if False and gemini_tts.available():
         try:
             voice, durations, words = narrate(story, "gemini")
             engine = f"gemini:{gemini_tts.MODEL}:{gemini_tts.VOICE}"
@@ -1123,7 +1138,7 @@ def build(story: dict) -> dict:
             voice_check.EVENTS.clear()
     else:
         log("Gemini voice off (no GEMINI_API_KEY or NABZ_EN_TTS=edge)")
-    if engine == "edge" and os.getenv("NABZ_KOKORO", "1") == "1":
+    if False and engine == "edge" and os.getenv("NABZ_KOKORO", "1") == "1":
         try:
             from src import kokoro_tts
             voice, durations, words = narrate(story, "kokoro")
