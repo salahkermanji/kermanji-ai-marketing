@@ -101,15 +101,32 @@ jobs:
         if: steps.gate.outputs.done == 'no'
         run: |
           set -o pipefail
-          python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --story-cards 2>&1 | tail -20
+          python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --story-cards 2>&1 | tee /tmp/story-cards.log | tail -20
 
       - name: Render the Reel (quality gated)
         if: steps.gate.outputs.done == 'no'
-        continue-on-error: true
         id: render
         run: |
           set -o pipefail
-          python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --render 2>&1 | tail -80
+          python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --render 2>&1 | tee /tmp/render.log | tail -80
+
+      - name: Save render diagnostics
+        if: always() && steps.gate.outputs.done == 'no'
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          mkdir -p media/diagnostics
+          OUT="media/diagnostics/$DAY-render.log"
+          {
+            echo "# $DAY — outcome: ${{ steps.render.outcome }}"
+            [ -f output/automotive-short/error.txt ] && cat output/automotive-short/error.txt
+            echo
+            echo "--- log tail ---"
+            [ -f /tmp/render.log ] && tail -120 /tmp/render.log
+          } > "$OUT"
+          git add -f "$OUT"
+          git commit -m "diag: render log for $DAY [skip ci]" || exit 0
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
 
       - name: Commit media into the repo
         if: always() && steps.gate.outputs.done == 'no'
@@ -178,6 +195,7 @@ jobs:
             output/automotive-short/final_short.mp4
             output/automotive-short/thumbnail.jpg
             output/automotive-short/metadata.json
+            output/automotive-short/error.txt
             output/automotive-short/stories/*.jpg
 
       - name: Summary
@@ -188,7 +206,6 @@ jobs:
             echo "### Kermanji Auto Care — $DAY"
             echo ""
             echo "- رندر: ${{ steps.render.outcome }}"
-            echo "- ریلز: $( [ -f \"media/reels/$DAY.mp4\" ] && echo 'آماده' || echo 'ساخته نشد' )"
             echo "- استوری: $(ls media/stories/$DAY-*.jpg 2>/dev/null | wc -l) کارت"
             echo "- وضعیت زمان‌بندی: $( [ -f \"media/scheduled/$DAY.txt\" ] && echo 'در بافر ثبت شد' || echo 'ثبت نشد' )"
           } >> "$GITHUB_STEP_SUMMARY"
