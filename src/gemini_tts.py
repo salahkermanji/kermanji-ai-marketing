@@ -219,6 +219,7 @@ def request(text: str, style: str = STYLE, voice: str = VOICE, model: str = MODE
     raise RuntimeError(f"Gemini TTS kept failing: {type(last).__name__}: {last}")
 
 
+
 def synth(text: str, wav: Path, sr: int = 44100, style: str = STYLE, voice: str = VOICE,
           deepen: float = DEEPEN) -> float:
     audio, mime = request(text, style, voice)

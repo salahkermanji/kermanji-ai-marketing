@@ -1,0 +1,91 @@
+name: Kermanji Auto Care — Manual Reel render (review only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Content date (YYYY-MM-DD)
+        required: false
+        type: string
+      confirm_render:
+        description: Confirm image and voice generation for review (never publishes)
+        required: true
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kermanji-manual-reel-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: inputs.confirm_render == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NABZ_FA_GEMINI_MODEL: "gemini-3.8-flash-tts"
+      NABZ_FA_GEMINI_VOICE: "Achird"
+      NABZ_VOICE_CHECK: "1"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      NABZ_GEMINI_GAP: "21"
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      NABZ_RECORD_STORY: "0"
+      NABZ_PRECHECK_YOUTUBE: "0"
+      NABZ_IMAGE_PROVIDERS: "cloudflare,pollinations,huggingface,horde"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install render dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install gradio_client huggingface_hub "faster-whisper>=1.1,<2"
+      - name: Restore Gemini audio cache
+        uses: actions/cache@v4
+        with:
+          path: .tts_cache
+          key: kermanji-tts-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            kermanji-tts-${{ runner.os }}-
+      - name: Render one Reel for review only
+        run: |
+          if [ -n "${{ inputs.date }}" ]; then
+            python -m src.automotive_reel --date "${{ inputs.date }}" --render
+          else
+            python -m src.automotive_reel --render
+          fi
+      - name: Persist content archive after quality gate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/automotive_content_archive.json output/automotive-content/
+          git diff --cached --quiet && exit 0
+          git commit -m "content(automotive): archive quality-gated Reel script [skip ci]"
+          git push origin "HEAD:${{ github.ref_name }}"
+      - name: Upload review package
+        uses: actions/upload-artifact@v4
+        with:
+          name: kermanji-reel-review-${{ github.run_number }}
+          path: |
+            output/automotive-short/final_short.mp4
+            output/automotive-short/thumbnail.jpg
+            output/automotive-short/metadata.json
+            output/automotive-short/story.json
+            output/automotive-short/quality.json
+          if-no-files-found: error
+          retention-days: 14

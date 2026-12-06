@@ -1,0 +1,62 @@
+name: Kermanji Auto Care — Offline regression tests
+
+on:
+  push:
+    branches:
+      - feature/instagram-autoservice
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kermanji-offline-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-tests:
+    name: Offline checks (no publishing, no paid APIs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: .
+      NABZ_VOICE_CHECK: "0"
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Compile source, scripts and tests
+        run: python -m compileall -q src scripts tests
+      - name: Validate automotive topic bank
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("content/automotive_topics_fa.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          assert data.get("brand") == "Kermanji Auto Care"
+          assert data.get("handle") == "@AutoService_Kermanji"
+          seeds = data.get("seeds")
+          assert isinstance(seeds, list) and seeds, "topic bank is empty"
+          required = {"id", "category", "title"}
+          assert all(required.issubset(x) for x in seeds), "invalid topic seed"
+          assert len({x["id"] for x in seeds}) == len(seeds), "duplicate topic IDs"
+          print(f"Validated {len(seeds)} unique Persian automotive topics")
+          PY
+      - name: Run automotive engine dry-run
+        run: python -m src.automotive_content_engine --dry-run --count 1
+      - name: Run offline regression tests
+        run: python -m unittest discover -s tests -v
