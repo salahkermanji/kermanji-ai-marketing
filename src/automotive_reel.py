@@ -39,6 +39,23 @@ if not hasattr(renderer, "_azure_fa_synth"):
     renderer._azure_fa_synth = _unavailable_azure_fa
 
 
+_ORIGINAL_NARRATE = renderer.narrate
+
+
+def _narrate_with_fallback(story, engine: str = "gemini-fa"):
+    """اگر سهمیهٔ Gemini تمام شده باشد، روایت با موتور edge ساخته می‌شود."""
+    try:
+        return _ORIGINAL_NARRATE(story, engine)
+    except RuntimeError as exc:
+        if os.getenv("NABZ_VOICE_FALLBACK", "1") == "0":
+            raise
+        print(f"[auto-care] {engine} ناموفق بود ({exc})؛ ساخت صدا با موتور edge")
+        return _ORIGINAL_NARRATE(story, "edge")
+
+
+renderer.narrate = _narrate_with_fallback
+
+
 def caption_font_path() -> str | None:
     """فونت کپشن: متغیر محیطی، بعد فونت داخل ریپو، بعد فونت‌های سیستم."""
     candidates = [
