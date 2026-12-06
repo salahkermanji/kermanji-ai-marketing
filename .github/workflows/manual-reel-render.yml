@@ -58,9 +58,9 @@ jobs:
           cache: pip
       - name: Install render dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
-          python -m pip install gradio_client huggingface_hub "faster-whisper>=1.1,<2"
+          python -m pip install -q --upgrade pip
+          python -m pip install -q -r requirements.txt
+          python -m pip install -q gradio_client huggingface_hub "faster-whisper>=1.1,<2"
       - name: Restore Gemini audio cache
         uses: actions/cache@v4
         with:
@@ -70,10 +70,11 @@ jobs:
             kermanji-tts-${{ runner.os }}-
       - name: Render one Reel for review only
         run: |
+          set -o pipefail
           if [ -n "${{ inputs.date }}" ]; then
-            python -m src.automotive_reel --date "${{ inputs.date }}" --render
+            python -m src.automotive_reel --date "${{ inputs.date }}" --render 2>&1 | tail -80
           else
-            python -m src.automotive_reel --render
+            python -m src.automotive_reel --render 2>&1 | tail -80
           fi
       - name: Persist content archive after quality gate
         run: |
@@ -93,7 +94,6 @@ jobs:
           if [ -f output/automotive-short/thumbnail.jpg ]; then
             cp output/automotive-short/thumbnail.jpg "media/stories/$DAY-1.jpg"
           fi
-          # رسانه‌های قدیمی‌تر از ۴ روز پاک می‌شوند تا ریپو سنگین نشود
           find media/reels media/stories -type f \( -name '*.mp4' -o -name '*.jpg' \) -mtime +4 -print -delete || true
           git add -A media/reels media/stories
           git diff --cached --quiet && { echo "چیزی برای کامیت نیست"; exit 0; }
@@ -119,6 +119,7 @@ jobs:
             python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" --no-stories --push
           fi
       - name: Upload review package
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kermanji-reel-review-${{ github.run_number }}
@@ -128,5 +129,5 @@ jobs:
             output/automotive-short/metadata.json
             output/automotive-short/story.json
             output/automotive-short/quality.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
