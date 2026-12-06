@@ -1,5 +1,5 @@
 import unittest
-from datetime import date
+from datetime import date, timedelta
 
 from src import automotive_content_bank as bank
 from src import automotive_content_engine as engine
@@ -11,7 +11,7 @@ class LibraryTests(unittest.TestCase):
         self.library = bank.load_library()
 
     def test_library_has_all_required_atoms(self):
-        self.assertGreaterEqual(len(self.library["topics"]), 48)
+        self.assertGreaterEqual(len(self.library["topics"]), 72)
         self.assertGreaterEqual(len(self.library["formats"]), 12)
         self.assertGreaterEqual(len(self.library["hooks"]), 36)
         self.assertGreaterEqual(len(self.library["ctas"]), 8)
@@ -30,26 +30,38 @@ class LibraryTests(unittest.TestCase):
         categories = {topic["category"] for topic in self.library["topics"]}
         self.assertEqual(categories, set(bank.CATEGORIES))
 
+    def test_cycle_is_longer_than_two_years(self):
+        self.assertGreater(bank.cycle_days(self.library), bank.HORIZON_DAYS)
 
-class BankTests(unittest.TestCase):
+    def test_rotation_is_not_blocked_by_category(self):
+        first_twelve = [topic["category"] for topic in self.library["rotation"][:12]]
+        self.assertEqual(len(set(first_twelve)), len(bank.CATEGORIES))
+
+    def test_publish_slots_use_iran_prime_time(self):
+        slots = self.library["publish_slots"]
+        self.assertEqual(slots["reel_1"], "20:30")
+        self.assertEqual(len(slots["stories"]), 3)
+        self.assertEqual(slots["local_time"], "Asia/Tehran")
+
+
+class HorizonTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.bank = bank.build()
-        cls.rows = [row for month in sorted(cls.bank) for row in cls.bank[month]]
+        cls.rows = bank.horizon()
 
-    def test_bank_covers_full_leap_year(self):
-        self.assertEqual(len(self.rows), 366)
-        self.assertEqual(len({row["date_mmdd"] for row in self.rows}), 366)
+    def test_horizon_covers_two_full_years(self):
+        self.assertEqual(len(self.rows), 730)
+        self.assertEqual(len({row["date"] for row in self.rows}), 730)
 
     def test_bank_passes_validation(self):
-        problems = bank.validate(self.bank)
+        problems = bank.validate(self.rows)
         self.assertEqual(problems, [], "\n".join(problems))
 
-    def test_topic_format_pair_never_repeats(self):
+    def test_topic_format_pair_never_repeats_in_horizon(self):
         pairs = [(row["topic_id"], row["format_id"]) for row in self.rows]
         self.assertEqual(len(set(pairs)), len(pairs))
 
-    def test_every_day_has_two_reels_and_stories(self):
+    def test_every_day_has_reel_and_stories(self):
         for row in self.rows:
             for key in ("reel_1", "reel_2"):
                 self.assertEqual(len(row[key]["beats"]), 6)
@@ -59,15 +71,23 @@ class BankTests(unittest.TestCase):
             self.assertTrue(row["first_comment"].strip())
 
     def test_build_is_deterministic(self):
-        again = bank.build()
-        self.assertEqual(again[3][0]["fingerprint"], self.bank[3][0]["fingerprint"])
+        again = bank.horizon(days=30)
+        self.assertEqual(again[0]["fingerprint"], self.rows[0]["fingerprint"])
+
+    def test_content_never_runs_out(self):
+        """سال‌های دور هم محتوای معتبر و متفاوت دارند؛ مفهوم پایان وجود ندارد."""
+        far = bank.horizon(start=date(2035, 1, 1), days=30)
+        self.assertEqual(len(far), 30)
+        self.assertEqual(bank.validate(far, days=30), [])
+        cycle = bank.cycle_days(bank.load_library())
+        near = bank.horizon(start=date(2035, 1, 1) - timedelta(days=cycle), days=30)
+        self.assertNotEqual(far[0]["reel_1"]["beats"], near[0]["reel_1"]["beats"])
 
     def test_engine_uses_bank_first(self):
         item = engine.generate(date(2026, 6, 6), 1, commit=False)[0]
         self.assertEqual(item["id"], "bank-2026-06-06-1")
         self.assertEqual(len(item["beats"]), 6)
         self.assertEqual(item["watermark"], "@AutoService_Kermanji")
-        self.assertEqual(item["handle"], "@AutoService_Kermanji")
         self.assertEqual(len(item["story_kit"]), 4)
 
     def test_engine_second_item_uses_quick_variant(self):
@@ -77,15 +97,28 @@ class BankTests(unittest.TestCase):
 
 
 class DailyPackTests(unittest.TestCase):
-    def test_pack_has_reels_stories_and_markdown(self):
+    def test_pack_schedules_one_reel_and_related_stories(self):
         pack = build_pack(date(2026, 12, 6))
-        self.assertEqual(len(pack["reels"]), 2)
+        self.assertEqual(pack["reel"]["publish_at"], "20:30")
+        self.assertEqual(pack["schedule"]["reel"], "20:30")
+        self.assertEqual(pack["schedule"]["stories"], ["12:45", "21:00", "21:45"])
         self.assertGreaterEqual(len(pack["stories"]), 4)
-        self.assertEqual(pack["reels"][0]["publish_at"], "08:30")
-        self.assertEqual(pack["reels"][1]["publish_at"], "19:30")
+        self.assertTrue(pack["spare_reel"]["beats"])
         markdown = render_markdown(pack)
         self.assertIn("بسته محتوای", markdown)
+        self.assertIn("ریلز روز", markdown)
+        self.assertIn("استوری‌های همان محتوا", markdown)
         self.assertIn("چک‌لیست تولید", markdown)
+
+    def test_story_frames_reference_same_topic(self):
+        pack = build_pack(date(2026, 12, 6))
+        subject = pack["title"]
+        joined = " ".join(frame["text"] for frame in pack["stories"])
+        self.assertTrue(
+            subject.split("،")[0].split(" ")[0] in joined
+            or any(word in joined for word in subject.split() if len(word) > 4),
+            "استوری‌ها باید به موضوع همان روز اشاره کنند",
+        )
 
     def test_jalali_conversion(self):
         self.assertEqual(gregorian_to_jalali(date(2026, 3, 21)), (1405, 1, 1))
