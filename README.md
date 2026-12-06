@@ -9,7 +9,7 @@
 - موتور اولیه تولید متن و آرشیو موضوعات خودرو در `src/automotive_content_engine.py`.
 - بانک موضوعات اولیه در `content/automotive_topics_fa.json`.
 - تست‌های موتور محتوا در `tests/test_automotive_content_engine.py`.
-- workflow تست آفلاین؛ بدون ارسال به Buffer.
+- workflow تست آفلاین برگرفته از ساختار تست ZIP، با تطبیق با فایل‌های مهاجرت‌یافته این شاخه: کامپایل، اعتبارسنجی بانک موضوعات، dry-run موتور و تست‌های unittest؛ بدون Buffer، انتشار یا فراخوانی API پولی.
 - انتشار واقعی Instagram غیرفعال است و هیچ Reel یا Story به حساب ارسال نمی‌شود.
 
 ## اجرای محلی
