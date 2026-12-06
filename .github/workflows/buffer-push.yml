@@ -1,0 +1,81 @@
+name: Kermanji Auto Care — Buffer Push (manual)
+
+# فقط دستی اجرا می‌شود و پیش‌فرضش «فقط طرح» است. برای ارسال واقعی باید
+# push را روی true بگذارید. ریلز ۲۰:۳۰ و استوری‌های همان روز در بافر
+# زمان‌بندی می‌شوند؛ انتشار در زمان مقرر را بافر انجام می‌دهد.
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: چند روز (۱ تا ۳۰)
+        default: "1"
+        required: true
+      start:
+        description: تاریخ شروع YYYY-MM-DD (خالی = امروز به وقت تهران)
+        required: false
+      media_base:
+        description: آدرس عمومی رسانه (خالی = متغیر BUFFER_MEDIA_BASE)
+        required: false
+      push:
+        description: ارسال واقعی به بافر؟
+        type: choice
+        options:
+          - "false"
+          - "true"
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  buffer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: .
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
+      MEDIA_BASE: ${{ inputs.media_base || vars.BUFFER_MEDIA_BASE }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: بررسی تنظیمات
+        run: |
+          if [ "${{ inputs.push }}" = "true" ]; then
+            [ -n "$BUFFER_API_KEY" ] || { echo "::error::secret BUFFER_API_KEY تنظیم نشده است."; exit 1; }
+            [ -n "$BUFFER_CHANNEL_ID" ] || { echo "::error::variable BUFFER_CHANNEL_ID تنظیم نشده است."; exit 1; }
+          fi
+          if [ -z "$MEDIA_BASE" ]; then
+            echo "::warning::BUFFER_MEDIA_BASE خالی است؛ آدرس‌های نمونه استفاده می‌شوند و ارسال واقعی ممکن نیست."
+          fi
+          echo "کانال: ${BUFFER_CHANNEL_ID:-تعیین نشده}"
+
+      - name: ساخت طرح و ارسال
+        run: |
+          ARGS="--days ${{ inputs.days }}"
+          if [ -n "${{ inputs.start }}" ]; then
+            ARGS="$ARGS --start ${{ inputs.start }}"
+          fi
+          if [ -n "$MEDIA_BASE" ]; then
+            ARGS="$ARGS --media-base $MEDIA_BASE"
+          fi
+          if [ "${{ inputs.push }}" = "true" ]; then
+            echo "حالت ارسال واقعی به بافر."
+            python -m src.buffer_schedule $ARGS --push
+          else
+            echo "حالت خشک: فقط طرح ساخته می‌شود."
+            python -m src.buffer_schedule $ARGS
+          fi
+
+      - name: آپلود طرح برای بازبینی
+        uses: actions/upload-artifact@v4
+        with:
+          name: buffer-plan-${{ github.run_number }}
+          path: output/automotive-content/buffer_posts.json
+          if-no-files-found: error
+          retention-days: 14
