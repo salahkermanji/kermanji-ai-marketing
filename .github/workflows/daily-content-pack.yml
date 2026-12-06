@@ -1,0 +1,70 @@
+name: Kermanji Auto Care — Daily Content Pack
+
+# بسته محتوای روزانه (دو ریلز + استوری) را می‌سازد و در output/ کامیت می‌کند.
+# هیچ چیزی در اینستاگرام منتشر نمی‌کند؛ انتشار دستی و با تأیید صاحب برند است.
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: تاریخ میلادی YYYY-MM-DD (خالی = امروز به وقت تهران)
+        required: false
+        type: string
+  schedule:
+    # ۰۸:۰۰ تهران (UTC+3:30)
+    - cron: "30 4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kermanji-daily-pack
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: .
+      PACK_DATE: ${{ inputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: اعتبارسنجی بانک یک‌ساله
+        run: python -m src.automotive_content_bank --check
+
+      - name: ساخت بسته امروز
+        run: |
+          if [ -n "$PACK_DATE" ]; then
+            python -m src.automotive_daily_pack --date "$PACK_DATE" --write
+          else
+            python -m src.automotive_daily_pack --write
+          fi
+
+      - name: تست‌های محتوا
+        run: python -m unittest tests.test_content_bank -v
+
+      - name: آرشیو بسته روز
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/automotive-content/
+          git diff --cached --quiet && exit 0
+          git commit -m "content(automotive): daily pack [skip ci]"
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: آپلود بسته برای بازبینی
+        uses: actions/upload-artifact@v4
+        with:
+          name: kermanji-daily-pack-${{ github.run_number }}
+          path: |
+            output/automotive-content/
+          if-no-files-found: error
+          retention-days: 30
