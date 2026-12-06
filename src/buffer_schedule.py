@@ -40,6 +40,9 @@ OUT = ROOT / "output" / "automotive-content" / "buffer_posts.json"
 ENDPOINT = "https://api.buffer.com"
 PLACEHOLDER_BASE = "https://media.example.com/kermanji"
 THUMBNAIL_OFFSET_MS = 1500
+# دفتر ثبت پست‌های ساخته‌شده در بافر؛ هر پست بلافاصله بعد از موفقیت اینجا نوشته
+# می‌شود تا اجرای دوبارهٔ همان روز پست تکراری نسازد (باگ ۲۰۲۶-۱۲-۰۶).
+LEDGER_DIR = ROOT / "media" / "scheduled"
 
 MUTATION = """
 mutation CreatePost($input: CreatePostInput!) {
@@ -112,6 +115,7 @@ def build_posts(
             posts.append(
                 {
                     "kind": row["kind"],
+                    "slot": "reel" if row["kind"] == "reel" else f"story-{frame_number}",
                     "date": pack["date"],
                     "time_tehran": row["time"],
                     "title": pack["title"],
@@ -212,14 +216,70 @@ def _post_graphql(api_key: str, post: dict, timeout: int = 30) -> dict:
     return {"ok": bool(post_data.get("id")), "id": post_data.get("id"), "dueAt": post_data.get("dueAt")}
 
 
-def push(api_key: str, posts: list[dict], timeout: int = 30) -> list[dict]:
+def ledger_path(day: str, state_dir: Path | None = None) -> Path:
+    return (state_dir or LEDGER_DIR) / f"{day}-buffer.json"
+
+
+def load_ledger(day: str, state_dir: Path | None = None) -> dict:
+    path = ledger_path(day, state_dir)
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def save_ledger(day: str, ledger: dict, state_dir: Path | None = None) -> Path:
+    path = ledger_path(day, state_dir)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(ledger, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return path
+
+
+def ledger_key(post: dict) -> str:
+    return f"{post['date']}:{post.get('slot') or post['kind']}"
+
+
+def day_is_scheduled(day: str, state_dir: Path | None = None) -> bool:
+    """آیا ریلز این تاریخ قبلاً در بافر ثبت شده است؟"""
+    return f"{day}:reel" in load_ledger(day, state_dir)
+
+
+def push(
+    api_key: str,
+    posts: list[dict],
+    timeout: int = 30,
+    state_dir: Path | None = None,
+) -> list[dict]:
+    """ارسال پست‌ها به بافر؛ هر پست فقط یک‌بار فرستاده می‌شود.
+
+    پیش از هر ارسال دفتر ثبت خوانده می‌شود: پستی که قبلاً ساخته شده دوباره
+    فرستاده نمی‌شود و بعد از هر موفقیت دفتر بلافاصله روی دیسک نوشته می‌شود،
+    بنابراین اگر وسط کار خطایی رخ دهد اجرای بعدی فقط پست‌های جامانده را
+    می‌فرستد (نه ریلز تکراری).
+    """
     results = []
+    ledgers: dict[str, dict] = {}
     for post in posts:
+        day = post["date"]
+        ledger = ledgers.setdefault(day, load_ledger(day, state_dir))
+        key = ledger_key(post)
+        label = f"{day} {post['time_tehran']} {post['kind']}"
+        if key in ledger:
+            results.append({"ok": True, "skipped": True, "id": ledger[key], "post": label})
+            continue
         try:
             outcome = _post_graphql(api_key, post, timeout=timeout)
         except (urllib.error.URLError, TimeoutError, ValueError, RuntimeError) as error:
             outcome = {"ok": False, "message": str(error)}
-        outcome["post"] = f"{post['date']} {post['time_tehran']} {post['kind']}"
+        if outcome.get("ok") and outcome.get("id"):
+            ledger[key] = outcome["id"]
+            save_ledger(day, ledger, state_dir)
+        outcome["post"] = label
         results.append(outcome)
     return results
 
@@ -240,6 +300,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-stories", action="store_true", help="فقط ریلز را زمان‌بندی کن (وقتی عکس استوری آماده نیست)")
     parser.add_argument("--first-comment", action="store_true", help="کامنت اول را بفرست (فقط پلن پرداختی بافر)")
     parser.add_argument("--push", action="store_true", help="ارسال واقعی به بافر (نیازمند BUFFER_API_KEY)")
+    parser.add_argument(
+        "--state-dir",
+        default=None,
+        help="پوشهٔ دفتر ثبت پست‌های ساخته‌شده (پیش‌فرض media/scheduled)",
+    )
+    parser.add_argument(
+        "--reset-ledger",
+        action="store_true",
+        help="دفتر ثبت این تاریخ را پاک کن تا همهٔ پست‌ها از نو فرستاده شوند",
+    )
+    parser.add_argument(
+        "--check-day",
+        action="store_true",
+        help="فقط بگو آیا ریلز این تاریخ قبلاً ثبت شده است (کد خروج ۰ = ثبت شده)",
+    )
     parser.add_argument("--allow-placeholder", action="store_true", help="اجازه ارسال با آدرس رسانه ساختگی")
     parser.add_argument(
         "--list-channels",
@@ -262,6 +337,19 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if info.get("instagram") else 1
 
     start = date.fromisoformat(args.start) if args.start else today_tehran()
+    state_dir = Path(args.state_dir) if args.state_dir else None
+    if args.reset_ledger:
+        for offset in range(max(args.days, 1)):
+            path = ledger_path((start + timedelta(days=offset)).isoformat(), state_dir)
+            path.unlink(missing_ok=True)
+        print(f"LEDGER RESET: {args.days} روز از {start}")
+
+    if args.check_day:
+        day = (start + timedelta(days=max(args.days, 1) - 1)).isoformat()
+        scheduled = day_is_scheduled(day, state_dir)
+        print(f"{day}: {'scheduled' if scheduled else 'missing'}")
+        return 0 if scheduled else 1
+
     packs = [build_pack(start + timedelta(days=offset)) for offset in range(max(args.days, 1))]
     posts = build_posts(
         packs,
@@ -292,10 +380,13 @@ def main(argv: list[str] | None = None) -> int:
         print("آدرس رسانه ساختگی است؛ --media-base بدهید یا --allow-placeholder.", file=sys.stderr)
         return 2
 
-    results = push(api_key, posts)
+    results = push(api_key, posts, state_dir=state_dir)
     failed = [result for result in results if not result.get("ok")]
     for result in results:
-        mark = "OK" if result.get("ok") else "FAIL"
+        if result.get("skipped"):
+            mark = "SKIP"
+        else:
+            mark = "OK" if result.get("ok") else "FAIL"
         print(f"{mark} {result['post']} {result.get('id') or result.get('message') or ''}".strip())
     print(f"{len(results) - len(failed)} موفق، {len(failed)} ناموفق.")
     return 1 if failed else 0
