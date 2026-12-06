@@ -1,12 +1,14 @@
 name: Kermanji Auto Care — Daily Reel + Stories to Buffer (automatic)
 
 # همه‌روزه ساعت ۰۹:۰۰ تهران: رندر ریلز + چهار کارت استوری، انتشار رسانه در ریپو
-# و زمان‌بندی در بافر. هیچ کار دستی لازم نیست.
-# ساعت ایران = UTC+3:30 → 09:00 تهران = 05:30 UTC
+# و زمان‌بندی در بافر — بدون هیچ کار دستی. اجرای دوم ساعت ۱۰:۳۰ تهران فقط
+# در صورتی انجام می‌شود که اجرای اول این تاریخ را کامل نکرده باشد (تلاش دوباره).
+# ساعت ایران = UTC+3:30
 
 on:
   schedule:
-    - cron: "30 5 * * *"
+    - cron: "30 5 * * *"   # 09:00 تهران
+    - cron: "0 7 * * *"    # 10:30 تهران — تلاش دوباره اگر اجرای اول ناکام مانده باشد
   workflow_dispatch:
     inputs:
       date:
@@ -82,7 +84,7 @@ jobs:
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
           if [ -f "media/scheduled/$DAY.txt" ] && [ "${{ inputs.force }}" != "true" ]; then
             echo "done=yes" >> "$GITHUB_OUTPUT"
-            echo "این تاریخ قبلاً زمان‌بندی شده است ($DAY) — دوباره ارسال نمی‌شود."
+            echo "این تاریخ قبلاً کامل زمان‌بندی شده است ($DAY) — کاری لازم نیست."
           else
             echo "done=no" >> "$GITHUB_OUTPUT"
             echo "در حال انجام برای $DAY"
@@ -123,6 +125,8 @@ jobs:
             echo "--- log tail ---"
             [ -f /tmp/render.log ] && tail -120 /tmp/render.log
           } > "$OUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f "$OUT"
           git commit -m "diag: render log for $DAY [skip ci]" || exit 0
           git pull --rebase --autostash origin main || true
@@ -142,8 +146,6 @@ jobs:
             cp output/automotive-short/stories/$DAY-*.jpg media/stories/
           fi
           ls -la media/reels media/stories | head -20
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f media/reels media/stories
           if git diff --cached --quiet; then echo "چیزی برای کامیت نیست"; exit 0; fi
           git commit -m "media(automotive): reel and stories for $DAY [skip ci]"
