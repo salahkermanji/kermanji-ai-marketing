@@ -1,4 +1,4 @@
-# 2026-12-07 — outcome: success
+# 2026-12-07 — outcome: failure
 
 --- log tail ---
 bank-2026-12-07-1 | مکمل روغن، لازم یا تبلیغ | 6 beats
@@ -19,11 +19,37 @@ FONT: /opt/kermanji/Vazirmatn-Bold.ttf
 [auto-care] second shot 6/6 via pollinations
 [voice-check] model ready: small
 [gemini] key #1 out of quota (HTTP 429 daily quota); 0 key(s) left
-[auto-care] gemini-fa ناموفق بود (every Gemini key is out of quota (1 key(s)))؛ ساخت صدا با موتور edge
-[auto-care] Persian voice selected: gemini:gemini-3.8-flash-tts:Achird
-[auto-care] narration 35.3s, 64 words
-[auto-care] 12 shots, average 2.9s per picture
-[auto-care] quality: PASS {'file_ok': True, 'vertical_1080x1920': True, 'shorts_duration': True, 'h264': True, 'aac': True, 'all_images_generated': True, 'captions_rendered': True}
-STORY_CARDS: /home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/output/automotive-short/stories/2026-12-07-1.jpg, /home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/output/automotive-short/stories/2026-12-07-2.jpg, /home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/output/automotive-short/stories/2026-12-07-3.jpg, /home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/output/automotive-short/stories/2026-12-07-4.jpg
-RENDER_QUALITY: PASS
-OUTPUT: /home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/output/automotive-short/final_short.mp4
+Traceback (most recent call last):
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 61, in _narrate_gemini_only
+    return _ORIGINAL_NARRATE(story, engine)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/mystery_short.py", line 592, in narrate
+    bwords = synth(spoken, wav)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/mystery_short.py", line 556, in _gemini_fa_synth
+    audio, mime = gemini_tts.request(text, GEMINI_FA_STYLE, GEMINI_FA_VOICE, GEMINI_FA_MODEL)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/gemini_tts.py", line 172, in request
+    raise RuntimeError(f"every Gemini key is out of quota ({len(KEYS)} key(s))")
+RuntimeError: every Gemini key is out of quota (1 key(s))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 359, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 348, in main
+    report = render_one(day)
+             ^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 299, in render_one
+    report = renderer.build(story)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/mystery_short.py", line 1160, in build
+    voice, durations, words = narrate(story, "gemini-fa")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 63, in _narrate_gemini_only
+    raise RuntimeError(
+RuntimeError: ساخت صدای فارسی با Gemini ناموفق بود (every Gemini key is out of quota (1 key(s))). برای اینکه ویدیوی بدصدا منتشر نشود رندر متوقف شد؛ سهمیهٔ Gemini را بررسی کن یا کلید دوم را در GEMINI_API_KEY_2 بگذار.
