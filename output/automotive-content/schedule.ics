@@ -1,0 +1,988 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kermanji Auto Care//Content Schedule//FA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kermanji Auto Care — Content
+X-WR-TIMEZONE:Asia/Tehran
+BEGIN:VEVENT
+UID:kermanji-2026-12-06-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261206T170000Z
+DTEND:20261206T173000Z
+SUMMARY:ریلز اصلی — کالیپر گیرپاژ و داغی چرخ
+DESCRIPTION:یه سؤال: آخرین بار کی «کالیپر گیرپاژ و داغی چرخ» رو چک کردی؟  کالیپر گیرکرده، لنت را روی دیسک نگه می‌دارد و باعث داغی، مصرف و کشیده شدن می‌شود. کالیپر را بازرسی، پین راهنما را روان‌کاری و در صورت گیرپاژ تعمیر کن.  یکی از چرخ‌هایت بیشتر داغ می‌شود؟  این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-06-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261206T091500Z
+DTEND:20261206T092500Z
+SUMMARY:استوری 1 — کالیپر گیرپاژ و داغی چرخ
+DESCRIPTION:این جمله درسته یا غلط؟ «کالیپر گیرپاژ و داغی چرخ»
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-06-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261206T173000Z
+DTEND:20261206T174000Z
+SUMMARY:استوری 2 — کالیپر گیرپاژ و داغی چرخ
+DESCRIPTION:جواب درست رو تو اسلاید بعدی می‌بینی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-06-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261206T181500Z
+DTEND:20261206T182500Z
+SUMMARY:استوری 3 — کالیپر گیرپاژ و داغی چرخ
+DESCRIPTION:دلیل فنی: کالیپر گیرکرده، لنت را روی دیسک نگه می‌دارد و باعث داغی، مصرف و کشیده شدن می‌شود.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-06-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261206T181500Z
+DTEND:20261206T182500Z
+SUMMARY:استوری 4 — کالیپر گیرپاژ و داغی چرخ
+DESCRIPTION:این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-07-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261207T170000Z
+DTEND:20261207T173000Z
+SUMMARY:ریلز اصلی — مکمل روغن، لازم یا تبلیغ
+DESCRIPTION:تو ۳۰ ثانیه یاد می‌گیری که چطور «مکمل روغن، لازم یا تبلیغ» رو تشخیص بدی.  روغن تأییدیه‌دار از قبل بسته افزودنی متعادل دارد؛ افزودن مکمل ناشناس تعادل را به هم می‌زند. به جای مکمل، روغن درست و به‌موقع بریز.  تا حالا مکمل روغن زدی؟  ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-07-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261207T091500Z
+DTEND:20261207T092500Z
+SUMMARY:استوری 1 — مکمل روغن، لازم یا تبلیغ
+DESCRIPTION:سه چیز درباره «مکمل روغن، لازم یا تبلیغ» که باید بدونی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-07-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261207T173000Z
+DTEND:20261207T174000Z
+SUMMARY:استوری 2 — مکمل روغن، لازم یا تبلیغ
+DESCRIPTION:۱) روغن تأییدیه‌دار از قبل بسته افزودنی متعادل دارد؛ افزودن مکمل ناشناس تعادل را به هم می‌زند.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-07-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261207T181500Z
+DTEND:20261207T182500Z
+SUMMARY:استوری 3 — مکمل روغن، لازم یا تبلیغ
+DESCRIPTION:۲) به جای مکمل، روغن درست و به‌موقع بریز.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-07-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261207T181500Z
+DTEND:20261207T182500Z
+SUMMARY:استوری 4 — مکمل روغن، لازم یا تبلیغ
+DESCRIPTION:ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-08-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261208T170000Z
+DTEND:20261208T173000Z
+SUMMARY:ریلز اصلی — رنگ دود اگزوز
+DESCRIPTION:قبل از سفر، همین یک مورد رو چک کن.  دود سفید، آبی و سیاه هر کدام یک دسته علت مشخص دارند و تشخیص را سریع می‌کنند. رنگ دود را با زمان (سرد/گرم) یادداشت کن و برای بررسی بیاور.  دود ماشینت چه رنگیه؟  برای دیدن پشت صحنه، ما رو دنبال کن.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-08-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261208T091500Z
+DTEND:20261208T092500Z
+SUMMARY:استوری 1 — رنگ دود اگزوز
+DESCRIPTION:این هشدار رو جدی بگیر: دود سفید مداوم پس از گرم شدن، نشانه جدی و نیازمند بررسی فوری است.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-08-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261208T173000Z
+DTEND:20261208T174000Z
+SUMMARY:استوری 2 — رنگ دود اگزوز
+DESCRIPTION:رنگ دود را با زمان (سرد/گرم) یادداشت کن و برای بررسی بیاور.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-08-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261208T181500Z
+DTEND:20261208T182500Z
+SUMMARY:استوری 3 — رنگ دود اگزوز
+DESCRIPTION:برای بررسی فوری، دایرکت بده.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-08-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261208T181500Z
+DTEND:20261208T182500Z
+SUMMARY:استوری 4 — رنگ دود اگزوز
+DESCRIPTION:برای دیدن پشت صحنه، ما رو دنبال کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-09-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261209T170000Z
+DTEND:20261209T173000Z
+SUMMARY:ریلز اصلی — آب و رسوب در سوخت
+DESCRIPTION:از دیروز تا امروز، این تفاوت رو دیدم.  آب در باک باعث خاموشی، خوردگی و آسیب پمپ و انژکتور می‌شود. از جای معتبر سوخت بگیر و در صورت شک، باک را بازرسی و فیلتر را تعویض کن.  بعد از سوخت‌گیری ماشینت تغییر کرد؟  اگه این علامت رو دیدی، همین امروز چک کن.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-09-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261209T091500Z
+DTEND:20261209T092500Z
+SUMMARY:استوری 1 — آب و رسوب در سوخت
+DESCRIPTION:قبل از حرکت، این‌ها رو چک کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-09-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261209T173000Z
+DTEND:20261209T174000Z
+SUMMARY:استوری 2 — آب و رسوب در سوخت
+DESCRIPTION:مهم‌ترینش: از جای معتبر سوخت بگیر و در صورت شک، باک را بازرسی و فیلتر را تعویض کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-09-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261209T181500Z
+DTEND:20261209T182500Z
+SUMMARY:استوری 3 — آب و رسوب در سوخت
+DESCRIPTION:بقیه لیست رو سیو کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-09-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261209T181500Z
+DTEND:20261209T182500Z
+SUMMARY:استوری 4 — آب و رسوب در سوخت
+DESCRIPTION:اگه این علامت رو دیدی، همین امروز چک کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-10-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261210T170000Z
+DTEND:20261210T173000Z
+SUMMARY:ریلز اصلی — دفترچه مصرف روغن و ثبت کیلومتر
+DESCRIPTION:تو کارگاه ما این چیزها رو با چشم خودت می‌بینی.  بدون ثبت کیلومتر و مقدار، نمی‌شود فهمید مصرف روغن طبیعی است یا نشانه خرابی. کیلومتر و مقدار روغن اضافه‌شده را در یادداشت گوشی ثبت کن؛ سه سرویس کافی است تا الگو پیدا شود.  کیلومتر سرویس بعدی‌ات را می‌دانی؟  این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-10-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261210T091500Z
+DTEND:20261210T092500Z
+SUMMARY:استوری 1 — دفترچه مصرف روغن و ثبت کیلومتر
+DESCRIPTION:این جمله درسته یا غلط؟ «دفترچه مصرف روغن و ثبت کیلومتر»
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-10-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261210T173000Z
+DTEND:20261210T174000Z
+SUMMARY:استوری 2 — دفترچه مصرف روغن و ثبت کیلومتر
+DESCRIPTION:جواب درست رو تو اسلاید بعدی می‌بینی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-10-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261210T181500Z
+DTEND:20261210T182500Z
+SUMMARY:استوری 3 — دفترچه مصرف روغن و ثبت کیلومتر
+DESCRIPTION:دلیل فنی: بدون ثبت کیلومتر و مقدار، نمی‌شود فهمید مصرف روغن طبیعی است یا نشانه خرابی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-10-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261210T181500Z
+DTEND:20261210T182500Z
+SUMMARY:استوری 4 — دفترچه مصرف روغن و ثبت کیلومتر
+DESCRIPTION:این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-11-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261211T170000Z
+DTEND:20261211T173000Z
+SUMMARY:ریلز اصلی — شیلنگ رادیاتور و واترپمپ
+DESCRIPTION:این قطعه رو دست کم نگیر؛ موتور از همین‌جا شروع می‌کنه.  شیلنگ فرسوده یا واترپمپ نشتی‌دار، فشار سیستم خنک‌کاری را از بین می‌برد. شیلنگ‌ها را با فشار تست و نشتی واترپمپ را بررسی کن.  سطح ضدیخ ماشینت افت می‌کند؟  ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-11-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261211T091500Z
+DTEND:20261211T092500Z
+SUMMARY:استوری 1 — شیلنگ رادیاتور و واترپمپ
+DESCRIPTION:سه چیز درباره «شیلنگ رادیاتور و واترپمپ» که باید بدونی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-11-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261211T173000Z
+DTEND:20261211T174000Z
+SUMMARY:استوری 2 — شیلنگ رادیاتور و واترپمپ
+DESCRIPTION:۱) شیلنگ فرسوده یا واترپمپ نشتی‌دار، فشار سیستم خنک‌کاری را از بین می‌برد.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-11-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261211T181500Z
+DTEND:20261211T182500Z
+SUMMARY:استوری 3 — شیلنگ رادیاتور و واترپمپ
+DESCRIPTION:۲) شیلنگ‌ها را با فشار تست و نشتی واترپمپ را بررسی کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-11-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261211T181500Z
+DTEND:20261211T182500Z
+SUMMARY:استوری 4 — شیلنگ رادیاتور و واترپمپ
+DESCRIPTION:ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-12-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261212T170000Z
+DTEND:20261212T173000Z
+SUMMARY:ریلز اصلی — درب باک و بوی بنزین
+DESCRIPTION:یه نکته از کارگاه، برای جیب و برای ماشین.  درب باک نیمه‌بسته یا واشر خراب، بخار سوخت را بیرون می‌دهد و خطای سیستم بخار می‌سازد. واشر درب را چک و درب را تا صدای کلیک ببند.  درب باکت کامل بسته می‌شود؟  برای دیدن پشت صحنه، ما رو دنبال کن.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-12-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261212T091500Z
+DTEND:20261212T092500Z
+SUMMARY:استوری 1 — درب باک و بوی بنزین
+DESCRIPTION:این هشدار رو جدی بگیر: بوی بنزین در کابین، ریسک ایمنی است و نباید نادیده گرفته شود.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-12-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261212T173000Z
+DTEND:20261212T174000Z
+SUMMARY:استوری 2 — درب باک و بوی بنزین
+DESCRIPTION:واشر درب را چک و درب را تا صدای کلیک ببند.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-12-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261212T181500Z
+DTEND:20261212T182500Z
+SUMMARY:استوری 3 — درب باک و بوی بنزین
+DESCRIPTION:برای بررسی فوری، دایرکت بده.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-12-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261212T181500Z
+DTEND:20261212T182500Z
+SUMMARY:استوری 4 — درب باک و بوی بنزین
+DESCRIPTION:برای دیدن پشت صحنه، ما رو دنبال کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-13-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261213T170000Z
+DTEND:20261213T173000Z
+SUMMARY:ریلز اصلی — دینام و شارژ باتری
+DESCRIPTION:بدون بازرسی، حتی خودروی سالم هم غافلگیرت می‌کنه.  دینام وظیفه شارژ باتری را دارد؛ افت شارژ باعث خاموشی و استارت سخت می‌شود. ولتاژ شارژ را اندازه بگیر و تسمه و اتصالات دینام را بررسی کن.  باتری نو گذاشتی و باز مشکل داری؟  اگه این علامت رو دیدی، همین امروز چک کن.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-13-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261213T091500Z
+DTEND:20261213T092500Z
+SUMMARY:استوری 1 — دینام و شارژ باتری
+DESCRIPTION:قبل از حرکت، این‌ها رو چک کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-13-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261213T173000Z
+DTEND:20261213T174000Z
+SUMMARY:استوری 2 — دینام و شارژ باتری
+DESCRIPTION:مهم‌ترینش: ولتاژ شارژ را اندازه بگیر و تسمه و اتصالات دینام را بررسی کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-13-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261213T181500Z
+DTEND:20261213T182500Z
+SUMMARY:استوری 3 — دینام و شارژ باتری
+DESCRIPTION:بقیه لیست رو سیو کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-13-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261213T181500Z
+DTEND:20261213T182500Z
+SUMMARY:استوری 4 — دینام و شارژ باتری
+DESCRIPTION:اگه این علامت رو دیدی، همین امروز چک کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-14-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261214T170000Z
+DTEND:20261214T173000Z
+SUMMARY:ریلز اصلی — روغن تقلبی و نشانه‌های بسته‌بندی
+DESCRIPTION:به جای توی جاده موندن، این ۴۰ ثانیه رو ببین.  بسته‌بندی جعلی با چاپ بی‌کیفیت و کد تأییدیه تکراری، روغن بی‌مشخصات را جای روغن اصلی می‌فروشد. قبل از خرید، کد تأییدیه و درپوش سالم را چک کن و از فروشنده فاکتور بگیر.  آخرین روغنی که خریدی کد تأییدیه داشت؟  این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-14-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261214T091500Z
+DTEND:20261214T092500Z
+SUMMARY:استوری 1 — روغن تقلبی و نشانه‌های بسته‌بندی
+DESCRIPTION:این جمله درسته یا غلط؟ «روغن تقلبی و نشانه‌های بسته‌بندی»
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-14-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261214T173000Z
+DTEND:20261214T174000Z
+SUMMARY:استوری 2 — روغن تقلبی و نشانه‌های بسته‌بندی
+DESCRIPTION:جواب درست رو تو اسلاید بعدی می‌بینی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-14-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261214T181500Z
+DTEND:20261214T182500Z
+SUMMARY:استوری 3 — روغن تقلبی و نشانه‌های بسته‌بندی
+DESCRIPTION:دلیل فنی: بسته‌بندی جعلی با چاپ بی‌کیفیت و کد تأییدیه تکراری، روغن بی‌مشخصات را جای روغن اصلی می‌فروشد.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-14-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261214T181500Z
+DTEND:20261214T182500Z
+SUMMARY:استوری 4 — روغن تقلبی و نشانه‌های بسته‌بندی
+DESCRIPTION:این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-15-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261215T170000Z
+DTEND:20261215T173000Z
+SUMMARY:ریلز اصلی — نشتی گیربکس
+DESCRIPTION:این رو یاد بگیر، یه بار برای همیشه.  نشتی از کاسه‌نمد یا واشر کارتل گیربکس، سطح سیال و فشار هیدرولیک را کم می‌کند. مسیر نشتی را مشخص و آب‌بندی را تعویض کن؛ سطح را تا سرویس بعد چک کن.  زیر وسط ماشینت لکه دیدی؟  ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-15-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261215T091500Z
+DTEND:20261215T092500Z
+SUMMARY:استوری 1 — نشتی گیربکس
+DESCRIPTION:سه چیز درباره «نشتی گیربکس» که باید بدونی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-15-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261215T173000Z
+DTEND:20261215T174000Z
+SUMMARY:استوری 2 — نشتی گیربکس
+DESCRIPTION:۱) نشتی از کاسه‌نمد یا واشر کارتل گیربکس، سطح سیال و فشار هیدرولیک را کم می‌کند.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-15-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261215T181500Z
+DTEND:20261215T182500Z
+SUMMARY:استوری 3 — نشتی گیربکس
+DESCRIPTION:۲) مسیر نشتی را مشخص و آب‌بندی را تعویض کن؛ سطح را تا سرویس بعد چک کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-15-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261215T181500Z
+DTEND:20261215T182500Z
+SUMMARY:استوری 4 — نشتی گیربکس
+DESCRIPTION:ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-16-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261216T170000Z
+DTEND:20261216T173000Z
+SUMMARY:ریلز اصلی — مسیرهای کوتاه شهری و عمر روغن
+DESCRIPTION:«مسیرهای کوتاه شهری و عمر روغن» رو این‌طوری که فکر می‌کنی نیست؛ بذار نشونت بدم.  در سفرهای کوتاه، موتور به دمای کار نمی‌رسد و آب و سوخت در روغن باقی می‌ماند. در استفاده شهری و مسیرهای زیر پنج کیلومتر، فاصله تعویض را کوتاه‌تر بگیر.  روزانه چند کیلومتر در شهر می‌رانی؟  برای دیدن پشت صحنه، ما رو دنبال کن.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-16-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261216T091500Z
+DTEND:20261216T092500Z
+SUMMARY:استوری 1 — مسیرهای کوتاه شهری و عمر روغن
+DESCRIPTION:این هشدار رو جدی بگیر: تکیه بر عدد کیلومتر دفترچه در ترافیک شهری، سرویس را عقب می‌اندازد.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-16-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261216T173000Z
+DTEND:20261216T174000Z
+SUMMARY:استوری 2 — مسیرهای کوتاه شهری و عمر روغن
+DESCRIPTION:در استفاده شهری و مسیرهای زیر پنج کیلومتر، فاصله تعویض را کوتاه‌تر بگیر.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-16-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261216T181500Z
+DTEND:20261216T182500Z
+SUMMARY:استوری 3 — مسیرهای کوتاه شهری و عمر روغن
+DESCRIPTION:برای بررسی فوری، دایرکت بده.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-16-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261216T181500Z
+DTEND:20261216T182500Z
+SUMMARY:استوری 4 — مسیرهای کوتاه شهری و عمر روغن
+DESCRIPTION:برای دیدن پشت صحنه، ما رو دنبال کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-17-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261217T170000Z
+DTEND:20261217T173000Z
+SUMMARY:ریلز اصلی — کنیستر و سیستم بخار سوخت
+DESCRIPTION:۹ تا از ۱۰ مشتری که می‌آن اینجا، این نکته رو نمی‌دونستن.  کنیستر بخار بنزین را جمع می‌کند؛ گرفتگی یا شیر معیوب، بو و خطای EVAP می‌سازد. شیر و مسیر بخار را تست کن و از پر کردن بیش از حد باک پرهیز کن.  تا لبه باک سوخت می‌زنی؟  اگه این علامت رو دیدی، همین امروز چک کن.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-17-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261217T091500Z
+DTEND:20261217T092500Z
+SUMMARY:استوری 1 — کنیستر و سیستم بخار سوخت
+DESCRIPTION:قبل از حرکت، این‌ها رو چک کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-17-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261217T173000Z
+DTEND:20261217T174000Z
+SUMMARY:استوری 2 — کنیستر و سیستم بخار سوخت
+DESCRIPTION:مهم‌ترینش: شیر و مسیر بخار را تست کن و از پر کردن بیش از حد باک پرهیز کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-17-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261217T181500Z
+DTEND:20261217T182500Z
+SUMMARY:استوری 3 — کنیستر و سیستم بخار سوخت
+DESCRIPTION:بقیه لیست رو سیو کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-17-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261217T181500Z
+DTEND:20261217T182500Z
+SUMMARY:استوری 4 — کنیستر و سیستم بخار سوخت
+DESCRIPTION:اگه این علامت رو دیدی، همین امروز چک کن.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-18-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261218T170000Z
+DTEND:20261218T173000Z
+SUMMARY:ریلز اصلی — دیاگ و خواندن کد خطا
+DESCRIPTION:این کار رو نکن، حتی اگه تو اینترنت دیده باشی.  دیاگ مسیر عیب‌یابی را کوتاه می‌کند، ولی کد خطا فقط نشانه است نه تشخیص نهایی. کد را بخوان، داده زنده را ببین و علت را با تست تأیید کن.  تا حالا کد خطای ماشینت رو خوندی؟  این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-18-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261218T091500Z
+DTEND:20261218T092500Z
+SUMMARY:استوری 1 — دیاگ و خواندن کد خطا
+DESCRIPTION:این جمله درسته یا غلط؟ «دیاگ و خواندن کد خطا»
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-18-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261218T173000Z
+DTEND:20261218T174000Z
+SUMMARY:استوری 2 — دیاگ و خواندن کد خطا
+DESCRIPTION:جواب درست رو تو اسلاید بعدی می‌بینی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-18-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261218T181500Z
+DTEND:20261218T182500Z
+SUMMARY:استوری 3 — دیاگ و خواندن کد خطا
+DESCRIPTION:دلیل فنی: دیاگ مسیر عیب‌یابی را کوتاه می‌کند، ولی کد خطا فقط نشانه است نه تشخیص نهایی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-18-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261218T181500Z
+DTEND:20261218T182500Z
+SUMMARY:استوری 4 — دیاگ و خواندن کد خطا
+DESCRIPTION:این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-19-reel-2030@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261219T170000Z
+DTEND:20261219T173000Z
+SUMMARY:ریلز اصلی — نشتی از پایه فیلتر روغن
+DESCRIPTION:این رو از یه تعمیرکار نشنو، از قطعه‌ش ببین.  واشر پایه فیلتر یا رزوه معیوب، نشتی آرام و افت فشار ایجاد می‌کند. پایه و واشر را بازرسی و آب‌بندی را تعویض کن؛ گشتاور را طبق دفترچه ببند.  زیر ماشینت لکه تازه دیدی؟  ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.  #KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-19-story-1245@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261219T091500Z
+DTEND:20261219T092500Z
+SUMMARY:استوری 1 — نشتی از پایه فیلتر روغن
+DESCRIPTION:سه چیز درباره «نشتی از پایه فیلتر روغن» که باید بدونی.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-19-story-2100@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261219T173000Z
+DTEND:20261219T174000Z
+SUMMARY:استوری 2 — نشتی از پایه فیلتر روغن
+DESCRIPTION:۱) واشر پایه فیلتر یا رزوه معیوب، نشتی آرام و افت فشار ایجاد می‌کند.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-19-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261219T181500Z
+DTEND:20261219T182500Z
+SUMMARY:استوری 3 — نشتی از پایه فیلتر روغن
+DESCRIPTION:۲) پایه و واشر را بازرسی و آب‌بندی را تعویض کن؛ گشتاور را طبق دفترچه ببند.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kermanji-2026-12-19-story-2145@autoservice-kermanji
+DTSTAMP:20261206T013612Z
+DTSTART:20261219T181500Z
+DTEND:20261219T182500Z
+SUMMARY:استوری 4 — نشتی از پایه فیلتر روغن
+DESCRIPTION:ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.
+LOCATION:Instagram @AutoService_Kermanji
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:یادآوری انتشار
+END:VALARM
+END:VEVENT
+END:VCALENDAR
