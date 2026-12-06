@@ -53,11 +53,14 @@ GEMINI_FA_MODEL = os.getenv("NABZ_FA_GEMINI_MODEL", "gemini-3.8-flash-tts")
 GEMINI_FA_VOICE = os.getenv("NABZ_FA_GEMINI_VOICE", "Achird")
 GEMINI_FA_STYLE = os.getenv(
     "NABZ_FA_GEMINI_STYLE",
-    "Native Iranian Persian, male voice, warm clear mid-range tone, smooth and naturally resonant, "
+    "Native Iranian Persian (fa-IR), unmistakable contemporary standard Iranian Persian accent, "
+    "male voice, warm clear mid-range tone, smooth and naturally resonant, "
     "friendly and confident professional automotive service advisor, approachable and trustworthy, "
-    "crisp Persian articulation, natural Tehran Persian rhythm, moderate conversational pace, "
-    "gentle emphasis on important maintenance advice, no deep bass, no gravelly texture, "
-    "no movie-trailer delivery, no exaggerated drama."
+    "authentic Iranian Persian phonology and prosody, natural Tehran/Iranian conversational rhythm, "
+    "correct Persian vowels and consonants, natural ezafe pronunciation, fluent connected speech, "
+    "clear Persian articulation without Arabic, Dari, Tajik, or English accent influence, "
+    "moderate conversational pace, gentle emphasis on important maintenance advice, "
+    "no deep bass, no gravelly texture, no movie-trailer delivery, no exaggerated drama."
 )
 RATE = os.getenv("NABZ_MYSTERY_RATE", "+2%")
 PITCH = os.getenv("NABZ_MYSTERY_PITCH", "-2Hz")
