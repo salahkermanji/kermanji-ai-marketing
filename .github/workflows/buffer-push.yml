@@ -1,12 +1,21 @@
-name: Kermanji Auto Care — Buffer Push (manual)
+name: Kermanji Auto Care — Buffer (manual)
 
-# فقط دستی اجرا می‌شود و پیش‌فرضش «فقط طرح» است. برای ارسال واقعی باید
-# push را روی true بگذارید. ریلز ۲۰:۳۰ و استوری‌های همان روز در بافر
-# زمان‌بندی می‌شوند؛ انتشار در زمان مقرر را بافر انجام می‌دهد.
+# فقط دستی اجرا می‌شود. سه حالت:
+#   channels = شناسه کانال اینستاگرام را در لاگ چاپ می‌کند (برای پر کردن BUFFER_CHANNEL_ID)
+#   plan     = فقط طرح را می‌سازد، چیزی به بافر نمی‌فرستد (پیش‌فرض)
+#   push     = پست‌ها را در بافر زمان‌بندی می‌کند
 
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "channels = گرفتن شناسه کانال | plan = فقط طرح | push = ارسال به بافر"
+        type: choice
+        options:
+          - plan
+          - channels
+          - push
+        default: plan
       days:
         description: چند روز (۱ تا ۳۰)
         default: "1"
@@ -17,13 +26,6 @@ on:
       media_base:
         description: آدرس عمومی رسانه (خالی = متغیر BUFFER_MEDIA_BASE)
         required: false
-      push:
-        description: ارسال واقعی به بافر؟
-        type: choice
-        options:
-          - "false"
-          - "true"
-        default: "false"
 
 permissions:
   contents: read
@@ -46,16 +48,30 @@ jobs:
 
       - name: بررسی تنظیمات
         run: |
-          if [ "${{ inputs.push }}" = "true" ]; then
-            [ -n "$BUFFER_API_KEY" ] || { echo "::error::secret BUFFER_API_KEY تنظیم نشده است."; exit 1; }
-            [ -n "$BUFFER_CHANNEL_ID" ] || { echo "::error::variable BUFFER_CHANNEL_ID تنظیم نشده است."; exit 1; }
+          if [ -z "$BUFFER_API_KEY" ]; then
+            echo "::error::secret BUFFER_API_KEY تنظیم نشده است (Settings → Secrets and variables → Actions → Secrets)."
+            exit 1
+          fi
+          echo "حالت: ${{ inputs.mode }}"
+          echo "کانال: ${BUFFER_CHANNEL_ID:-تعیین نشده}"
+          if [ "${{ inputs.mode }}" = "push" ] && [ -z "$BUFFER_CHANNEL_ID" ]; then
+            echo "::error::متغیر BUFFER_CHANNEL_ID تنظیم نشده است (تب Variables). اول حالت channels را اجرا کن."
+            exit 1
+          fi
+          if [ "${{ inputs.mode }}" = "push" ] && [ -z "$MEDIA_BASE" ]; then
+            echo "::error::متغیر BUFFER_MEDIA_BASE تنظیم نشده است (تب Variables)."
+            exit 1
           fi
           if [ -z "$MEDIA_BASE" ]; then
-            echo "::warning::BUFFER_MEDIA_BASE خالی است؛ آدرس‌های نمونه استفاده می‌شوند و ارسال واقعی ممکن نیست."
+            echo "::warning::BUFFER_MEDIA_BASE خالی است؛ آدرس‌های نمونه استفاده می‌شوند."
           fi
-          echo "کانال: ${BUFFER_CHANNEL_ID:-تعیین نشده}"
 
-      - name: ساخت طرح و ارسال
+      - name: شناسه کانال‌ها
+        if: inputs.mode == 'channels'
+        run: python -m src.buffer_schedule --list-channels
+
+      - name: ساخت طرح
+        if: inputs.mode != 'channels'
         run: |
           ARGS="--days ${{ inputs.days }}"
           if [ -n "${{ inputs.start }}" ]; then
@@ -64,8 +80,8 @@ jobs:
           if [ -n "$MEDIA_BASE" ]; then
             ARGS="$ARGS --media-base $MEDIA_BASE"
           fi
-          if [ "${{ inputs.push }}" = "true" ]; then
-            echo "حالت ارسال واقعی به بافر."
+          if [ "${{ inputs.mode }}" = "push" ]; then
+            echo "ارسال واقعی به بافر."
             python -m src.buffer_schedule $ARGS --push
           else
             echo "حالت خشک: فقط طرح ساخته می‌شود."
@@ -73,6 +89,7 @@ jobs:
           fi
 
       - name: آپلود طرح برای بازبینی
+        if: inputs.mode != 'channels'
         uses: actions/upload-artifact@v4
         with:
           name: buffer-plan-${{ github.run_number }}
