@@ -11,6 +11,7 @@ from src.automotive_daily_pack import (
     render_schedule_ics,
     schedule_rows,
 )
+from src.buffer_schedule import build_posts, due_at
 
 
 class LibraryTests(unittest.TestCase):
@@ -154,6 +155,64 @@ class DailyPackTests(unittest.TestCase):
         self.assertIn("DTSTART:20261206T181500Z", ics)  # ۲۱:۴۵ تهران
         self.assertIn("BEGIN:VALARM", ics)
         self.assertTrue(ics.rstrip().endswith("END:VCALENDAR"))
+
+
+class BufferScheduleTests(unittest.TestCase):
+    def setUp(self):
+        self.pack = build_pack(date(2026, 12, 6))
+
+    def test_one_reel_and_four_stories_per_day(self):
+        posts = build_posts([self.pack], media_base="https://cdn.test/kermanji")
+        self.assertEqual(len(posts), 5)
+        self.assertEqual([p["kind"] for p in posts].count("reel"), 1)
+        self.assertEqual([p["kind"] for p in posts].count("story"), 4)
+
+    def test_reel_is_custom_scheduled_at_2030_tehran(self):
+        posts = build_posts([self.pack], media_base="https://cdn.test/kermanji")
+        reel = next(p for p in posts if p["kind"] == "reel")
+        payload = reel["input"]
+        self.assertEqual(payload["dueAt"], "2026-12-06T17:00:00.000Z")
+        self.assertEqual(payload["mode"], "customScheduled")
+        self.assertEqual(payload["schedulingType"], "automatic")
+        self.assertEqual(payload["metadata"]["instagram"]["type"], "reel")
+        self.assertTrue(payload["metadata"]["instagram"]["shouldShareToFeed"])
+        self.assertEqual(
+            payload["metadata"]["instagram"]["firstComment"], self.pack["first_comment"]
+        )
+        self.assertIn("video", payload["assets"][0])
+        self.assertTrue(payload["assets"][0]["video"]["url"].endswith("/reels/2026-12-06.mp4"))
+
+    def test_stories_are_story_type_with_image_assets(self):
+        posts = build_posts([self.pack], media_base="https://cdn.test/kermanji")
+        stories = [p for p in posts if p["kind"] == "story"]
+        self.assertEqual(
+            [p["input"]["dueAt"] for p in stories],
+            [
+                "2026-12-06T09:15:00.000Z",  # ۱۲:۴۵ تهران
+                "2026-12-06T17:30:00.000Z",  # ۲۱:۰۰ تهران
+                "2026-12-06T18:15:00.000Z",  # ۲۱:۴۵ تهران
+                "2026-12-06T18:15:00.000Z",
+            ],
+        )
+        for story in stories:
+            self.assertEqual(story["input"]["metadata"]["instagram"]["type"], "story")
+            self.assertFalse(story["input"]["metadata"]["instagram"]["shouldShareToFeed"])
+            self.assertIn("image", story["input"]["assets"][0])
+        self.assertTrue(
+            stories[0]["input"]["assets"][0]["image"]["url"].endswith(
+                "/stories/2026-12-06-1.jpg"
+            )
+        )
+
+    def test_placeholder_media_is_flagged(self):
+        posts = build_posts([self.pack])
+        self.assertTrue(all(post["placeholder_media"] for post in posts))
+        real = build_posts([self.pack], media_base="https://cdn.test/kermanji")
+        self.assertTrue(all(not post["placeholder_media"] for post in real))
+
+    def test_due_at_converts_tehran_to_utc(self):
+        self.assertEqual(due_at(date(2026, 12, 6), "20:30"), "2026-12-06T17:00:00.000Z")
+        self.assertEqual(due_at(date(2026, 12, 6), "00:15"), "2026-12-05T20:45:00.000Z")
 
 
 if __name__ == "__main__":
