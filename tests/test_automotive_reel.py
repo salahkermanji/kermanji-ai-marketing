@@ -4,6 +4,21 @@ from src.automotive_reel import to_renderer_story
 from src.automotive_content_engine import make_item
 
 
+class VoiceEngineTests(unittest.TestCase):
+    """صدای ریلز فقط Gemini فارسی است؛ موتور edge دیگر مجاز نیست."""
+
+    def test_edge_voice_is_refused(self):
+        from src import automotive_reel
+
+        with self.assertRaises(RuntimeError):
+            automotive_reel.renderer.narrate({"beats": []}, "edge")
+
+    def test_gemini_engine_is_allowed(self):
+        from src import automotive_reel
+
+        self.assertEqual(automotive_reel.ALLOWED_TTS_ENGINES, {"gemini-fa"})
+
+
 class AutomotiveReelAdapterTests(unittest.TestCase):
     def test_engine_item_maps_to_renderer_schema(self):
         topic = {
