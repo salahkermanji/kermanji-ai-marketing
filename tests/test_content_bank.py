@@ -1,8 +1,12 @@
+import tempfile
 import unittest
 from datetime import date, timedelta
+from pathlib import Path
+from unittest import mock
 
 from src import automotive_content_bank as bank
 from src import automotive_content_engine as engine
+from src import buffer_schedule
 from src.automotive_daily_pack import (
     build_pack,
     gregorian_to_jalali,
@@ -176,8 +180,18 @@ class BufferScheduleTests(unittest.TestCase):
         self.assertEqual(payload["schedulingType"], "automatic")
         self.assertEqual(payload["metadata"]["instagram"]["type"], "reel")
         self.assertTrue(payload["metadata"]["instagram"]["shouldShareToFeed"])
+        # کامنت اول فقط با --first-comment فرستاده می‌شود (پلن رایگان بافر ردش می‌کند).
+        self.assertNotIn("firstComment", payload["metadata"]["instagram"])
+        with_comment = next(
+            post
+            for post in build_posts(
+                [self.pack], media_base="https://cdn.test/kermanji", first_comment=True
+            )
+            if post["kind"] == "reel"
+        )
         self.assertEqual(
-            payload["metadata"]["instagram"]["firstComment"], self.pack["first_comment"]
+            with_comment["input"]["metadata"]["instagram"]["firstComment"],
+            self.pack["first_comment"],
         )
         self.assertIn("video", payload["assets"][0])
         self.assertTrue(payload["assets"][0]["video"]["url"].endswith("/reels/2026-12-06.mp4"))
@@ -213,6 +227,64 @@ class BufferScheduleTests(unittest.TestCase):
     def test_due_at_converts_tehran_to_utc(self):
         self.assertEqual(due_at(date(2026, 12, 6), "20:30"), "2026-12-06T17:00:00.000Z")
         self.assertEqual(due_at(date(2026, 12, 6), "00:15"), "2026-12-05T20:45:00.000Z")
+
+
+class BufferLedgerTests(unittest.TestCase):
+    """ضدتکرار: اگر یک استوری شکست بخورد، ریلز دوباره ساخته نمی‌شود."""
+
+    def setUp(self):
+        self.pack = build_pack(date(2026, 12, 6))
+        self.posts = build_posts(
+            [self.pack], media_base="https://cdn.test/kermanji", channel_id="CH"
+        )
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.state = Path(tmp.name)
+
+    def _fake(self, fail_kinds=()):
+        calls = []
+
+        def fake(api_key, post, timeout=30):
+            calls.append(post["slot"])
+            if post["kind"] in fail_kinds:
+                return {"ok": False, "message": "boom"}
+            return {"ok": True, "id": f"id-{post['slot']}"}
+
+        return fake, calls
+
+    def test_retry_does_not_recreate_the_reel(self):
+        fake, calls = self._fake(fail_kinds=("story",))
+        with mock.patch("src.buffer_schedule._post_graphql", fake):
+            first = buffer_schedule.push("k", self.posts, state_dir=self.state)
+        self.assertEqual(calls[0], "reel")
+        self.assertTrue(first[0]["ok"])
+        self.assertFalse(any(result["ok"] for result in first[1:]))
+
+        fake_two, calls_two = self._fake()
+        with mock.patch("src.buffer_schedule._post_graphql", fake_two):
+            second = buffer_schedule.push("k", self.posts, state_dir=self.state)
+        self.assertNotIn("reel", calls_two)
+        self.assertTrue(second[0]["skipped"])
+        self.assertEqual(len(calls_two), 4)
+        self.assertTrue(all(result["ok"] for result in second))
+
+    def test_partial_failure_keeps_retrying_only_missing_posts(self):
+        fake, _ = self._fake(fail_kinds=("story",))
+        with mock.patch("src.buffer_schedule._post_graphql", fake):
+            buffer_schedule.push("k", self.posts, state_dir=self.state)
+        ledger = buffer_schedule.load_ledger("2026-12-06", self.state)
+        self.assertEqual(sorted(ledger), ["2026-12-06:reel"])
+
+    def test_day_is_scheduled_reads_the_ledger(self):
+        self.assertFalse(buffer_schedule.day_is_scheduled("2026-12-06", self.state))
+        fake, _ = self._fake()
+        with mock.patch("src.buffer_schedule._post_graphql", fake):
+            buffer_schedule.push("k", self.posts, state_dir=self.state)
+        self.assertTrue(buffer_schedule.day_is_scheduled("2026-12-06", self.state))
+
+    def test_every_post_gets_a_stable_slot(self):
+        slots = [post["slot"] for post in self.posts]
+        self.assertEqual(slots, ["reel", "story-1", "story-2", "story-3", "story-4"])
 
 
 if __name__ == "__main__":
