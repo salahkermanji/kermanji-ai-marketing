@@ -27,7 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}\n      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}\n      AZURE_SPEECH_VOICE: "fa-IR-FaridNeural"\n      NABZ_VOICE_CHECK: "1"\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      AZURE_SPEECH_VOICE: "fa-IR-FaridNeural"
+      NABZ_VOICE_CHECK: "1"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
