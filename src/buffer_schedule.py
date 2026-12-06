@@ -11,6 +11,8 @@
   می‌شود ۱۷:۰۰Z.
 - ریلز: `metadata.instagram.type = reel` و `shouldShareToFeed = true`.
   استوری: `metadata.instagram.type = story` و `shouldShareToFeed = false`.
+- «کامنت اول» فقط با `--first-comment` فرستاده می‌شود؛ بافر در پلن رایگان آن را
+  رد می‌کند (`First comment requires a paid plan`).
 - فایل‌ها باید روی یک آدرس عمومی و پایدار باشند (بافر هنگام انتشار دانلود می‌کند).
 
 اجرا:
@@ -71,6 +73,7 @@ def build_posts(
     channel_id: str = "CHANNEL_ID",
     share_to_feed: bool = True,
     include_stories: bool = True,
+    first_comment: bool = False,
 ) -> list[dict]:
     """payload آمادهٔ createPost برای هر ریلز و هر فریم استوری."""
     base = media_base or PLACEHOLDER_BASE
@@ -96,8 +99,9 @@ def build_posts(
                 meta = {
                     "type": "reel",
                     "shouldShareToFeed": bool(share_to_feed),
-                    "firstComment": pack["first_comment"],
                 }
+                if first_comment and pack.get("first_comment"):
+                    meta["firstComment"] = pack["first_comment"]
             else:
                 frame_number += 1
                 url = _asset_url(base, story_pattern, date=pack["date"], frame=frame_number)
@@ -213,7 +217,7 @@ def push(api_key: str, posts: list[dict], timeout: int = 30) -> list[dict]:
     for post in posts:
         try:
             outcome = _post_graphql(api_key, post, timeout=timeout)
-        except (urllib.error.URLError, TimeoutError, ValueError) as error:
+        except (urllib.error.URLError, TimeoutError, ValueError, RuntimeError) as error:
             outcome = {"ok": False, "message": str(error)}
         outcome["post"] = f"{post['date']} {post['time_tehran']} {post['kind']}"
         results.append(outcome)
@@ -234,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--channel-id", default=os.environ.get("BUFFER_CHANNEL_ID", "CHANNEL_ID"))
     parser.add_argument("--no-share-to-feed", action="store_true", help="ریلز در گرید پروفایل نباشد")
     parser.add_argument("--no-stories", action="store_true", help="فقط ریلز را زمان‌بندی کن (وقتی عکس استوری آماده نیست)")
+    parser.add_argument("--first-comment", action="store_true", help="کامنت اول را بفرست (فقط پلن پرداختی بافر)")
     parser.add_argument("--push", action="store_true", help="ارسال واقعی به بافر (نیازمند BUFFER_API_KEY)")
     parser.add_argument("--allow-placeholder", action="store_true", help="اجازه ارسال با آدرس رسانه ساختگی")
     parser.add_argument(
@@ -266,6 +271,7 @@ def main(argv: list[str] | None = None) -> int:
         channel_id=args.channel_id,
         share_to_feed=not args.no_share_to_feed,
         include_stories=not args.no_stories,
+        first_comment=args.first_comment,
     )
     plan_path = write_plan(posts)
     reels = [post for post in posts if post["kind"] == "reel"]
