@@ -31,14 +31,14 @@ python -m unittest discover -s tests -v
 workflow اجرای YouTube از شاخه کاری حذف شده است. برخی فایل‌های قدیمی و وابستگی‌های تاریخی هنوز در مخزن باقی مانده‌اند و باید همراه با بازبینی importها و تست‌ها در مرحله پاک‌سازی بعدی حذف شوند.
 
 
-## Persian narrator (production render)
+## راوی فارسی Gemini (رندر بازبینی)
 
-Persian Reels use Azure Speech's native Iranian Persian neural voice `fa-IR-FaridNeural` by default. The renderer fails closed if the provider credentials are absent; it does not silently substitute the old English-oriented Gemini/Kokoro path or Edge fallback. A female native option (`fa-IR-DilaraNeural`) can be selected with `AZURE_SPEECH_VOICE`.
+راوی Reels فارسی از **Gemini 3.8 Flash TTS** استفاده می‌کند؛ صدای مردانه **Achird** انتخاب شده که در فهرست رسمی Google با ویژگی Friendly معرفی شده است. این صدا برای لحن یک مشاور حرفه‌ای خدمات خودرو تنظیم شده: گرم، شفاف، میانه‌طنین و قابل‌اعتماد؛ نه بم، خش‌دار یا شبیه تریلر سینمایی.
 
-Required GitHub Actions secrets for the manual review-render workflow:
-- `AZURE_SPEECH_KEY`
-- `AZURE_SPEECH_REGION` (the region of the Azure Speech resource)
+- مدل: `gemini-3.8-flash-tts`
+- صدا: `Achird`
+- تنظیم پردازش: بدون پایین‌آوردن Pitch؛ حذف فرکانس‌های زیر ۸۵ هرتز، کمی تقویت وضوح گفتار و فشرده‌سازی/تنظیم بلندی ملایم.
+- Secret لازم: `GEMINI_API_KEY` (یا کلیدهای جایگزین `GEMINI_API_KEY_2` تا `_5`)
+- اگر Gemini در دسترس نباشد، رندر متوقف می‌شود؛ صدای Edge یا صدای دیگری جایگزین نمی‌شود.
 
-Optional voice controls: `AZURE_SPEECH_VOICE`, `AZURE_SPEECH_RATE`, and `AZURE_SPEECH_PITCH`. The curated `content/fa_pronunciation.json` file expands selected automotive abbreviations and viscosity grades into Persian spoken forms. Add aliases only after checking their intended reading.
-
-The voice provider supports native `fa-IR` neural synthesis and SSML. This improves consistency, but no TTS engine can guarantee zero pronunciation errors for every technical name, acronym, or model code. A rendered Reel must still receive a human listening review before publication. No publishing is enabled by this workflow.
+متن و صدای واقعی هنوز باید با یک رندر آزمایشی شنیده و تأیید شوند. هیچ Reel یا Story منتشر نمی‌شود؛ خروجی فقط برای بازبینی است.
