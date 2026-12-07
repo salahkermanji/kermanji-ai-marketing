@@ -1,0 +1,45 @@
+name: Kermanji Auto Care — Daily catch-up dispatch
+
+# چرا این ورک‌فلو وجود دارد؟
+# GitHub گاهی اجرای زمان‌بندی‌شده را کامل حذف می‌کند: نه شکست، نه اعلان، هیچ
+# اجرایی ثبت نمی‌شود. اگر تنها اجرای روز (۱۲:۰۰ تهران در daily-reel-pipeline)
+# حذف شود، آن روز ویدئو ندارد و هیچ خطای قرمزی هم دیده نمی‌شود. اینجا فقط یک
+# اعلان‌گر ارزان است که همان ورک‌فلو اصلی را با workflow_dispatch صدا می‌زند؛
+# منطق تولید، گیت تکرار، دفتر بودجه و ارسال به بافر همه در ورک‌فلو اصلی
+# می‌مانند و این فایل هیچ‌کدام را تکرار نمی‌کند.
+#
+# چرا سهمیه نمی‌سوزاند؟
+#   • اگر روز انجام شده باشد، گیت `done=yes` می‌دهد و اجرا در چند ثانیه بدون
+#     هیچ درخواست Gemini تمام می‌شود.
+#   • اگر سهمیهٔ روز تمام شده باشد، دفتر بودجه (`.budget.json`) پیش از هر
+#     درخواست جلوی شبکه را می‌گیرد.
+#   • اگر اجرای ۱۲:۰۰ حذف شده باشد، سهمیه دست‌نخورده است و همان روز ساخته
+#     می‌شود؛ اگر نیمه‌کاره مانده باشد، بیت‌های ساخته‌شده از `.tts_cache`
+#     می‌آیند و همان سهمیهٔ باقی‌مانده کافی است.
+#
+# اجرای دستی همین ورک‌فلو = دکمهٔ «جبران امروز».
+# ساعت ایران = UTC+3:30
+
+on:
+  schedule:
+    - cron: "0 15 * * *"    # 18:30 تهران — حدود دو ساعت پیش از ریلز ۲۰:۳۰
+    - cron: "0 16 * * *"    # 19:30 تهران — تلاش دوم، اگر اولی هم حذف شد
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: kermanji-daily-catchup
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the daily pipeline (mode=full, today in Tehran)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run daily-reel-pipeline.yml --ref main -f mode=full
