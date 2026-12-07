@@ -28,7 +28,6 @@ name: Kermanji Auto Care — Daily Reel + Stories to Buffer (automatic)
 on:
   schedule:
     - cron: "30 8 * * *"    # 12:00 تهران — اولین اجرا بعد از بازنشانی سهمیهٔ Gemini
-    - cron: "30 11 * * *"   # 15:00 تهران — تلاش دوباره، اگر امروز کامل نشده باشد
   workflow_dispatch:
     inputs:
       date:
@@ -228,7 +227,7 @@ jobs:
           git push origin HEAD:main
 
       - name: Schedule in Buffer (Reel + stories)
-        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.mode == 'full'
+        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.mode == 'full' && (steps.gate.outputs.needs_render != 'yes' || steps.render.outcome == 'success')
         env:
           MEDIA_BASE: ${{ vars.BUFFER_MEDIA_BASE }}
         run: |
