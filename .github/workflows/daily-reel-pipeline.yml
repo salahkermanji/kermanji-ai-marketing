@@ -8,7 +8,7 @@ name: Kermanji Auto Care — Daily Reel + Stories to Buffer (automatic)
 # اول همیشه پیش از بازنشانی سهمیه (۰۸:۰۰ UTC = ۱۱:۳۰ تهران) به دیوار سهمیه
 # می‌خوردند. از این پس:
 #   - تنها اجرای برنامه‌ریزی‌شده بعد از بازنشانی سهمیه است: ۱۲:۰۰ تهران، و یک
-#     تلاش دوبارهٔ ۱۵:۰۰ تهران که اگر اجرای اول کامل شده باشد هیچ کاری نمی‌کند.
+#     تلاش مجدد خودکار همان روز حذف شده تا پس از خطای سهمیه، درخواست تکراری نزنیم.
 #   - در گیت، «رندر لازم است؟» از وجود media/reels/<date>.mp4 و مهر صدای
 #     Gemini (media/reels/<date>.voice) حساب می‌شود؛ ریلزی که یک‌بار با تأیید
 #     صدای Gemini ساخته شده دیگر رندر نمی‌شود، پس سهمیه دوباره خرج نمی‌شود.
@@ -329,6 +329,6 @@ jobs:
             echo "- رندر این اجرا: ${{ steps.render.outcome }} (لازم بود؟ ${{ steps.gate.outputs.needs_render }})"
             echo "- استوری: $(ls media/stories/$DAY-*.jpg 2>/dev/null | wc -l) کارت"
             echo "- صدای Gemini: $( [ -f media/reels/$DAY.voice ] && echo 'تأییدشده' || echo 'تأیید نشده' )"
-            echo "- وضعیت زمان‌بندی: $( [ -f \"media/scheduled/$DAY.txt\" ] && echo 'در بافر ثبت شد' || echo 'ثبت نشد' )"
-            echo "- پست‌های ثبت‌شده در بافر: $(python -m src.buffer_schedule --days 1 --start \"$DAY\" --check-day && echo 'همه' || echo 'ناقص')"
+            echo "- وضعیت زمان‌بندی: $( [ -f media/scheduled/$DAY.txt ] && echo 'در بافر ثبت شد' || echo 'ثبت نشد' )"
+            echo "- پست‌های ثبت‌شده در بافر: $(python -m src.buffer_schedule --days 1 --start "$DAY" --check-day && echo 'همه' || echo 'ناقص')"
           } >> "$GITHUB_STEP_SUMMARY"
