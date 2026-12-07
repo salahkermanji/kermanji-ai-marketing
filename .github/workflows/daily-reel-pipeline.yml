@@ -342,5 +342,5 @@ jobs:
             echo "- استوری: $(ls media/stories/$DAY-*.jpg 2>/dev/null | wc -l) کارت"
             echo "- صدای Gemini: $( [ -f media/reels/$DAY.voice ] && echo 'تأییدشده' || echo 'تأیید نشده' )"
             echo "- وضعیت زمان‌بندی: $( [ -f media/scheduled/$DAY.txt ] && echo 'در بافر ثبت شد' || echo 'ثبت نشد' )"
-            echo "- پست‌های ثبت‌شده در بافر: $(python -m src.buffer_schedule --days 1 --start \"$DAY\" --check-day && echo 'همه' || echo 'ناقص')"
+            echo "- پست‌های ثبت‌شده در بافر: $(python -m src.buffer_schedule --days 1 --start "$DAY" --check-day && echo 'همه' || echo 'ناقص')"
           } >> "$GITHUB_STEP_SUMMARY"
