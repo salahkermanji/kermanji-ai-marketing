@@ -62,8 +62,20 @@ jobs:
       NABZ_FA_GEMINI_VOICE: "Achird"
       NABZ_VOICE_CHECK: "1"
       NABZ_GEMINI_GAP: "21"
-      # یک کلید کافی است: یک ریلز در روز.
+      # سهمیهٔ TTS: هر تلاش اصلاح تلفظ یک درخواست کامل TTS می‌سوزاند. ریشهٔ
+      # شکست ۲۰۲۶-۱۲-۰۷ همین بود: شش بیت + تا ۱۲ تلاش تلفظ به دیوار ۱۰
+      # درخواستی خورد. برای ریلز فارسی خاموش است؛ هم‌ترازی زمان کلمه‌ها
+      # (align) محلی و رایگان است و سر جایش می‌ماند.
+      NABZ_VOICE_CHECK_TRIES: "0"
+      # سقفِ نرم روزانه برای هر کلید (سهمیهٔ رایگان ۱۰ است؛ ۹ تا یک درخواست
+      # برای بررسی صدا باقی بماند). دفتر مصرف در .tts_cache/.budget.json است
+      # و بین اجراهای همان روز مشترک است، پس اجرای دوم سهمیه را دوبازه خرج نمی‌کند.
+      NABZ_GEMINI_DAILY_CAP: "9"
+      # یک کلید کافی است: یک ریلز در روز. کلیدهای بیشتر (از پروژه‌های Google
+      # دیگر) سهمیه را بیشتر می‌کنند و اگر تعریف نشده باشند فقط خالی می‌مانند.
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
@@ -254,7 +266,7 @@ jobs:
             python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" $RESEND --push 2>&1 | tee /tmp/buffer.log
           else
             echo "چهار کارت استوری کامل نیست؛ فقط ریلز زمان‌بندی می‌شود."
-            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" $RESEND --no-stories --push 2>&1 | tee /tmp/buffer.log
+            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" $RESEND --no-stories --push 2>&1 | tee /tmp/buffer.log=]
           fi
           STATUS=${PIPESTATUS[0]}
           mkdir -p media/diagnostics
