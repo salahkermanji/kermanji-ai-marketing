@@ -12,6 +12,8 @@ import re
 from datetime import date
 from pathlib import Path
 
+import numpy as np
+
 from src import automotive_content_engine as engine
 from src import mystery_short as renderer
 
@@ -45,6 +47,26 @@ if not hasattr(renderer, "_azure_fa_synth"):
     renderer._azure_fa_synth = _unavailable_azure_fa
 
 
+# ---------------------------------------------------------------- صدا و موسیقی ریلز
+# جملهٔ پایانی هر ریلز: بلافاصله بعد از بیت آخر خوانده می‌شود (کاربر، ۷ دسامبر).
+OUTRO = "اگر این محتوا برات مفید بود، ذخیره کن و پیج رو فالو کن."
+# سرعت گفتار: کمی آرام‌تر از سرعت پیش‌فرض Gemini تا هر کلمه جدا و خوانا شنیده شود
+# (۰.۹۲ ≈ ۸٪ آرام‌تر، بدون تغییر زیر و بمی صدا).
+SPEECH_TEMPO = min(1.0, max(0.82, float(os.getenv("NABZ_FA_TEMPO", "0.92"))))
+# راهنمای لحن: مکث کوتاه روی ویرگول، جمله‌های شمرده و کلمه‌های کامل.
+CLEAR_STYLE = (
+    "Native Iranian Persian (fa-IR), unmistakable contemporary standard Iranian Persian accent, "
+    "male voice, warm clear mid-range tone, smooth and naturally resonant, "
+    "friendly and confident professional automotive service advisor, approachable and trustworthy, "
+    "authentic Iranian Persian phonology and prosody, natural Tehran/Iranian conversational rhythm, "
+    "correct Persian vowels and consonants, natural ezafe pronunciation, fluent connected speech, "
+    "clear Persian articulation without Arabic, Dari, Tajik, or English accent influence, "
+    "calm unhurried teaching pace, every word fully and clearly articulated, "
+    "a short natural breath at each comma and a soft full stop at the end of each sentence, "
+    "no rushed or clipped words, gentle emphasis on important maintenance advice, "
+    "no deep bass, no gravelly texture, no movie-trailer delivery, no exaggerated drama."
+)
+
 # صدای ریلزها فقط Gemini فارسی است.
 #
 # قبلاً اگر سهمیهٔ Gemini تمام می‌شد، رندر به‌طور خودکار روی موتور edge
@@ -56,13 +78,23 @@ ALLOWED_TTS_ENGINES = {"gemini-fa"}
 _ORIGINAL_NARRATE = renderer.narrate
 
 
+def _with_outro(story: dict) -> dict:
+    """جملهٔ پایانی (ذخیره/فالو) را به بیت آخر می‌چسباند تا در انتهای ریلز شنیده شود."""
+    outro = str(story.get("outro") or "").strip()
+    if not outro:
+        return story
+    beats = [dict(beat) for beat in story["beats"]]
+    beats[-1]["text"] = f"{str(beats[-1]['text']).rstrip()} {outro}"
+    return {**story, "beats": beats}
+
+
 def _narrate_gemini_only(story, engine: str = "gemini-fa"):
     if engine not in ALLOWED_TTS_ENGINES:
         raise RuntimeError(
             f"موتور صدا «{engine}» برای ریلز مجاز نیست؛ تنها gemini-fa استفاده می‌شود."
         )
     try:
-        return _ORIGINAL_NARRATE(story, engine)
+        return _ORIGINAL_NARRATE(_with_outro(story), engine)
     except RuntimeError as exc:
         raise RuntimeError(
             f"ساخت صدای فارسی با Gemini ناموفق بود ({exc}). "
@@ -73,6 +105,86 @@ def _narrate_gemini_only(story, engine: str = "gemini-fa"):
 
 
 renderer.narrate = _narrate_gemini_only
+
+
+# ---------------------------------------------------------------- clarity (صدا و موسیقی)
+def _stretch(wav: Path, tempo: float) -> None:
+    """خواندن را آرام‌تر می‌کند (بدون تغییر زیر و بمی) تا جمله‌ها شمرده شنیده شوند."""
+    if abs(tempo - 1.0) < 0.005:
+        return
+    slowed = wav.with_name(wav.stem + "_slow.wav")
+    renderer.run_ffmpeg(
+        ["-i", str(wav), "-af", f"atempo={tempo:.3f}", "-ac", "1",
+         "-ar", str(renderer.SR), "-c:a", "pcm_s16le", str(slowed)]
+    )
+    slowed.replace(wav)
+
+
+def _clearer_synth(text, wav):
+    """صدای Gemini را آرام‌تر و خواناتر می‌کند؛ همان موتور و همان صدا."""
+    words = _ORIGINAL_FA_SYNTH(text, wav)
+    _stretch(Path(wav), SPEECH_TEMPO)
+    return words
+
+
+def _bandpass(x: np.ndarray, low: float = 70.0, high: float = 4200.0) -> np.ndarray:
+    """بستر موسیقی را در بازهٔ صدای انسان نگه می‌دارد تا هیچ فرکانسی با کلمات نجنگد."""
+    spec = np.fft.rfft(x)
+    freqs = np.fft.rfftfreq(len(x), 1 / renderer.SR)
+    shape = (1 / (1 + (freqs / high) ** 4)) * (1 - 1 / (1 + (freqs / low) ** 4))
+    return np.fft.irfft(spec * shape, n=len(x))
+
+
+def _duck(voice: np.ndarray) -> np.ndarray:
+    """ضریب موسیقی در هر لحظه: هنگام صحبت پایین، در سکوت‌ها کامل."""
+    win = int(0.25 * renderer.SR)
+    envelope = np.convolve(np.abs(voice), np.ones(win) / win, mode="same")
+    envelope /= float(np.max(envelope)) or 1.0
+    return 1.0 - 0.82 * np.clip(envelope * 3, 0, 1)  # هنگام صحبت ~۳۲ دسی‌بل پایین‌تر
+
+
+def _bed_mix(voice: np.ndarray, music: np.ndarray, music_level: float = 0.16) -> np.ndarray:
+    """صدای راوی دست‌نخورده می‌ماند؛ موسیقی فقط بستر است (کاربر، ۷ دسامبر)."""
+    n = len(voice)
+    music = music[:n] if len(music) >= n else np.pad(music, ((0, n - len(music)), (0, 0)))
+    bed = music.copy()
+    for channel in range(bed.shape[1]):
+        bed[:, channel] = _bandpass(bed[:, channel])
+    stereo = np.stack([voice, voice], axis=1) + bed * (music_level * _duck(voice))[:, None]
+    peak = float(np.max(np.abs(stereo))) or 1.0
+    return renderer.loudness(stereo * (0.95 / peak))
+
+
+MUSIC_MOOD: dict = {"value": None}
+
+
+def _topic_music(seconds: float, seed: int) -> np.ndarray:
+    """موسیقی از مود هم‌موضوعِ همان ریلز ساخته می‌شود (garage / drive / alert)."""
+    from src import music_mood
+
+    mood = MUSIC_MOOD["value"]
+    if mood:
+        try:
+            out = music_mood.score(seconds, seed, mood)
+            if out is not None:
+                print(f"[auto-care] music mood: {mood}", flush=True)
+                return out / (float(np.max(np.abs(out))) or 1.0)
+        except Exception as exc:  # noqa: BLE001 - موسیقی هرگز نباید رندر را بشکند
+            print(
+                f"[auto-care] music mood {mood} failed: {type(exc).__name__}: {str(exc)[:120]}",
+                flush=True,
+            )
+    return _ORIGINAL_MUSIC(seconds, seed)
+
+
+_ORIGINAL_MUSIC = renderer.make_music
+_ORIGINAL_MIX = renderer.mix
+_ORIGINAL_FA_SYNTH = getattr(renderer, "_gemini_fa_synth", None)
+if _ORIGINAL_FA_SYNTH is not None:
+    renderer.GEMINI_FA_STYLE = CLEAR_STYLE
+    renderer._gemini_fa_synth = _clearer_synth
+renderer.mix = _bed_mix
+renderer.make_music = _topic_music
 
 
 def preflight_voice() -> int:
@@ -175,6 +287,12 @@ def to_renderer_story(item: dict) -> dict:
     if len(raw_beats) != 6 or any(not str(x).strip() for x in raw_beats):
         raise ValueError("generated script must contain exactly six non-empty beats")
     visuals = visuals_for_item(item)
+    from src import music_mood
+
+    music_text = " ".join(
+        [str(item.get("title", "")), str(item.get("category", "")), *(str(x) for x in raw_beats)]
+    )
+    MUSIC_MOOD["value"] = music_mood.automotive_mood(music_text)
     story = {
         "id": item["id"],
         "title": item["title"][:60],
@@ -188,6 +306,8 @@ def to_renderer_story(item: dict) -> dict:
         "handle": item.get("handle") or HANDLE,
         "caption": item.get("caption", ""),
         "technical_review": item.get("technical_review", ""),
+        "outro": OUTRO,
+        "music_mood": music_mood.automotive_mood(music_text),
     }
     renderer.validate_story(story)
     return story
