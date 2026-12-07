@@ -10,6 +10,13 @@ Now each story has a mood, and the score is built for that mood:
   vanish   near silence: soft wind, single piano notes (people who disappeared)
   cold     icy wind with a thin whistle and glassy bell tones (snow, ice, high mountains, polar)
 
+Automotive reels (Kermanji Auto Care) use their own three moods, chosen from the topic and the
+beats by automotive_mood():
+
+  garage   warm, unhurried workshop bed with a soft drum pulse (service, oil, filters, tyres)
+  drive    steady moving pulse with open pads (travel, distance, fuel use, seasons)
+  alert    a low heartbeat and dark half-step chords (brakes, overheating, leaks, damage)
+
 The mood comes from MOODS (set by hand per story id) or, for a story not listed, from words in
 its title, tags and pictures. Everything is made with numpy (free, offline, no quota), in the
 range phone speakers can play. src.mystery_short.make_music asks score(seconds, seed); the
@@ -77,6 +84,23 @@ _WORDS = [  # first match wins (checked in this order)
     ("ancient", r"ancient|manuscript|temple|tomb|ruin|roman|legion|tablet|medieval|pyramid|\bking|prince|castle|treasure|script"),
 ]
 _SEEDS: dict | None = None
+
+# ---------------------------------------------------------------- automotive moods
+# هر ریلز موضوع خودش را دارد؛ موسیقی از همان جمله‌ها انتخاب می‌شود تا با محتوا بخواند.
+AUTO_WORDS = [  # first match wins
+    ("alert", r"ترمز|لنت|دیسک|جوش|داغ|هشدار|خطر|خراب|فرسوده|نشتی|دود|آتش|تصادف|ضربه|شکست"),
+    ("drive", r"سفر|جاده|مسافت|مصرف|سوخت|بنزین|کلومتر|کیلومتر|سرعت|شهر|بین.?شهری|تابستان|زمستان|سرما|گرما"),
+    ("garage", r"سرویس|روغن|تعویض|فیلتر|بازرسی|کارگاه|دیاگ|موتور|گیربکس|باتری|تایر|لاستیک|مکمل|شمع|خنک"),
+]
+
+
+def automotive_mood(text: str, default: str = "garage") -> str:
+    """موضوع ریلز را به یکی از مود‌های موسیقی خودرویی نگاشت می‌کند."""
+    low = str(text).lower()
+    for mood, pattern in AUTO_WORDS:
+        if re.search(pattern, low):
+            return mood
+    return default
 
 
 def mood_of(story: dict) -> str:
@@ -231,7 +255,11 @@ SETTINGS = {
     "sky":     ([(0, False), (5, False), (7, False), (3, False)],   6.0,     1500,    (1.3, 2.4, 0.12)),
     "ancient": ([(0, True), (1, False), (0, True), (10, False)],    5.0,     900,     (0.45, 0.9, 0.16)),
     "vanish":  ([(0, True), (8, False), (5, True), (3, False)],     7.0,     600,     (2.6, 4.2, 0.12)),
-    "cold":    ([(0, True), (3, False), (8, False), (5, True)],     7.5,     700,     (2.0, 3.6, 0.10)),
+    "cold":    ([(0, True), (3, False), (8, False), (5, True)],    7.5,     700,     (2.0, 3.6, 0.10)),
+    # automotive (Kermanji Auto Care)
+    "garage":  ([(0, False), (7, False), (5, False), (9, True)],    6.0,    1200,     (1.2, 2.1, 0.10)),
+    "drive":   ([(0, False), (7, False), (9, False), (5, True)],    6.5,    1300,     (1.0, 1.8, 0.11)),
+    "alert":   ([(0, True), (1, True), (0, True), (6, True)],       5.0,     700,     (1.7, 2.9, 0.09)),
 }
 
 
@@ -318,6 +346,31 @@ def _build(seconds, seed, mood):
             ch += 0.20 * _noise_bed(n, rng, 2600, 500) * gust
             whistle = _hp(_lp(rng.standard_normal(n), 1900.0), 1500.0)
             ch += 0.10 * whistle * np.clip(np.sin(2 * np.pi * (t + shift) / 17.0), 0, 1) ** 2
+    elif mood == "garage":  # soft workshop pulse, low enough to never fight the narrator
+        low, high = _drum(True), _drum(False)
+        pos = 1.2
+        while pos < seconds - 0.4:
+            lv = 0.5 + 0.5 * pos / max(seconds, 0.1)
+            _add(L, R, low * 0.24 * lv, pos)
+            _add(L, R, high * 0.09 * lv, pos + 0.55, -0.2)
+            pos += 2.0
+    elif mood == "drive":  # steady motion: a quiet pulse and a little open air
+        low, high = _drum(True), _drum(False)
+        pos = 1.0
+        while pos < seconds - 0.4:
+            lv = 0.55 + 0.45 * pos / max(seconds, 0.1)
+            _add(L, R, low * 0.20 * lv, pos)
+            _add(L, R, high * 0.11 * lv, pos + 0.8, 0.25)
+            pos += 1.6
+        for ch, shift in ((L, 0.0), (R, 2.3)):
+            ch += 0.06 * _noise_bed(n, rng, 2200, 300) * (0.6 + 0.4 * np.sin(2 * np.pi * (t + shift) / 8.0))
+    elif mood == "alert":  # slow heartbeat, tense but never loud
+        heart, pos = _heart(), 1.0
+        while pos < seconds - 0.5:
+            lv = 0.5 + 0.5 * pos / max(seconds, 0.1)
+            _add(L, R, heart * 0.38 * lv, pos)
+            _add(L, R, heart * 0.24 * lv, pos + 0.26)
+            pos += 1.25 - 0.15 * pos / max(seconds, 0.1)
     st = np.stack([L, R], axis=1)
     st = _reverb(st, rng, {"sky": 3.6, "vanish": 3.2, "sea": 3.0, "cold": 3.8}.get(mood, 2.4),
                  {"sky": 0.45, "vanish": 0.42, "cold": 0.46}.get(mood, 0.34))
