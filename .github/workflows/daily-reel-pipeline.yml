@@ -196,7 +196,15 @@ jobs:
           DAY="${{ steps.gate.outputs.day }}"
           MODE="${{ steps.gate.outputs.mode }}"
           mkdir -p media/reels media/stories
-          if [ -f output/automotive-short/final_short.mp4 ] && [ "$MODE" != "cards" ]; then
+          # build() فایل نهایی را پیش از سنجش کیفیت می‌نویسد؛ پس فقط رندرِ همین اجرا
+          # که گیت کیفیت را پاس کرده کامیت می‌شود. بدون این شرط، یک رندر ردشده با
+          # مهر .voice کامیت می‌شد و اجرای بعدی آن را «آماده» می‌دید و منتشر می‌کرد.
+          QUALITY="no"
+          if [ -f output/automotive-short/quality.json ] && grep -q '"passed": true' output/automotive-short/quality.json; then
+            QUALITY="yes"
+          fi
+          if [ -f output/automotive-short/final_short.mp4 ] && [ "$MODE" != "cards" ] \
+             && [ "$QUALITY" = "yes" ] && [ "${{ steps.render.outcome }}" = "success" ]; then
             # رندر تازهٔ همین اجرا همیشه برنده است؛ فایل قدیمی فقط وقتی می‌ماند
             # که این اجرا رندر نکرده باشد (نیاز به رندر نداشته یا شکست خورده).
             cp output/automotive-short/final_short.mp4 "media/reels/$DAY.mp4"
