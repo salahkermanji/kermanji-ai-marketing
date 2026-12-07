@@ -42,4 +42,6 @@ jobs:
       - name: Trigger the daily pipeline (mode=full, today in Tehran)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run daily-reel-pipeline.yml --ref main -f mode=full
+        # این job هیچ چک‌اوتی ندارد، پس gh مخزن را از مسیر جاری نمی‌فهمد (خطای
+        # «not a git repository»)؛ مخزن را صریح می‌دهیم.
+        run: gh workflow run daily-reel-pipeline.yml --ref main --repo "$GITHUB_REPOSITORY" -f mode=full
