@@ -3,149 +3,11 @@
   "posts": [
     {
       "kind": "reel",
-      "date": "2026-12-06",
-      "time_tehran": "20:30",
-      "title": "کالیپر گیرپاژ و داغی چرخ",
-      "placeholder_media": true,
-      "input": {
-        "text": "یه سؤال: آخرین بار کی «کالیپر گیرپاژ و داغی چرخ» رو چک کردی؟\n\nکالیپر گیرکرده، لنت را روی دیسک نگه می‌دارد و باعث داغی، مصرف و کشیده شدن می‌شود.\nکالیپر را بازرسی، پین راهنما را روان‌کاری و در صورت گیرپاژ تعمیر کن.\n\nیکی از چرخ‌هایت بیشتر داغ می‌شود؟\n\nاین ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-06T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-06.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "یکی از چرخ‌هایت بیشتر داغ می‌شود؟ 👇 این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی."
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "date": "2026-12-06",
-      "time_tehran": "12:45",
-      "title": "کالیپر گیرپاژ و داغی چرخ",
-      "placeholder_media": true,
-      "input": {
-        "text": "این جمله درسته یا غلط؟ «کالیپر گیرپاژ و داغی چرخ»",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-06T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-06-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "date": "2026-12-06",
-      "time_tehran": "21:00",
-      "title": "کالیپر گیرپاژ و داغی چرخ",
-      "placeholder_media": true,
-      "input": {
-        "text": "جواب درست رو تو اسلاید بعدی می‌بینی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-06T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-06-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "date": "2026-12-06",
-      "time_tehran": "21:45",
-      "title": "کالیپر گیرپاژ و داغی چرخ",
-      "placeholder_media": true,
-      "input": {
-        "text": "دلیل فنی: کالیپر گیرکرده، لنت را روی دیسک نگه می‌دارد و باعث داغی، مصرف و کشیده شدن می‌شود.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-06T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-06-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "date": "2026-12-06",
-      "time_tehran": "21:45",
-      "title": "کالیپر گیرپاژ و داغی چرخ",
-      "placeholder_media": true,
-      "input": {
-        "text": "این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-06T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-06-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-07",
       "time_tehran": "20:30",
       "title": "مکمل روغن، لازم یا تبلیغ",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "تو ۳۰ ثانیه یاد می‌گیری که چطور «مکمل روغن، لازم یا تبلیغ» رو تشخیص بدی.\n\nروغن تأییدیه‌دار از قبل بسته افزودنی متعادل دارد؛ افزودن مکمل ناشناس تعادل را به هم می‌زند.\nبه جای مکمل، روغن درست و به‌موقع بریز.\n\nتا حالا مکمل روغن زدی؟\n\nماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
         "channelId": "CHANNEL_ID",
@@ -155,7 +17,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-07.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-07.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -165,18 +27,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "تا حالا مکمل روغن زدی؟ 👇 ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-07",
       "time_tehran": "12:45",
       "title": "مکمل روغن، لازم یا تبلیغ",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "سه چیز درباره «مکمل روغن، لازم یا تبلیغ» که باید بدونی.",
         "channelId": "CHANNEL_ID",
@@ -186,7 +48,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-07-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-07-1.jpg"
             }
           }
         ],
@@ -200,10 +62,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-07",
       "time_tehran": "21:00",
       "title": "مکمل روغن، لازم یا تبلیغ",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "۱) روغن تأییدیه‌دار از قبل بسته افزودنی متعادل دارد؛ افزودن مکمل ناشناس تعادل را به هم می‌زند.",
         "channelId": "CHANNEL_ID",
@@ -213,7 +76,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-07-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-07-2.jpg"
             }
           }
         ],
@@ -227,10 +90,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-07",
       "time_tehran": "21:45",
       "title": "مکمل روغن، لازم یا تبلیغ",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "۲) به جای مکمل، روغن درست و به‌موقع بریز.",
         "channelId": "CHANNEL_ID",
@@ -240,7 +104,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-07-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-07-3.jpg"
             }
           }
         ],
@@ -254,20 +118,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-07",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "مکمل روغن، لازم یا تبلیغ",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-07T18:15:00.000Z",
+        "dueAt": "2026-12-07T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-07-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-07-4.jpg"
             }
           }
         ],
@@ -281,10 +146,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-08",
       "time_tehran": "20:30",
       "title": "رنگ دود اگزوز",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "قبل از سفر، همین یک مورد رو چک کن.\n\nدود سفید، آبی و سیاه هر کدام یک دسته علت مشخص دارند و تشخیص را سریع می‌کنند.\nرنگ دود را با زمان (سرد/گرم) یادداشت کن و برای بررسی بیاور.\n\nدود ماشینت چه رنگیه؟\n\nبرای دیدن پشت صحنه، ما رو دنبال کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر",
         "channelId": "CHANNEL_ID",
@@ -294,7 +160,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-08.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-08.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -304,18 +170,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "دود ماشینت چه رنگیه؟ 👇 برای دیدن پشت صحنه، ما رو دنبال کن."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-08",
       "time_tehran": "12:45",
       "title": "رنگ دود اگزوز",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این هشدار رو جدی بگیر: دود سفید مداوم پس از گرم شدن، نشانه جدی و نیازمند بررسی فوری است.",
         "channelId": "CHANNEL_ID",
@@ -325,7 +191,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-08-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-08-1.jpg"
             }
           }
         ],
@@ -339,10 +205,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-08",
       "time_tehran": "21:00",
       "title": "رنگ دود اگزوز",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "رنگ دود را با زمان (سرد/گرم) یادداشت کن و برای بررسی بیاور.",
         "channelId": "CHANNEL_ID",
@@ -352,7 +219,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-08-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-08-2.jpg"
             }
           }
         ],
@@ -366,10 +233,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-08",
       "time_tehran": "21:45",
       "title": "رنگ دود اگزوز",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "برای بررسی فوری، دایرکت بده.",
         "channelId": "CHANNEL_ID",
@@ -379,7 +247,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-08-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-08-3.jpg"
             }
           }
         ],
@@ -393,20 +261,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-08",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "رنگ دود اگزوز",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "برای دیدن پشت صحنه، ما رو دنبال کن.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-08T18:15:00.000Z",
+        "dueAt": "2026-12-08T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-08-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-08-4.jpg"
             }
           }
         ],
@@ -420,10 +289,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-09",
       "time_tehran": "20:30",
       "title": "آب و رسوب در سوخت",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "از دیروز تا امروز، این تفاوت رو دیدم.\n\nآب در باک باعث خاموشی، خوردگی و آسیب پمپ و انژکتور می‌شود.\nاز جای معتبر سوخت بگیر و در صورت شک، باک را بازرسی و فیلتر را تعویض کن.\n\nبعد از سوخت‌گیری ماشینت تغییر کرد؟\n\nاگه این علامت رو دیدی، همین امروز چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
         "channelId": "CHANNEL_ID",
@@ -433,7 +303,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-09.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-09.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -443,18 +313,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "بعد از سوخت‌گیری ماشینت تغییر کرد؟ 👇 اگه این علامت رو دیدی، همین امروز چک کن."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-09",
       "time_tehran": "12:45",
       "title": "آب و رسوب در سوخت",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "قبل از حرکت، این‌ها رو چک کن.",
         "channelId": "CHANNEL_ID",
@@ -464,7 +334,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-09-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-09-1.jpg"
             }
           }
         ],
@@ -478,10 +348,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-09",
       "time_tehran": "21:00",
       "title": "آب و رسوب در سوخت",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "مهم‌ترینش: از جای معتبر سوخت بگیر و در صورت شک، باک را بازرسی و فیلتر را تعویض کن.",
         "channelId": "CHANNEL_ID",
@@ -491,7 +362,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-09-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-09-2.jpg"
             }
           }
         ],
@@ -505,10 +376,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-09",
       "time_tehran": "21:45",
       "title": "آب و رسوب در سوخت",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "بقیه لیست رو سیو کن.",
         "channelId": "CHANNEL_ID",
@@ -518,7 +390,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-09-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-09-3.jpg"
             }
           }
         ],
@@ -532,20 +404,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-09",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "آب و رسوب در سوخت",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "اگه این علامت رو دیدی، همین امروز چک کن.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-09T18:15:00.000Z",
+        "dueAt": "2026-12-09T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-09-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-09-4.jpg"
             }
           }
         ],
@@ -559,10 +432,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-10",
       "time_tehran": "20:30",
       "title": "دفترچه مصرف روغن و ثبت کیلومتر",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "تو کارگاه ما این چیزها رو با چشم خودت می‌بینی.\n\nبدون ثبت کیلومتر و مقدار، نمی‌شود فهمید مصرف روغن طبیعی است یا نشانه خرابی.\nکیلومتر و مقدار روغن اضافه‌شده را در یادداشت گوشی ثبت کن؛ سه سرویس کافی است تا الگو پیدا شود.\n\nکیلومتر سرویس بعدی‌ات را می‌دانی؟\n\nاین ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
         "channelId": "CHANNEL_ID",
@@ -572,7 +446,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-10.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-10.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -582,18 +456,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "کیلومتر سرویس بعدی‌ات را می‌دانی؟ 👇 این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-10",
       "time_tehran": "12:45",
       "title": "دفترچه مصرف روغن و ثبت کیلومتر",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این جمله درسته یا غلط؟ «دفترچه مصرف روغن و ثبت کیلومتر»",
         "channelId": "CHANNEL_ID",
@@ -603,7 +477,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-10-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-10-1.jpg"
             }
           }
         ],
@@ -617,10 +491,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-10",
       "time_tehran": "21:00",
       "title": "دفترچه مصرف روغن و ثبت کیلومتر",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "جواب درست رو تو اسلاید بعدی می‌بینی.",
         "channelId": "CHANNEL_ID",
@@ -630,7 +505,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-10-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-10-2.jpg"
             }
           }
         ],
@@ -644,10 +519,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-10",
       "time_tehran": "21:45",
       "title": "دفترچه مصرف روغن و ثبت کیلومتر",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "دلیل فنی: بدون ثبت کیلومتر و مقدار، نمی‌شود فهمید مصرف روغن طبیعی است یا نشانه خرابی.",
         "channelId": "CHANNEL_ID",
@@ -657,7 +533,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-10-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-10-3.jpg"
             }
           }
         ],
@@ -671,20 +547,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-10",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "دفترچه مصرف روغن و ثبت کیلومتر",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-10T18:15:00.000Z",
+        "dueAt": "2026-12-10T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-10-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-10-4.jpg"
             }
           }
         ],
@@ -698,10 +575,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-11",
       "time_tehran": "20:30",
       "title": "شیلنگ رادیاتور و واترپمپ",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این قطعه رو دست کم نگیر؛ موتور از همین‌جا شروع می‌کنه.\n\nشیلنگ فرسوده یا واترپمپ نشتی‌دار، فشار سیستم خنک‌کاری را از بین می‌برد.\nشیلنگ‌ها را با فشار تست و نشتی واترپمپ را بررسی کن.\n\nسطح ضدیخ ماشینت افت می‌کند؟\n\nماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
         "channelId": "CHANNEL_ID",
@@ -711,7 +589,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-11.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-11.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -721,18 +599,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "سطح ضدیخ ماشینت افت می‌کند؟ 👇 ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-11",
       "time_tehran": "12:45",
       "title": "شیلنگ رادیاتور و واترپمپ",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "سه چیز درباره «شیلنگ رادیاتور و واترپمپ» که باید بدونی.",
         "channelId": "CHANNEL_ID",
@@ -742,7 +620,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-11-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-11-1.jpg"
             }
           }
         ],
@@ -756,10 +634,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-11",
       "time_tehran": "21:00",
       "title": "شیلنگ رادیاتور و واترپمپ",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "۱) شیلنگ فرسوده یا واترپمپ نشتی‌دار، فشار سیستم خنک‌کاری را از بین می‌برد.",
         "channelId": "CHANNEL_ID",
@@ -769,7 +648,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-11-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-11-2.jpg"
             }
           }
         ],
@@ -783,10 +662,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-11",
       "time_tehran": "21:45",
       "title": "شیلنگ رادیاتور و واترپمپ",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "۲) شیلنگ‌ها را با فشار تست و نشتی واترپمپ را بررسی کن.",
         "channelId": "CHANNEL_ID",
@@ -796,7 +676,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-11-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-11-3.jpg"
             }
           }
         ],
@@ -810,20 +690,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-11",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "شیلنگ رادیاتور و واترپمپ",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-11T18:15:00.000Z",
+        "dueAt": "2026-12-11T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-11-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-11-4.jpg"
             }
           }
         ],
@@ -837,10 +718,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-12",
       "time_tehran": "20:30",
       "title": "درب باک و بوی بنزین",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "یه نکته از کارگاه، برای جیب و برای ماشین.\n\nدرب باک نیمه‌بسته یا واشر خراب، بخار سوخت را بیرون می‌دهد و خطای سیستم بخار می‌سازد.\nواشر درب را چک و درب را تا صدای کلیک ببند.\n\nدرب باکت کامل بسته می‌شود؟\n\nبرای دیدن پشت صحنه، ما رو دنبال کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
         "channelId": "CHANNEL_ID",
@@ -850,7 +732,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-12.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-12.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -860,18 +742,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "درب باکت کامل بسته می‌شود؟ 👇 برای دیدن پشت صحنه، ما رو دنبال کن."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-12",
       "time_tehran": "12:45",
       "title": "درب باک و بوی بنزین",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این هشدار رو جدی بگیر: بوی بنزین در کابین، ریسک ایمنی است و نباید نادیده گرفته شود.",
         "channelId": "CHANNEL_ID",
@@ -881,7 +763,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-12-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-12-1.jpg"
             }
           }
         ],
@@ -895,10 +777,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-12",
       "time_tehran": "21:00",
       "title": "درب باک و بوی بنزین",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "واشر درب را چک و درب را تا صدای کلیک ببند.",
         "channelId": "CHANNEL_ID",
@@ -908,7 +791,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-12-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-12-2.jpg"
             }
           }
         ],
@@ -922,10 +805,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-12",
       "time_tehran": "21:45",
       "title": "درب باک و بوی بنزین",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "برای بررسی فوری، دایرکت بده.",
         "channelId": "CHANNEL_ID",
@@ -935,7 +819,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-12-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-12-3.jpg"
             }
           }
         ],
@@ -949,20 +833,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-12",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "درب باک و بوی بنزین",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "برای دیدن پشت صحنه، ما رو دنبال کن.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-12T18:15:00.000Z",
+        "dueAt": "2026-12-12T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-12-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-12-4.jpg"
             }
           }
         ],
@@ -976,10 +861,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-13",
       "time_tehran": "20:30",
       "title": "دینام و شارژ باتری",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "بدون بازرسی، حتی خودروی سالم هم غافلگیرت می‌کنه.\n\nدینام وظیفه شارژ باتری را دارد؛ افت شارژ باعث خاموشی و استارت سخت می‌شود.\nولتاژ شارژ را اندازه بگیر و تسمه و اتصالات دینام را بررسی کن.\n\nباتری نو گذاشتی و باز مشکل داری؟\n\nاگه این علامت رو دیدی، همین امروز چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر",
         "channelId": "CHANNEL_ID",
@@ -989,7 +875,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-13.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-13.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -999,18 +885,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "باتری نو گذاشتی و باز مشکل داری؟ 👇 اگه این علامت رو دیدی، همین امروز چک کن."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-13",
       "time_tehran": "12:45",
       "title": "دینام و شارژ باتری",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "قبل از حرکت، این‌ها رو چک کن.",
         "channelId": "CHANNEL_ID",
@@ -1020,7 +906,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-13-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-13-1.jpg"
             }
           }
         ],
@@ -1034,10 +920,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-13",
       "time_tehran": "21:00",
       "title": "دینام و شارژ باتری",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "مهم‌ترینش: ولتاژ شارژ را اندازه بگیر و تسمه و اتصالات دینام را بررسی کن.",
         "channelId": "CHANNEL_ID",
@@ -1047,7 +934,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-13-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-13-2.jpg"
             }
           }
         ],
@@ -1061,10 +948,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-13",
       "time_tehran": "21:45",
       "title": "دینام و شارژ باتری",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "بقیه لیست رو سیو کن.",
         "channelId": "CHANNEL_ID",
@@ -1074,7 +962,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-13-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-13-3.jpg"
             }
           }
         ],
@@ -1088,20 +976,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-13",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "دینام و شارژ باتری",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "اگه این علامت رو دیدی، همین امروز چک کن.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-13T18:15:00.000Z",
+        "dueAt": "2026-12-13T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-13-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-13-4.jpg"
             }
           }
         ],
@@ -1115,10 +1004,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-14",
       "time_tehran": "20:30",
       "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "به جای توی جاده موندن، این ۴۰ ثانیه رو ببین.\n\nبسته‌بندی جعلی با چاپ بی‌کیفیت و کد تأییدیه تکراری، روغن بی‌مشخصات را جای روغن اصلی می‌فروشد.\nقبل از خرید، کد تأییدیه و درپوش سالم را چک کن و از فروشنده فاکتور بگیر.\n\nآخرین روغنی که خریدی کد تأییدیه داشت؟\n\nاین ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
         "channelId": "CHANNEL_ID",
@@ -1128,7 +1018,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-14.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-14.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -1138,18 +1028,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "آخرین روغنی که خریدی کد تأییدیه داشت؟ 👇 این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-14",
       "time_tehran": "12:45",
       "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این جمله درسته یا غلط؟ «روغن تقلبی و نشانه‌های بسته‌بندی»",
         "channelId": "CHANNEL_ID",
@@ -1159,7 +1049,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-14-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-14-1.jpg"
             }
           }
         ],
@@ -1173,10 +1063,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-14",
       "time_tehran": "21:00",
       "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "جواب درست رو تو اسلاید بعدی می‌بینی.",
         "channelId": "CHANNEL_ID",
@@ -1186,7 +1077,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-14-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-14-2.jpg"
             }
           }
         ],
@@ -1200,10 +1091,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-14",
       "time_tehran": "21:45",
       "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "دلیل فنی: بسته‌بندی جعلی با چاپ بی‌کیفیت و کد تأییدیه تکراری، روغن بی‌مشخصات را جای روغن اصلی می‌فروشد.",
         "channelId": "CHANNEL_ID",
@@ -1213,7 +1105,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-14-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-14-3.jpg"
             }
           }
         ],
@@ -1227,20 +1119,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-14",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-14T18:15:00.000Z",
+        "dueAt": "2026-12-14T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-14-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-14-4.jpg"
             }
           }
         ],
@@ -1254,10 +1147,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-15",
       "time_tehran": "20:30",
       "title": "نشتی گیربکس",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این رو یاد بگیر، یه بار برای همیشه.\n\nنشتی از کاسه‌نمد یا واشر کارتل گیربکس، سطح سیال و فشار هیدرولیک را کم می‌کند.\nمسیر نشتی را مشخص و آب‌بندی را تعویض کن؛ سطح را تا سرویس بعد چک کن.\n\nزیر وسط ماشینت لکه دیدی؟\n\nماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
         "channelId": "CHANNEL_ID",
@@ -1267,7 +1161,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-15.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-15.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -1277,18 +1171,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "زیر وسط ماشینت لکه دیدی؟ 👇 ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-15",
       "time_tehran": "12:45",
       "title": "نشتی گیربکس",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "سه چیز درباره «نشتی گیربکس» که باید بدونی.",
         "channelId": "CHANNEL_ID",
@@ -1298,7 +1192,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-15-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-15-1.jpg"
             }
           }
         ],
@@ -1312,10 +1206,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-15",
       "time_tehran": "21:00",
       "title": "نشتی گیربکس",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "۱) نشتی از کاسه‌نمد یا واشر کارتل گیربکس، سطح سیال و فشار هیدرولیک را کم می‌کند.",
         "channelId": "CHANNEL_ID",
@@ -1325,7 +1220,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-15-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-15-2.jpg"
             }
           }
         ],
@@ -1339,10 +1234,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-15",
       "time_tehran": "21:45",
       "title": "نشتی گیربکس",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "۲) مسیر نشتی را مشخص و آب‌بندی را تعویض کن؛ سطح را تا سرویس بعد چک کن.",
         "channelId": "CHANNEL_ID",
@@ -1352,7 +1248,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-15-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-15-3.jpg"
             }
           }
         ],
@@ -1366,20 +1262,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-15",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "نشتی گیربکس",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-15T18:15:00.000Z",
+        "dueAt": "2026-12-15T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-15-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-15-4.jpg"
             }
           }
         ],
@@ -1393,10 +1290,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-16",
       "time_tehran": "20:30",
       "title": "مسیرهای کوتاه شهری و عمر روغن",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "«مسیرهای کوتاه شهری و عمر روغن» رو این‌طوری که فکر می‌کنی نیست؛ بذار نشونت بدم.\n\nدر سفرهای کوتاه، موتور به دمای کار نمی‌رسد و آب و سوخت در روغن باقی می‌ماند.\nدر استفاده شهری و مسیرهای زیر پنج کیلومتر، فاصله تعویض را کوتاه‌تر بگیر.\n\nروزانه چند کیلومتر در شهر می‌رانی؟\n\nبرای دیدن پشت صحنه، ما رو دنبال کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
         "channelId": "CHANNEL_ID",
@@ -1406,7 +1304,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-16.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-16.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -1416,18 +1314,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "روزانه چند کیلومتر در شهر می‌رانی؟ 👇 برای دیدن پشت صحنه، ما رو دنبال کن."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-16",
       "time_tehran": "12:45",
       "title": "مسیرهای کوتاه شهری و عمر روغن",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این هشدار رو جدی بگیر: تکیه بر عدد کیلومتر دفترچه در ترافیک شهری، سرویس را عقب می‌اندازد.",
         "channelId": "CHANNEL_ID",
@@ -1437,7 +1335,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-16-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-16-1.jpg"
             }
           }
         ],
@@ -1451,10 +1349,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-16",
       "time_tehran": "21:00",
       "title": "مسیرهای کوتاه شهری و عمر روغن",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "در استفاده شهری و مسیرهای زیر پنج کیلومتر، فاصله تعویض را کوتاه‌تر بگیر.",
         "channelId": "CHANNEL_ID",
@@ -1464,7 +1363,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-16-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-16-2.jpg"
             }
           }
         ],
@@ -1478,10 +1377,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-16",
       "time_tehran": "21:45",
       "title": "مسیرهای کوتاه شهری و عمر روغن",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "برای بررسی فوری، دایرکت بده.",
         "channelId": "CHANNEL_ID",
@@ -1491,7 +1391,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-16-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-16-3.jpg"
             }
           }
         ],
@@ -1505,20 +1405,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-16",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "مسیرهای کوتاه شهری و عمر روغن",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "برای دیدن پشت صحنه، ما رو دنبال کن.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-16T18:15:00.000Z",
+        "dueAt": "2026-12-16T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-16-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-16-4.jpg"
             }
           }
         ],
@@ -1532,10 +1433,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-17",
       "time_tehran": "20:30",
       "title": "کنیستر و سیستم بخار سوخت",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "۹ تا از ۱۰ مشتری که می‌آن اینجا، این نکته رو نمی‌دونستن.\n\nکنیستر بخار بنزین را جمع می‌کند؛ گرفتگی یا شیر معیوب، بو و خطای EVAP می‌سازد.\nشیر و مسیر بخار را تست کن و از پر کردن بیش از حد باک پرهیز کن.\n\nتا لبه باک سوخت می‌زنی؟\n\nاگه این علامت رو دیدی، همین امروز چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
         "channelId": "CHANNEL_ID",
@@ -1545,7 +1447,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-17.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-17.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -1555,18 +1457,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "تا لبه باک سوخت می‌زنی؟ 👇 اگه این علامت رو دیدی، همین امروز چک کن."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-17",
       "time_tehran": "12:45",
       "title": "کنیستر و سیستم بخار سوخت",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "قبل از حرکت، این‌ها رو چک کن.",
         "channelId": "CHANNEL_ID",
@@ -1576,7 +1478,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-17-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-17-1.jpg"
             }
           }
         ],
@@ -1590,10 +1492,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-17",
       "time_tehran": "21:00",
       "title": "کنیستر و سیستم بخار سوخت",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "مهم‌ترینش: شیر و مسیر بخار را تست کن و از پر کردن بیش از حد باک پرهیز کن.",
         "channelId": "CHANNEL_ID",
@@ -1603,7 +1506,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-17-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-17-2.jpg"
             }
           }
         ],
@@ -1617,10 +1520,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-17",
       "time_tehran": "21:45",
       "title": "کنیستر و سیستم بخار سوخت",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "بقیه لیست رو سیو کن.",
         "channelId": "CHANNEL_ID",
@@ -1630,7 +1534,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-17-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-17-3.jpg"
             }
           }
         ],
@@ -1644,20 +1548,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-17",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "کنیستر و سیستم بخار سوخت",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "اگه این علامت رو دیدی، همین امروز چک کن.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-17T18:15:00.000Z",
+        "dueAt": "2026-12-17T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-17-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-17-4.jpg"
             }
           }
         ],
@@ -1671,10 +1576,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-18",
       "time_tehran": "20:30",
       "title": "دیاگ و خواندن کد خطا",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این کار رو نکن، حتی اگه تو اینترنت دیده باشی.\n\nدیاگ مسیر عیب‌یابی را کوتاه می‌کند، ولی کد خطا فقط نشانه است نه تشخیص نهایی.\nکد را بخوان، داده زنده را ببین و علت را با تست تأیید کن.\n\nتا حالا کد خطای ماشینت رو خوندی؟\n\nاین ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر",
         "channelId": "CHANNEL_ID",
@@ -1684,7 +1590,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-18.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-18.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -1694,18 +1600,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "تا حالا کد خطای ماشینت رو خوندی؟ 👇 این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-18",
       "time_tehran": "12:45",
       "title": "دیاگ و خواندن کد خطا",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این جمله درسته یا غلط؟ «دیاگ و خواندن کد خطا»",
         "channelId": "CHANNEL_ID",
@@ -1715,7 +1621,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-18-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-18-1.jpg"
             }
           }
         ],
@@ -1729,10 +1635,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-18",
       "time_tehran": "21:00",
       "title": "دیاگ و خواندن کد خطا",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "جواب درست رو تو اسلاید بعدی می‌بینی.",
         "channelId": "CHANNEL_ID",
@@ -1742,7 +1649,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-18-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-18-2.jpg"
             }
           }
         ],
@@ -1756,10 +1663,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-18",
       "time_tehran": "21:45",
       "title": "دیاگ و خواندن کد خطا",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "دلیل فنی: دیاگ مسیر عیب‌یابی را کوتاه می‌کند، ولی کد خطا فقط نشانه است نه تشخیص نهایی.",
         "channelId": "CHANNEL_ID",
@@ -1769,7 +1677,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-18-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-18-3.jpg"
             }
           }
         ],
@@ -1783,20 +1691,21 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-18",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "دیاگ و خواندن کد خطا",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-18T18:15:00.000Z",
+        "dueAt": "2026-12-18T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-18-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-18-4.jpg"
             }
           }
         ],
@@ -1810,10 +1719,11 @@
     },
     {
       "kind": "reel",
+      "slot": "reel",
       "date": "2026-12-19",
       "time_tehran": "20:30",
       "title": "نشتی از پایه فیلتر روغن",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "این رو از یه تعمیرکار نشنو، از قطعه‌ش ببین.\n\nواشر پایه فیلتر یا رزوه معیوب، نشتی آرام و افت فشار ایجاد می‌کند.\nپایه و واشر را بازرسی و آب‌بندی را تعویض کن؛ گشتاور را طبق دفترچه ببند.\n\nزیر ماشینت لکه تازه دیدی؟\n\nماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
         "channelId": "CHANNEL_ID",
@@ -1823,7 +1733,7 @@
         "assets": [
           {
             "video": {
-              "url": "https://media.example.com/kermanji/reels/2026-12-19.mp4",
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-19.mp4",
               "metadata": {
                 "thumbnailOffset": 1500
               }
@@ -1833,18 +1743,18 @@
         "metadata": {
           "instagram": {
             "type": "reel",
-            "shouldShareToFeed": true,
-            "firstComment": "زیر ماشینت لکه تازه دیدی؟ 👇 ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما."
+            "shouldShareToFeed": true
           }
         }
       }
     },
     {
       "kind": "story",
+      "slot": "story-1",
       "date": "2026-12-19",
       "time_tehran": "12:45",
       "title": "نشتی از پایه فیلتر روغن",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "سه چیز درباره «نشتی از پایه فیلتر روغن» که باید بدونی.",
         "channelId": "CHANNEL_ID",
@@ -1854,7 +1764,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-19-1.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-19-1.jpg"
             }
           }
         ],
@@ -1868,10 +1778,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-2",
       "date": "2026-12-19",
       "time_tehran": "21:00",
       "title": "نشتی از پایه فیلتر روغن",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "۱) واشر پایه فیلتر یا رزوه معیوب، نشتی آرام و افت فشار ایجاد می‌کند.",
         "channelId": "CHANNEL_ID",
@@ -1881,7 +1792,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-19-2.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-19-2.jpg"
             }
           }
         ],
@@ -1895,10 +1806,11 @@
     },
     {
       "kind": "story",
+      "slot": "story-3",
       "date": "2026-12-19",
       "time_tehran": "21:45",
       "title": "نشتی از پایه فیلتر روغن",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "۲) پایه و واشر را بازرسی و آب‌بندی را تعویض کن؛ گشتاور را طبق دفترچه ببند.",
         "channelId": "CHANNEL_ID",
@@ -1908,7 +1820,7 @@
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-19-3.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-19-3.jpg"
             }
           }
         ],
@@ -1922,20 +1834,164 @@
     },
     {
       "kind": "story",
+      "slot": "story-4",
       "date": "2026-12-19",
-      "time_tehran": "21:45",
+      "time_tehran": "22:15",
       "title": "نشتی از پایه فیلتر روغن",
-      "placeholder_media": true,
+      "placeholder_media": false,
       "input": {
         "text": "ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.",
         "channelId": "CHANNEL_ID",
         "schedulingType": "automatic",
         "mode": "customScheduled",
-        "dueAt": "2026-12-19T18:15:00.000Z",
+        "dueAt": "2026-12-19T18:45:00.000Z",
         "assets": [
           {
             "image": {
-              "url": "https://media.example.com/kermanji/stories/2026-12-19-4.jpg"
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-19-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-20",
+      "time_tehran": "20:30",
+      "title": "سیلندر اصلی ترمز",
+      "placeholder_media": false,
+      "input": {
+        "text": "این اشتباه کوچیک، موتور رو خسته می‌کنه.\n\nسیلندر اصلی معیوب، فشار ترمز را نگه نمی‌دارد و پدال به‌تدریج پایین می‌رود.\nنشتی داخلی را تست کن و سیلندر یا کیت تعمیر را تعویض کن.\n\nپدال ترمزت وقتی نگه می‌داری پایین می‌ره؟\n\nبرای دیدن پشت صحنه، ما رو دنبال کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-20T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-20.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-20",
+      "time_tehran": "12:45",
+      "title": "سیلندر اصلی ترمز",
+      "placeholder_media": false,
+      "input": {
+        "text": "این هشدار رو جدی بگیر: با پدال رفته، رانندگی در ترافیک خطر جدی است.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-20T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-20-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-20",
+      "time_tehran": "21:00",
+      "title": "سیلندر اصلی ترمز",
+      "placeholder_media": false,
+      "input": {
+        "text": "نشتی داخلی را تست کن و سیلندر یا کیت تعمیر را تعویض کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-20T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-20-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-20",
+      "time_tehran": "21:45",
+      "title": "سیلندر اصلی ترمز",
+      "placeholder_media": false,
+      "input": {
+        "text": "برای بررسی فوری، دایرکت بده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-20T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-20-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-20",
+      "time_tehran": "22:15",
+      "title": "سیلندر اصلی ترمز",
+      "placeholder_media": false,
+      "input": {
+        "text": "برای دیدن پشت صحنه، ما رو دنبال کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-20T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-20-4.jpg"
             }
           }
         ],
