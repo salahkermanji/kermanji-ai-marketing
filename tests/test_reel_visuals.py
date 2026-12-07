@@ -144,10 +144,9 @@ class DailyRenderTests(unittest.TestCase):
         self.text = WORKFLOW.read_text(encoding="utf-8")
         self.crons = re.findall(r'- cron: "([^"]+)"', self.text)
 
-    def test_only_two_runs_and_both_after_the_quota_reset(self):
-        self.assertEqual(self.crons, ["30 8 * * *", "30 11 * * *"])
-        for cron in self.crons:
-            self.assertGreaterEqual(int(cron.split()[1]), 8)
+    def test_single_daily_run_after_the_quota_reset(self):
+        self.assertEqual(self.crons, ["30 8 * * *"])
+        self.assertGreaterEqual(int(self.crons[0].split()[1]), 8)
 
     def test_single_gemini_key(self):
         self.assertIn("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}", self.text)
