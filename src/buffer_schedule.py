@@ -336,7 +336,14 @@ def main(argv: list[str] | None = None) -> int:
         print(render_channels(info))
         return 0 if info.get("instagram") else 1
 
-    start = date.fromisoformat(args.start) if args.start else today_tehran()
+    # Normalize harmless wrapping quotes sometimes introduced by shell/workflow inputs.
+    raw_start = (args.start or "").strip()
+    if len(raw_start) >= 2 and raw_start[0] == raw_start[-1] and raw_start[0] in {'"', "'"}:
+        raw_start = raw_start[1:-1].strip()
+    try:
+        start = date.fromisoformat(raw_start) if raw_start else today_tehran()
+    except ValueError:
+        parser.error(f"--start باید به شکل YYYY-MM-DD باشد؛ مقدار دریافت‌شده: {args.start!r}")
     state_dir = Path(args.state_dir) if args.state_dir else None
     if args.reset_ledger:
         for offset in range(max(args.days, 1)):
