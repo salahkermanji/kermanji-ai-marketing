@@ -75,6 +75,70 @@ _LAST_CALL = 0.0
 _DEAD: set[int] = set()  # indexes of keys that ran out of quota in this run
 STATS = {"cache_hits": 0, "calls": 0, "keys_used": [], "keys_dead": []}
 
+# ---------------------------------------------------------------- سهمیهٔ روزانه
+# سهمیهٔ رایگان TTS برای هر پروژهٔ Google ۱۰ درخواست در روز است و در نیمه‌شب
+# وقت پاسیفیک (Pacific) از نو پر می‌شود. پیش از این هیچ دفتری از مصرف وجود
+# نداشت: هر اجرا (و هر تلاش اصلاح تلفظ) تا وقتی Google جواب ۴۲۹ می‌داد ادامه
+# می‌داد و اجرای بعدی همان روز هم دوباره شروع می‌کرد. نتیجه این بود که روزِ
+# ۲۰۲۶-۱۲-۰۷ سهمیهٔ کلید پیش از رندر تمام شد و ویدیو ساخته نشد.
+#
+# از این پس مصرف هر کلید در `.tts_cache/.budget.json` نگه داشته می‌شود (بین
+# اجراها می‌ماند، چون همان پوشه در کش اکشن‌ها ذخیره می‌شود) و پیش از هر
+# درخواست بررسی می‌شود. سقفِ نرم پیش‌فرض ۹ از ۱۰ است تا یک درخواست همیشه
+# برای تلاش دوباره باقی بماند؛ با NABZ_GEMINI_DAILY_CAP قابل تغییر است.
+DAILY_CAP = int(os.getenv("NABZ_GEMINI_DAILY_CAP", "9"))
+BUDGET = CACHE / ".budget.json"
+
+
+def _quota_day() -> str:
+    """تاریخ وقت پاسیفیک؛ همان روزی که Google سهمیه را با آن می‌شمارد."""
+    try:
+        from zoneinfo import ZoneInfo
+        from datetime import datetime as _dt
+        return _dt.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    except Exception:
+        return time.strftime("%Y-%m-%d", time.gmtime())
+
+
+def _budget() -> dict:
+    try:
+        data = json.loads(BUDGET.read_text(encoding="utf-8"))
+    except Exception:
+        data = {}
+    if not isinstance(data, dict) or data.get("day") != _quota_day():
+        return {"day": _quota_day(), "spent": {}}
+    data.setdefault("spent", {})
+    return data
+
+
+def spent_for(index: int) -> int:
+    try:
+        return int((_budget()["spent"] or {}).get(str(index + 1), 0))
+    except Exception:
+        return 0
+
+
+def remaining_for(index: int) -> int:
+    return max(0, DAILY_CAP - spent_for(index))
+
+
+def remaining_today() -> int:
+    return sum(remaining_for(i) for i in range(len(KEYS))) if KEYS else 0
+
+
+def _spend(index: int, count: int = 1) -> None:
+    """یک درخواست مصرف‌شده را در دفتر روز ثبت می‌کند (خطا در نوشتن، رندر را نمی‌شکند)."""
+    data = _budget()
+    spent = data.setdefault("spent", {})
+    spent[str(index + 1)] = int(spent.get(str(index + 1), 0)) + count
+    try:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = BUDGET.with_name(BUDGET.name + ".tmp")
+        tmp.write_text(json.dumps(data), encoding="utf-8")
+        tmp.replace(BUDGET)
+    except Exception:
+        pass
+
 
 def available() -> bool:
     return ENABLED and bool(KEYS)
@@ -167,8 +231,14 @@ def request(text: str, style: str = STYLE, voice: str = VOICE, model: str = MODE
     }).encode("utf-8")
     last, minute_hits = None, 0
     for attempt in range(10):
-        alive = [i for i in range(len(KEYS)) if i not in _DEAD]
+        alive = [i for i in range(len(KEYS)) if i not in _DEAD and remaining_for(i) > 0]
         if not alive:
+            budget_left = sum(remaining_for(i) for i in range(len(KEYS)))
+            if budget_left == 0 and len(KEYS) > len(_DEAD):  # بودجهٔ نرم محلی، پیش از رسیدن به ۴۲۹ گوگل
+                raise RuntimeError(
+                    f"Gemini TTS daily budget for {_quota_day()} is used up "
+                    f"(NABZ_GEMINI_DAILY_CAP={DAILY_CAP} per key); it refills at 00:00 Pacific"
+                )
             raise RuntimeError(f"every Gemini key is out of quota ({len(KEYS)} key(s))")
         i = alive[(minute_hits) % len(alive)]
         wait = GAP - (time.time() - _LAST_CALL)  # stay under the per-minute limit
@@ -188,6 +258,7 @@ def request(text: str, style: str = STYLE, voice: str = VOICE, model: str = MODE
                     mime = str(inline.get("mimeType") or inline.get("mime_type") or "")
                     if i + 1 not in STATS["keys_used"]:
                         STATS["keys_used"].append(i + 1)
+                    _spend(i)
                     _cache_put(ckey, audio, mime)
                     return audio, mime
             raise RuntimeError("Gemini returned no audio")
@@ -203,6 +274,7 @@ def request(text: str, style: str = STYLE, voice: str = VOICE, model: str = MODE
                 continue
             if exc.code == 429:
                 if _daily(detail):
+                    _spend(i)
                     _mark_dead(i, "HTTP 429 daily quota")
                     continue
                 # per-minute limit: keys of one project share it, so wait instead of retiring keys
