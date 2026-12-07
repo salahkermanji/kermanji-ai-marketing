@@ -52,7 +52,8 @@ class LibraryTests(unittest.TestCase):
     def test_publish_slots_use_iran_prime_time(self):
         slots = self.library["publish_slots"]
         self.assertEqual(slots["reel_1"], "20:30")
-        self.assertEqual(len(slots["stories"]), 3)
+        self.assertEqual(len(slots["stories"]), 4)
+        self.assertEqual(len(set(slots["stories"])), 4, "هر استوری باید زمان خودش را داشته باشد")
         self.assertEqual(slots["local_time"], "Asia/Tehran")
 
 
@@ -113,7 +114,7 @@ class DailyPackTests(unittest.TestCase):
         pack = build_pack(date(2026, 12, 6))
         self.assertEqual(pack["reel"]["publish_at"], "20:30")
         self.assertEqual(pack["schedule"]["reel"], "20:30")
-        self.assertEqual(pack["schedule"]["stories"], ["12:45", "21:00", "21:45"])
+        self.assertEqual(pack["schedule"]["stories"], ["12:45", "21:00", "21:45", "22:15"])
         self.assertGreaterEqual(len(pack["stories"]), 4)
         self.assertTrue(pack["spare_reel"]["beats"])
         markdown = render_markdown(pack)
@@ -136,6 +137,12 @@ class DailyPackTests(unittest.TestCase):
         self.assertEqual(gregorian_to_jalali(date(2026, 3, 21)), (1405, 1, 1))
         self.assertEqual(gregorian_to_jalali(date(2026, 12, 6)), (1405, 9, 15))
 
+    def test_every_story_frame_has_its_own_slot(self):
+        pack = build_pack(date(2026, 12, 6))
+        times = [row["time"] for row in schedule_rows(pack) if row["kind"] == "story"]
+        self.assertEqual(len(times), len(pack["stories"]))
+        self.assertEqual(len(set(times)), len(times), times)
+
     def test_schedule_rows_put_one_reel_per_day(self):
         packs = [build_pack(date(2026, 12, 6) + timedelta(days=offset)) for offset in range(3)]
         rows = [row for pack in packs for row in schedule_rows(pack)]
@@ -143,7 +150,7 @@ class DailyPackTests(unittest.TestCase):
         reels = [row for row in rows if row["kind"] == "reel"]
         self.assertEqual([row["time"] for row in reels], ["20:30"] * 3)
         stories = [row["time"] for row in rows if row["kind"] == "story"]
-        self.assertEqual(set(stories), {"12:45", "21:00", "21:45"})
+        self.assertEqual(set(stories), {"12:45", "21:00", "21:45", "22:15"})
 
     def test_schedule_csv_is_excel_safe(self):
         text = render_schedule_csv([build_pack(date(2026, 12, 6))])
@@ -205,8 +212,12 @@ class BufferScheduleTests(unittest.TestCase):
                 "2026-12-06T09:15:00.000Z",  # ۱۲:۴۵ تهران
                 "2026-12-06T17:30:00.000Z",  # ۲۱:۰۰ تهران
                 "2026-12-06T18:15:00.000Z",  # ۲۱:۴۵ تهران
-                "2026-12-06T18:15:00.000Z",
+                "2026-12-06T18:45:00.000Z",  # ۲۲:۱۵ تهران
             ],
+        )
+        self.assertEqual(
+            len({p["input"]["dueAt"] for p in stories}), len(stories),
+            "دو استوری نباید در یک دقیقه منتشر شوند",
         )
         for story in stories:
             self.assertEqual(story["input"]["metadata"]["instagram"]["type"], "story")
