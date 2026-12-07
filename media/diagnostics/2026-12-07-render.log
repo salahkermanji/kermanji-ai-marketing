@@ -17,15 +17,17 @@ FONT: /opt/kermanji/Vazirmatn-Bold.ttf
 [auto-care] second shot 4/6 via pollinations
 [auto-care] second shot 5/6 via pollinations
 [auto-care] second shot 6/6 via pollinations
-[voice-check] model ready: small
 [gemini] key #1 out of quota (HTTP 429 daily quota); 0 key(s) left
 Traceback (most recent call last):
-  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 65, in _narrate_gemini_only
-    return _ORIGINAL_NARRATE(story, engine)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 97, in _narrate_gemini_only
+    return _ORIGINAL_NARRATE(_with_outro(story), engine)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/mystery_short.py", line 592, in narrate
     bwords = synth(spoken, wav)
              ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 125, in _clearer_synth
+    words = _ORIGINAL_FA_SYNTH(text, wav)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/mystery_short.py", line 556, in _gemini_fa_synth
     audio, mime = gemini_tts.request(text, GEMINI_FA_STYLE, GEMINI_FA_VOICE, GEMINI_FA_MODEL)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -38,18 +40,18 @@ The above exception was the direct cause of the following exception:
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 533, in <module>
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 653, in <module>
     raise SystemExit(main())
                      ^^^^^^
-  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 522, in main
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 642, in main
     report = render_one(day)
              ^^^^^^^^^^^^^^^
-  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 473, in render_one
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 593, in render_one
     report = renderer.build(story)
              ^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/mystery_short.py", line 1160, in build
     voice, durations, words = narrate(story, "gemini-fa")
                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 67, in _narrate_gemini_only
+  File "/home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/src/automotive_reel.py", line 99, in _narrate_gemini_only
     raise RuntimeError(
 RuntimeError: ساخت صدای فارسی با Gemini ناموفق بود (every Gemini key is out of quota (1 key(s))). برای اینکه ویدیوی بدصدا منتشر نشود رندر متوقف شد. سهمیهٔ روزانهٔ Gemini ساعت ۰۰:۰۰ وقت پاسیفیک (۰۸:۰۰ UTC، ۱۱:۳۰ تهران) از نو پر می‌شود و اجرای روزانه بعد از آن ساعت انجام می‌شود.
