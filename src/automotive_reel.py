@@ -226,6 +226,7 @@ def caption_font_path() -> str | None:
 # یک فهرست ثابت از تصاویر عمومی روغن‌گیری می‌گرفت و برای موضوع‌هایی مثل
 # باتری، ترمز یا مکمل روغن هیچ ربطی به متن نداشت.
 SCENE_KEYWORDS: list[tuple[tuple[str, ...], str]] = [
+    (("اگزوز", "دود", "کاتالیست", "exhaust", "smoke"), "a car exhaust pipe with white and blue smoke rising, close-up, workshop background"),
     (("مکمل", "افزودنی", "additive"), "a row of engine-oil additive bottles on a workshop bench, one bottle being poured"),
     (("فیلتر روغن", "اویل فیلتر"), "a new oil filter in a mechanic's hand next to a used one, close-up"),
     (("فیلتر هوا", "هوای موتور"), "a dusty engine air filter lifted out of its housing, workshop close-up"),
