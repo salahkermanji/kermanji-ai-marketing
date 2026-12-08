@@ -1,4 +1,4 @@
-name: one-shot patch
+name: scene patch
 on:
   workflow_dispatch:
 permissions:
@@ -15,41 +15,22 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import pathlib
-          wf = pathlib.Path(".github/workflows/daily-reel-pipeline.yml")
-          t = wf.read_text(encoding="utf-8")
-          parts = t.split("\n      - ")
-          n = len(parts)
-          a = next(i for i, c in enumerate(parts) if c.startswith("name: Restore TTS cache"))
-          b = next(i for i, c in enumerate(parts) if c.startswith("name: Preflight the Gemini Persian voice"))
-          assert b < a, "order already applied"
-          parts[a], parts[b] = parts[b], parts[a]
-          t = "\n      - ".join(parts)
-          assert len(t.split("\n      - ")) == n, "step count changed"
-          old = "          git add -f media/scheduled 2>/dev/null || true"
-          assert t.count(old) == 1, "ledger add line not found"
-          t = t.replace(old, "          git add -f media/scheduled media/diagnostics 2>/dev/null || true")
-          m = "      - name: Restore TTS cache\n"
-          assert t.count(m) == 1, "restore step marker not found"
-          t = t.replace(m, "      # cache before preflight: the preflight spend stays in the ledger\n" + m)
-          assert t.index("name: Restore TTS cache") < t.index("name: Preflight the Gemini Persian voice"), "swap failed"
-          wf.write_text(t, encoding="utf-8")
           r = pathlib.Path("src/automotive_reel.py")
           s = r.read_text(encoding="utf-8")
           k = "SCENE_KEYWORDS: list[tuple[tuple[str, ...], str]] = [\n"
           assert s.count(k) == 1, "scene table not found"
           seed = "\u0627\u06af\u0632\u0648\u0632"
           line = "    ((\"" + seed + "\", \"\u062f\u0648\u062f\", \"\u06a9\u0627\u062a\u0627\u0644\u06cc\u0633\u062a\", \"exhaust\", \"smoke\"), \"a car exhaust pipe with white and blue smoke rising, close-up, workshop background\"),\n"
+          assert seed not in s, "already patched"
           s = s.replace(k, k + line)
           assert s.index(line) == s.index(k) + len(k), "scene not inserted first"
-          assert seed in s.partition(k)[2][:len(line) + 5], "seed missing"
           r.write_text(s, encoding="utf-8")
           PY
           python3 -m py_compile src/automotive_reel.py
           git diff --name-only > /tmp/c
-          test "$(wc -l < /tmp/c)" -eq 2
+          test "$(cat /tmp/c)" = "src/automotive_reel.py"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/workflows/daily-reel-pipeline.yml src/automotive_reel.py
-          git rm -q .github/workflows/apply-once.yml
-          git commit -q -m "fix: cache before voice preflight; exhaust scenes for smoke topics"
+          git add src/automotive_reel.py
+          git commit -q -m "fix: exhaust/smoke scenes for smoke-related beats"
           git push origin HEAD:main
