@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-07",
-      "time_tehran": "20:30",
-      "title": "مکمل روغن، لازم یا تبلیغ",
-      "placeholder_media": false,
-      "input": {
-        "text": "تو ۳۰ ثانیه یاد می‌گیری که چطور «مکمل روغن، لازم یا تبلیغ» رو تشخیص بدی.\n\nروغن تأییدیه‌دار از قبل بسته افزودنی متعادل دارد؛ افزودن مکمل ناشناس تعادل را به هم می‌زند.\nبه جای مکمل، روغن درست و به‌موقع بریز.\n\nتا حالا مکمل روغن زدی؟\n\nماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-07T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-07.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-07",
-      "time_tehran": "12:45",
-      "title": "مکمل روغن، لازم یا تبلیغ",
-      "placeholder_media": false,
-      "input": {
-        "text": "سه چیز درباره «مکمل روغن، لازم یا تبلیغ» که باید بدونی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-07T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-07-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-07",
-      "time_tehran": "21:00",
-      "title": "مکمل روغن، لازم یا تبلیغ",
-      "placeholder_media": false,
-      "input": {
-        "text": "۱) روغن تأییدیه‌دار از قبل بسته افزودنی متعادل دارد؛ افزودن مکمل ناشناس تعادل را به هم می‌زند.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-07T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-07-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-07",
-      "time_tehran": "21:45",
-      "title": "مکمل روغن، لازم یا تبلیغ",
-      "placeholder_media": false,
-      "input": {
-        "text": "۲) به جای مکمل، روغن درست و به‌موقع بریز.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-07T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-07-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-07",
-      "time_tehran": "22:15",
-      "title": "مکمل روغن، لازم یا تبلیغ",
-      "placeholder_media": false,
-      "input": {
-        "text": "ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-07T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-07-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-08",
       "time_tehran": "20:30",
       "title": "رنگ دود اگزوز",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-20-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-21",
+      "time_tehran": "20:30",
+      "title": "سنسور جریان هوا",
+      "placeholder_media": false,
+      "input": {
+        "text": "«سنسور جریان هوا»؛ سه نکته که هیچ‌وقت بهت نگفتن.\n\nسنسور هوا مقدار هوای ورودی را می‌سنجد و آلودگی آن، نسبت سوخت را خراب می‌کند.\nبا اسپری مخصوص سنسور تمیز کن و در صورت خرابی تعویض کن.\n\nسنسور هوای ماشینت تمیز شده؟\n\nاگه این علامت رو دیدی، همین امروز چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-21T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-21.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-21",
+      "time_tehran": "12:45",
+      "title": "سنسور جریان هوا",
+      "placeholder_media": false,
+      "input": {
+        "text": "قبل از حرکت، این‌ها رو چک کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-21T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-21-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-21",
+      "time_tehran": "21:00",
+      "title": "سنسور جریان هوا",
+      "placeholder_media": false,
+      "input": {
+        "text": "مهم‌ترینش: با اسپری مخصوص سنسور تمیز کن و در صورت خرابی تعویض کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-21T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-21-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-21",
+      "time_tehran": "21:45",
+      "title": "سنسور جریان هوا",
+      "placeholder_media": false,
+      "input": {
+        "text": "بقیه لیست رو سیو کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-21T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-21-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-21",
+      "time_tehran": "22:15",
+      "title": "سنسور جریان هوا",
+      "placeholder_media": false,
+      "input": {
+        "text": "اگه این علامت رو دیدی، همین امروز چک کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-21T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-21-4.jpg"
             }
           }
         ],
