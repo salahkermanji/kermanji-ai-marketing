@@ -159,6 +159,15 @@ class DailyRenderTests(unittest.TestCase):
     def test_stale_media_is_never_sent_as_todays_reel(self):
         self.assertIn('if [ ! -f "media/reels/$DAY.voice" ]', self.text)
 
+    def test_a_day_counts_as_done_only_when_every_post_exists(self):
+        """باگ ۲۰۲۶-۱۲-۰۸: ریلز در دفتر بود، استوری اول نبود، و روز «انجام‌شده» شد."""
+        self.assertNotIn('grep -q "\\"$DAY:reel\\""', self.text)
+        self.assertIn("--check-day >/dev/null 2>&1", self.text)
+        self.assertIn(
+            'if ! python -m src.buffer_schedule --days 1 --start "$DAY" --check-day; then',
+            self.text,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

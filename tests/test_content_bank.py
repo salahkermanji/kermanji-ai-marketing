@@ -289,6 +289,23 @@ class BufferLedgerTests(unittest.TestCase):
 
         return fake, calls
 
+    def test_missing_slots_lists_every_post_buffer_never_took(self):
+        stories = self.state / "stories"
+        stories.mkdir()
+        for frame in range(1, 5):
+            (stories / f"2026-12-06-{frame}.jpg").write_bytes(b"x")
+        self.assertEqual(
+            buffer_schedule.missing_slots("2026-12-06", self.state, stories),
+            ["reel", "story-1", "story-2", "story-3", "story-4"],
+        )
+        # همان وضعیت ۲۰۲۶-۱۲-۰۸: ریلز ثبت شد، استوری اول نه.
+        ledger = {"2026-12-06:reel": "a"}
+        ledger.update({f"2026-12-06:story-{n}": "b" for n in (2, 3, 4)})
+        buffer_schedule.save_ledger("2026-12-06", ledger, self.state)
+        self.assertEqual(
+            buffer_schedule.missing_slots("2026-12-06", self.state, stories), ["story-1"]
+        )
+
     def test_retry_does_not_recreate_the_reel(self):
         fake, calls = self._fake(fail_kinds=("story",))
         with mock.patch("src.buffer_schedule._post_graphql", fake):

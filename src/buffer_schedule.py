@@ -290,6 +290,26 @@ def day_is_scheduled(day: str, state_dir: Path | None = None) -> bool:
     return f"{day}:reel" in load_ledger(day, state_dir)
 
 
+def expected_slots(day: str, stories_dir: Path | None = None) -> list[str]:
+    """کلیدهایی که باید در دفتر بافر باشند: ریلز و هر کارت استوری موجود."""
+    folder = stories_dir or LEDGER_DIR.parent / "stories"
+    try:
+        count = len(list(folder.glob(f"{day}-*.jpg")))
+    except OSError:
+        count = 0
+    return ["reel"] + [f"story-{index}" for index in range(1, count + 1)]
+
+
+def missing_slots(
+    day: str, state_dir: Path | None = None, stories_dir: Path | None = None
+) -> list[str]:
+    """پست‌هایی که هنوز در بافر ساخته نشده‌اند؛ خالی یعنی روز کامل است."""
+    ledger = load_ledger(day, state_dir)
+    return [
+        slot for slot in expected_slots(day, stories_dir) if f"{day}:{slot}" not in ledger
+    ]
+
+
 def push(
     api_key: str,
     posts: list[dict],
@@ -358,7 +378,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--check-day",
         action="store_true",
-        help="فقط بگو آیا ریلز این تاریخ قبلاً ثبت شده است (کد خروج ۰ = ثبت شده)",
+        help="فقط بگو آیا همهٔ پست‌های این تاریخ (ریلز و استوری‌ها) ثبت شده‌اند (کد خروج ۰ = کامل)",
     )
     parser.add_argument("--allow-placeholder", action="store_true", help="اجازه ارسال با آدرس رسانه ساختگی")
     parser.add_argument(
@@ -398,9 +418,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check_day:
         day = (start + timedelta(days=max(args.days, 1) - 1)).isoformat()
-        scheduled = day_is_scheduled(day, state_dir)
-        print(f"{day}: {'scheduled' if scheduled else 'missing'}")
-        return 0 if scheduled else 1
+        missing = missing_slots(day, state_dir)
+        if missing:
+            # خروجی ۱ یعنی روز کامل نیست و اجرای بعدی باید پست‌های جامانده را بفرستد.
+            print(f"{day}: MISSING {' '.join(missing)}")
+            return 1
+        print(f"{day}: complete")
+        return 0
 
     packs = [build_pack(start + timedelta(days=offset)) for offset in range(max(args.days, 1))]
     posts = build_posts(
