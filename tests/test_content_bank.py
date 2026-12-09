@@ -1,6 +1,6 @@
 import tempfile
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -239,6 +239,32 @@ class BufferScheduleTests(unittest.TestCase):
         self.assertEqual(due_at(date(2026, 12, 6), "20:30"), "2026-12-06T17:00:00.000Z")
         self.assertEqual(due_at(date(2026, 12, 6), "00:15"), "2026-12-05T20:45:00.000Z")
 
+    def test_posts_are_sent_in_chronological_order(self):
+        posts = build_posts([self.pack], media_base="https://cdn.test/kermanji")
+        ordered, shifted = buffer_schedule.order_posts(
+            posts, now=datetime(2026, 12, 6, 6, 0), guard_minutes=15
+        )
+        self.assertEqual(
+            [post["slot"] for post in ordered],
+            ["story-1", "reel", "story-2", "story-3", "story-4"],
+        )
+        self.assertEqual(shifted, [])
+
+    def test_a_late_run_keeps_story_order_instead_of_dropping_story_one(self):
+        """باگ ۲۰۲۶-۱۲-۰۸: اجرا دیر شروع شد و استوری ۱۲:۴۵ گذشته بود."""
+        posts = build_posts([self.pack], media_base="https://cdn.test/kermanji")
+        # ۱۳:۱۹ تهران = ۰۹:۴۹Z؛ استوری اول (۰۹:۱۵Z) رفته است.
+        ordered, shifted = buffer_schedule.order_posts(
+            posts, now=datetime(2026, 12, 6, 9, 49), guard_minutes=15
+        )
+        self.assertEqual(ordered[0]["slot"], "story-1")
+        self.assertEqual(ordered[0]["input"]["dueAt"], "2026-12-06T10:04:00.000Z")
+        self.assertEqual(ordered[0]["shifted_from"], "2026-12-06T09:15:00.000Z")
+        self.assertIn(ordered[0], shifted)
+        times = [post["input"]["dueAt"] for post in ordered]
+        self.assertEqual(times, sorted(times), "ترتیب زمانی باید صعودی بماند")
+        self.assertEqual(len(set(times)), len(times), "هیچ دو پستی هم‌زمان نباشد")
+
 
 class BufferLedgerTests(unittest.TestCase):
     """ضدتکرار: اگر یک استوری شکست بخورد، ریلز دوباره ساخته نمی‌شود."""
@@ -267,15 +293,21 @@ class BufferLedgerTests(unittest.TestCase):
         fake, calls = self._fake(fail_kinds=("story",))
         with mock.patch("src.buffer_schedule._post_graphql", fake):
             first = buffer_schedule.push("k", self.posts, state_dir=self.state)
-        self.assertEqual(calls[0], "reel")
-        self.assertTrue(first[0]["ok"])
-        self.assertFalse(any(result["ok"] for result in first[1:]))
+        # ارسال به ترتیب زمان است، پس استوری ۱۲:۴۵ پیش از ریلز ۲۰:۳۰ می‌رود.
+        self.assertEqual(calls[0], "story-1")
+        self.assertIn("reel", calls)
+        reel_first = next(result for result in first if result["post"].endswith("reel"))
+        self.assertTrue(reel_first["ok"])
+        self.assertFalse(
+            any(result["ok"] for result in first if result["post"].endswith("story"))
+        )
 
         fake_two, calls_two = self._fake()
         with mock.patch("src.buffer_schedule._post_graphql", fake_two):
             second = buffer_schedule.push("k", self.posts, state_dir=self.state)
         self.assertNotIn("reel", calls_two)
-        self.assertTrue(second[0]["skipped"])
+        reel_second = next(result for result in second if result["post"].endswith("reel"))
+        self.assertTrue(reel_second["skipped"])
         self.assertEqual(len(calls_two), 4)
         self.assertTrue(all(result["ok"] for result in second))
 

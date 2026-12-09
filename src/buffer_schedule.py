@@ -29,7 +29,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from src.automotive_content_engine import today_tehran
@@ -40,6 +40,12 @@ OUT = ROOT / "output" / "automotive-content" / "buffer_posts.json"
 ENDPOINT = "https://api.buffer.com"
 PLACEHOLDER_BASE = "https://media.example.com/kermanji"
 THUMBNAIL_OFFSET_MS = 1500
+# حداقل فاصلهٔ امن بین «الان» و زمان انتشار. اگر اجرا دیر شروع شود (گیت‌هاب
+# زمان‌بندی‌شده را تا یک ساعت دیر اجرا می‌کند) و زمان یک پست گذشته باشد، بافر
+# آن را رد می‌کند یا به ته صف می‌برد؛ نتیجه‌اش استوریِ بیرون از ترتیب است.
+GUARD_MINUTES = 15
+# فاصلهٔ زمانی حداقلی بین دو پستِ پشت‌سرهم پس از جابه‌جایی.
+SEQUENCE_GAP_MINUTES = 1
 # دفتر ثبت پست‌های ساخته‌شده در بافر؛ هر پست بلافاصله بعد از موفقیت اینجا نوشته
 # می‌شود تا اجرای دوبارهٔ همان روز پست تکراری نسازد (باگ ۲۰۲۶-۱۲-۰۶).
 LEDGER_DIR = ROOT / "media" / "scheduled"
@@ -62,6 +68,41 @@ def due_at(day: date, clock: str) -> str:
     """ساعت تهران به ISO 8601 در UTC (همان شکلی که بافر می‌خواهد)."""
     local = datetime.combine(day, datetime.strptime(clock, "%H:%M").time())
     return (local - TEHRAN_OFFSET).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
+def _parse_due(stamp: str) -> datetime:
+    """ISO 8601 بافر را به datetime ساده (UTC) تبدیل می‌کند."""
+    return datetime.strptime(stamp.split(".")[0].rstrip("Z"), "%Y-%m-%dT%H:%M:%S")
+
+
+def order_posts(
+    posts: list[dict], now: datetime | None = None, guard_minutes: int = GUARD_MINUTES
+) -> tuple[list[dict], list[dict]]:
+    """پست‌ها را به ترتیب زمانی برمی‌گرداند و زمان‌های گذشته را جلو می‌برد.
+
+    دو مشکل باگ ۲۰۲۶-۱۲-۰۸ را رفع می‌کند:
+    ۱) پست‌ها به ترتیب `schedule_rows` فرستاده می‌شدند (اول ریلز، بعد استوری ۱
+       و …) نه به ترتیب زمان؛ بافر پستی که دیر رسیده را ته صف می‌برد.
+    ۲) اگر اجرا دیر شروع می‌شد، استوری ۱۲:۴۵ گذشته بود و رد یا جابه‌جا می‌شد.
+
+    هر پستی که کمتر از `guard_minutes` با «الان» فاصله دارد به پایین‌ترین زمان
+    امن جابه‌جا می‌شود، ولی ترتیب استوری‌ها و فاصلهٔ بین آن‌ها حفظ می‌شود.
+    """
+    moment = (now or datetime.now(timezone.utc)).replace(tzinfo=None)
+    floor = moment + timedelta(minutes=guard_minutes)
+    ordered: list[dict] = []
+    shifted: list[dict] = []
+    for post in sorted(posts, key=lambda item: item["input"]["dueAt"]):
+        due = _parse_due(post["input"]["dueAt"])
+        if due < floor:
+            original = post["input"]["dueAt"]
+            due = floor
+            post["input"]["dueAt"] = due.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+            post["shifted_from"] = original
+            shifted.append(post)
+        ordered.append(post)
+        floor = max(floor, due + timedelta(minutes=SEQUENCE_GAP_MINUTES))
+    return ordered, shifted
 
 
 def _asset_url(base: str, pattern: str, **tokens) -> str:
@@ -264,6 +305,7 @@ def push(
     """
     results = []
     ledgers: dict[str, dict] = {}
+    posts, _shifted = order_posts(posts)
     for post in posts:
         day = post["date"]
         ledger = ledgers.setdefault(day, load_ledger(day, state_dir))
@@ -280,6 +322,9 @@ def push(
             ledger[key] = outcome["id"]
             save_ledger(day, ledger, state_dir)
         outcome["post"] = label
+        if post.get("shifted_from"):
+            outcome["shifted_from"] = post["shifted_from"]
+            outcome["dueAt"] = post["input"]["dueAt"]
         results.append(outcome)
     return results
 
@@ -395,6 +440,8 @@ def main(argv: list[str] | None = None) -> int:
         else:
             mark = "OK" if result.get("ok") else "FAIL"
         print(f"{mark} {result['post']} {result.get('id') or result.get('message') or ''}".strip())
+        if result.get("shifted_from"):
+            print(f"  زمان {result['shifted_from']} گذشته بود → {result['dueAt']} (ترتیب حفظ شد)")
     print(f"{len(results) - len(failed)} موفق، {len(failed)} ناموفق.")
     return 1 if failed else 0
 
