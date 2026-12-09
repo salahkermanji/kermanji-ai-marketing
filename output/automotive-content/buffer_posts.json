@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-08",
-      "time_tehran": "20:30",
-      "title": "رنگ دود اگزوز",
-      "placeholder_media": false,
-      "input": {
-        "text": "قبل از سفر، همین یک مورد رو چک کن.\n\nدود سفید، آبی و سیاه هر کدام یک دسته علت مشخص دارند و تشخیص را سریع می‌کنند.\nرنگ دود را با زمان (سرد/گرم) یادداشت کن و برای بررسی بیاور.\n\nدود ماشینت چه رنگیه؟\n\nبرای دیدن پشت صحنه، ما رو دنبال کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-08T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-08.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-08",
-      "time_tehran": "12:45",
-      "title": "رنگ دود اگزوز",
-      "placeholder_media": false,
-      "input": {
-        "text": "این هشدار رو جدی بگیر: دود سفید مداوم پس از گرم شدن، نشانه جدی و نیازمند بررسی فوری است.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-08T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-08-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-08",
-      "time_tehran": "21:00",
-      "title": "رنگ دود اگزوز",
-      "placeholder_media": false,
-      "input": {
-        "text": "رنگ دود را با زمان (سرد/گرم) یادداشت کن و برای بررسی بیاور.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-08T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-08-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-08",
-      "time_tehran": "21:45",
-      "title": "رنگ دود اگزوز",
-      "placeholder_media": false,
-      "input": {
-        "text": "برای بررسی فوری، دایرکت بده.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-08T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-08-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-08",
-      "time_tehran": "22:15",
-      "title": "رنگ دود اگزوز",
-      "placeholder_media": false,
-      "input": {
-        "text": "برای دیدن پشت صحنه، ما رو دنبال کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-08T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-08-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-09",
       "time_tehran": "20:30",
       "title": "آب و رسوب در سوخت",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-21-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-22",
+      "time_tehran": "20:30",
+      "title": "سنسور و گیج سطح روغن",
+      "placeholder_media": false,
+      "input": {
+        "text": "دو دقیقه وقت بده، یه هزینه رو حذف کن.\n\nسنسور سطح خراب، هشدار اشتباه یا هشدار دیرهنگام می‌دهد و اعتماد به داشبورد را کم می‌کند.\nسطح را دستی با گیج تأیید کن و در صورت اختلاف، سنسور را بررسی کن.\n\nهشدار روغن داشبوردت تا حالا روشن شده؟\n\nاین ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-22T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-22.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-22",
+      "time_tehran": "12:45",
+      "title": "سنسور و گیج سطح روغن",
+      "placeholder_media": false,
+      "input": {
+        "text": "این جمله درسته یا غلط؟ «سنسور و گیج سطح روغن»",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-22T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-22-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-22",
+      "time_tehran": "21:00",
+      "title": "سنسور و گیج سطح روغن",
+      "placeholder_media": false,
+      "input": {
+        "text": "جواب درست رو تو اسلاید بعدی می‌بینی.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-22T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-22-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-22",
+      "time_tehran": "21:45",
+      "title": "سنسور و گیج سطح روغن",
+      "placeholder_media": false,
+      "input": {
+        "text": "دلیل فنی: سنسور سطح خراب، هشدار اشتباه یا هشدار دیرهنگام می‌دهد و اعتماد به داشبورد را کم می‌کند.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-22T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-22-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-22",
+      "time_tehran": "22:15",
+      "title": "سنسور و گیج سطح روغن",
+      "placeholder_media": false,
+      "input": {
+        "text": "این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-22T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-22-4.jpg"
             }
           }
         ],
