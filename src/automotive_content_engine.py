@@ -249,6 +249,8 @@ def generate(day=None, count=1, commit=True):
         raise ValueError("count must be 1..3")
     a = archive_load()
     used = a["used"]
+    # ردیف‌های همین روز (از اجرای قبلی امروز) نباید مانع تولید امروز شوند.
+    used = [row for row in used if str(row.get("date")) != day.isoformat()]
     results = []
     entry = _bank_entry(day)
     seeds = [] if entry else (read(BANK, {}).get("seeds") or [])
