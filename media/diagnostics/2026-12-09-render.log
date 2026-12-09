@@ -1,3 +1,31 @@
-# 2026-12-09 — outcome: skipped
+# 2026-12-09 — outcome: success
 
 --- log tail ---
+bank-2026-12-09-1 | آب و رسوب در سوخت | 6 beats
+FONT: /opt/kermanji/Vazirmatn-Bold.ttf
+[auto-care] story: bank-2026-12-09-1 - آب و رسوب در سوخت
+[auto-care] image 1/6 via cloudflare
+[auto-care] image 2/6 via cloudflare
+[auto-care] image 3/6 via cloudflare
+[auto-care] image 4/6 via cloudflare
+[auto-care] image 5/6 via cloudflare
+[auto-care] image 6/6 via cloudflare
+[auto-care] second shot 1/6 via cloudflare
+[auto-care] second shot 2/6 via cloudflare
+[auto-care] second shot 3/6 via cloudflare
+[auto-care] second shot 4/6 via cloudflare
+[auto-care] second shot 5/6 via cloudflare
+[auto-care] second shot 6/6 via cloudflare
+[voice-check] model ready: small
+[auto-care] Persian voice selected: gemini:gemini-3.8-flash-tts:Achird
+[auto-care] narration 39.1s, 84 words
+[auto-care] music mood: drive
+[auto-care] 12 shots, average 3.3s per picture
+[auto-care] quality: PASS {'file_ok': True, 'vertical_1080x1920': True, 'shorts_duration': True, 'h264': True, 'aac': True, 'all_images_generated': True, 'captions_rendered': True}
+[auto-care] story card 1 photo via cache
+[auto-care] story card 2 photo via cache
+[auto-care] story card 3 photo via cache
+[auto-care] story card 4 photo via cache
+STORY_CARDS: /home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/output/automotive-short/stories/2026-12-09-1.jpg, /home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/output/automotive-short/stories/2026-12-09-2.jpg, /home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/output/automotive-short/stories/2026-12-09-3.jpg, /home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/output/automotive-short/stories/2026-12-09-4.jpg
+RENDER_QUALITY: PASS
+OUTPUT: /home/runner/work/kermanji-ai-marketing/kermanji-ai-marketing/output/automotive-short/final_short.mp4
