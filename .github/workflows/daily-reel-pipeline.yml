@@ -132,11 +132,14 @@ jobs:
             NEEDS_CARDS="no"
           fi
 
+          # روز فقط وقتی «انجام‌شده» است که همهٔ پست‌ها در دفتر بافر باشند
+          # (ریلز و هر کارت استوری). اگر یک استوری جا مانده باشد، اجرا دوباره
+          # فقط همان را می‌فرستد؛ رندر و کارت‌ها از نو ساخته نمی‌شوند.
           SCHEDULED="no"
-          if [ -f "media/scheduled/$DAY.txt" ]; then SCHEDULED="yes"; fi
-          if [ -f "media/scheduled/$DAY-buffer.json" ] && grep -q "\"$DAY:reel\"" "media/scheduled/$DAY-buffer.json"; then
+          if [ -f "media/scheduled/$DAY.txt" ] && python -m src.buffer_schedule --days 1 --start "$DAY" --check-day >/dev/null 2>&1; then
             SCHEDULED="yes"
           fi
+          python -m src.buffer_schedule --days 1 --start "$DAY" --check-day || true
           # اگر روزی زمان‌بندی شده اما ریلزش با تأیید صدای Gemini ثبت نشده باشد
           # (مثل ویدیوهای ساخته‌شده با موتور edge) خودکار دوباره رندر می‌شود،
           # بدون ارسال دوباره به بافر؛ بافر رسانه را هنگام انتشار دانلود می‌کند.
@@ -300,10 +303,9 @@ jobs:
         if: always() && steps.gate.outputs.done == 'no' && steps.gate.outputs.mode == 'full'
         run: |
           DAY="${{ steps.gate.outputs.day }}"
-          LEDGER="media/scheduled/$DAY-buffer.json"
           mkdir -p media/scheduled
-          if [ ! -f "$LEDGER" ] || ! grep -q "\"$DAY:reel\"" "$LEDGER"; then
-            echo "::warning::ریلز $DAY در بافر ثبت نشد؛ نشانگر نوشته نشد تا اجرای بعدی دوباره تلاش کند."
+          if ! python -m src.buffer_schedule --days 1 --start "$DAY" --check-day; then
+            echo "::warning::همهٔ پست‌های $DAY در بافر ثبت نشدند؛ نشانگر نوشته نشد تا اجرای بعدی پست‌های جامانده را بفرستد."
             exit 0
           fi
           printf 'scheduled %s\n' "$DAY" > "media/scheduled/$DAY.txt"
