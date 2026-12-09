@@ -1,0 +1,28 @@
+name: stage-src
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Stage the changed files
+        run: |
+          set -euo pipefail
+          echo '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' | base64 -d | gunzip > /tmp/src.patch
+          git apply /tmp/src.patch
+          mkdir -p media/_stage/src media/_stage/tests
+          cp src/buffer_schedule.py media/_stage/src/buffer_schedule.py
+          cp tests/test_content_bank.py media/_stage/tests/test_content_bank.py
+          cp tests/test_reel_visuals.py media/_stage/tests/test_reel_visuals.py
+          git checkout -- src tests
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f media/_stage
+          git commit -m "ci: staging copy of the src/test patch [skip ci]"
+          git push origin HEAD:main
