@@ -1,0 +1,348 @@
+name: Kermanji Auto Care — Daily Reel + Stories to Buffer (automatic)
+
+# یک ریلز در روز، دقیقاً ویدئوی همان تاریخ، با یک کلید Gemini.
+#
+# چرا فقط یک رندر در روز؟ سهمیهٔ رایگان Gemini TTS حدود ۱۰ درخواست در روز است
+# و یک ریلز ۶ بیت + یک جملهٔ آزمایشی صدا مصرف می‌کند. قبلاً سه اجرا در روز
+# (۰۹:۰۰، ۱۰:۳۰، ۱۲:۳۰ تهران) هر کدام رندر را از نو شروع می‌کردند؛ دو اجرای
+# اول همیشه پیش از بازنشانی سهمیه (۰۸:۰۰ UTC = ۱۱:۳۰ تهران) به دیوار سهمیه
+# می‌خوردند. از این پس:
+#   - تنها اجرای برنامه‌ریزی‌شده بعد از بازنشانی سهمیه است: ۱۲:۰۰ تهران، و یک
+#     تلاش مجدد خودکار همان روز حذف شده تا پس از خطای سهمیه، درخواست تکراری نزنیم.
+#   - در گیت، «رندر لازم است؟» از وجود media/reels/<date>.mp4 و مهر صدای
+#     Gemini (media/reels/<date>.voice) حساب می‌شود؛ ریلزی که یک‌بار با تأیید
+#     صدای Gemini ساخته شده دیگر رندر نمی‌شود، پس سهمیه دوباره خرج نمی‌شود.
+#   - رسانهٔ هر تاریخ فقط همان تاریخ را می‌سازد؛ اجرای دوباره یا force ویدئوی
+#     روز دیگر را جای این روز نمی‌گذارد.
+#
+# حالت‌ها:
+#   full  = رندر کامل (اگر لازم باشد) + زمان‌بندی در بافر
+#   cards = فقط بازسازی کارت‌های استوری
+#   voice = رندر مجدد با صدای Gemini و بازنویسی رسانه، بدون دست‌زدن به بافر
+#
+# ضدتکرار: هر پست بافر بلافاصله در دفتر media/scheduled/<date>-buffer.json
+# ثبت می‌شود و پستی که ثبت شده دوباره فرستاده نمی‌شود؛ بنابراین شکست یک
+# استوری باعث ساخت ریلز تکراری نمی‌شود (باگ ۲۰۲۶-۱۲-۰۶).
+# ساعت ایران = UTC+3:30
+
+on:
+  schedule:
+    - cron: "30 8 * * *"    # 12:00 تهران — اولین اجرا بعد از بازنشانی سهمیهٔ Gemini
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Content date (YYYY-MM-DD). Empty = today in Tehran."
+        required: false
+        type: string
+      mode:
+        description: "full = رندر و زمان‌بندی در بافر؛ cards = فقط کارت‌های استوری؛ voice = رندر مجدد با صدای Gemini بدون ارسال به بافر"
+        required: false
+        type: choice
+        options: ["full", "cards", "voice"]
+        default: "full"
+      force:
+        description: "همین تاریخ را از نو انجام بده (رندر اگر لازم باشد + ارسال دوبارهٔ پست‌ها به بافر)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kermanji-daily-reel
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NABZ_FA_GEMINI_MODEL: "gemini-3.8-flash-tts"
+      NABZ_FA_GEMINI_VOICE: "Achird"
+      NABZ_VOICE_CHECK: "1"
+      NABZ_GEMINI_GAP: "21"
+      # سهمیهٔ TTS: هر تلاش اصلاح تلفظ یک درخواست کامل TTS می‌سوزاند. ریشهٔ
+      # شکست ۲۰۲۶-۱۲-۰۷ همین بود: شش بیت + تا ۱۲ تلاش تلفظ به دیوار ۱۰
+      # درخواستی خورد. برای ریلز فارسی خاموش است؛ هم‌ترازی زمان کلمه‌ها
+      # (align) محلی و رایگان است و سر جایش می‌ماند.
+      NABZ_VOICE_CHECK_TRIES: "0"
+      # سقفِ نرم روزانه برای هر کلید (سهمیهٔ رایگان ۱۰ است؛ ۹ تا یک درخواست
+      # برای بررسی صدا باقی بماند). دفتر مصرف در .tts_cache/.budget.json است
+      # و بین اجراهای همان روز مشترک است، پس اجرای دوم سهمیه را دوباره خرج نمی‌کند.
+      NABZ_GEMINI_DAILY_CAP: "9"
+      # یک کلید کافی است: یک ریلز در روز. کلیدهای بیشتر (از پروژه‌های Google
+      # دیگر) سهمیه را بیشتر می‌کنند و اگر تعریف نشده باشند فقط خالی می‌مانند.
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # اختیاری: چند کلید با کاما از هم جدا، برای سهمیهٔ بیشتر.
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      NABZ_RECORD_STORY: "0"
+      NABZ_PRECHECK_YOUTUBE: "0"
+      NABZ_IMAGE_PROVIDERS: "cloudflare,pollinations,huggingface,horde"
+      # فونت فارسی زیبا (وزیرمتن) — توسط مرحلهٔ بعد دانلود می‌شود
+      NABZ_CAPTION_FONT: "/opt/kermanji/Vazirmatn-Bold.ttf"
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install gradio_client huggingface_hub "faster-whisper>=1.1,<2"
+
+      - name: Fetch Vazirmatn font
+        run: |
+          sudo mkdir -p /opt/kermanji
+          sudo curl -fsSL -o "$NABZ_CAPTION_FONT" \
+            "https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Bold.ttf"
+          sudo chmod 644 "$NABZ_CAPTION_FONT"
+          ls -l "$NABZ_CAPTION_FONT"
+
+      - name: Resolve date and check idempotency
+        id: gate
+        run: |
+          FORCE="${{ inputs.force }}"
+          MODE="${{ inputs.mode }}"
+          if [ -z "$MODE" ]; then MODE="full"; fi
+          DAY="${{ inputs.date }}"
+          if [ -z "$DAY" ]; then DAY="$(TZ=Asia/Tehran date +%F)"; fi
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+
+          # «یک ویدئو در روز»: ریلزی که با مهر صدای Gemini ثبت شده دوباره رندر نمی‌شود.
+          NEEDS_RENDER="yes"
+          if [ -f "media/reels/$DAY.mp4" ] && [ -f "media/reels/$DAY.voice" ] && [ "$MODE" != "voice" ]; then
+            NEEDS_RENDER="no"
+          fi
+          NEEDS_CARDS="yes"
+          if [ -f "media/stories/$DAY-4.jpg" ] && [ "$FORCE" != "true" ] && [ "$MODE" != "cards" ]; then
+            NEEDS_CARDS="no"
+          fi
+
+          # روز فقط وقتی «انجام‌شده» است که همهٔ پست‌ها در دفتر بافر باشند
+          # (ریلز و هر کارت استوری). اگر یک استوری جا مانده باشد، اجرا دوباره
+          # فقط همان را می‌فرستد؛ رندر و کارت‌ها از نو ساخته نمی‌شوند.
+          SCHEDULED="no"
+          if [ -f "media/scheduled/$DAY.txt" ] && python -m src.buffer_schedule --days 1 --start "$DAY" --check-day >/dev/null 2>&1; then
+            SCHEDULED="yes"
+          fi
+          python -m src.buffer_schedule --days 1 --start "$DAY" --check-day || true
+          # اگر روزی زمان‌بندی شده اما ریلزش با تأیید صدای Gemini ثبت نشده باشد
+          # (مثل ویدیوهای ساخته‌شده با موتور edge) خودکار دوباره رندر می‌شود،
+          # بدون ارسال دوباره به بافر؛ بافر رسانه را هنگام انتشار دانلود می‌کند.
+          if [ "$SCHEDULED" = "yes" ] && [ "$MODE" = "full" ] && [ ! -f "media/reels/$DAY.voice" ] && [ "$FORCE" != "true" ]; then
+            MODE="voice"
+            echo "صدای Gemini برای $DAY تأیید نشده؛ رندر مجدد با صدای درست (بدون ارسال دوباره به بافر)."
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "needs_render=$NEEDS_RENDER" >> "$GITHUB_OUTPUT"
+          echo "needs_cards=$NEEDS_CARDS" >> "$GITHUB_OUTPUT"
+          if [ "$SCHEDULED" = "yes" ] && [ "$MODE" = "full" ] && [ "$FORCE" != "true" ]; then
+            echo "done=yes" >> "$GITHUB_OUTPUT"
+            echo "این تاریخ قبلاً کامل زمان‌بندی شده است ($DAY) — کاری لازم نیست."
+          else
+            echo "done=no" >> "$GITHUB_OUTPUT"
+            echo "در حال انجام برای $DAY (حالت: $MODE، رندر: $NEEDS_RENDER، کارت: $NEEDS_CARDS)"
+          fi
+
+      - name: Preflight the Gemini Persian voice
+        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.mode != 'cards' && steps.gate.outputs.needs_render == 'yes'
+        run: python -m src.automotive_reel --voice-check
+
+      - name: Restore TTS cache
+        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.needs_render == 'yes'
+        uses: actions/cache@v4
+        with:
+          path: .tts_cache
+          key: kermanji-tts-${{ runner.os }}-${{ steps.gate.outputs.day }}-${{ github.run_id }}
+          restore-keys: |
+            kermanji-tts-${{ runner.os }}-
+
+      - name: Render four story cards
+        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.mode != 'voice' && steps.gate.outputs.needs_cards == 'yes'
+        run: |
+          set -o pipefail
+          python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --story-cards 2>&1 | tee /tmp/story-cards.log | tail -20
+
+      - name: Render the Reel (quality gated, Gemini voice only)
+        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.mode != 'cards' && steps.gate.outputs.needs_render == 'yes'
+        id: render
+        run: |
+          set -o pipefail
+          python -m src.automotive_reel --date "${{ steps.gate.outputs.day }}" --render 2>&1 | tee /tmp/render.log | tail -80
+
+      - name: Save render diagnostics
+        if: always() && steps.gate.outputs.done == 'no' && steps.gate.outputs.mode != 'cards' && steps.gate.outputs.needs_render == 'yes'
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          mkdir -p media/diagnostics
+          OUT="media/diagnostics/$DAY-render.log"
+          {
+            echo "# $DAY — outcome: ${{ steps.render.outcome }}"
+            [ -f output/automotive-short/error.txt ] && cat output/automotive-short/error.txt
+            echo
+            echo "--- log tail ---"
+            [ -f /tmp/render.log ] && tail -120 /tmp/render.log
+          } > "$OUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$OUT"
+          git commit -m "diag: render log for $DAY [skip ci]" || exit 0
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Commit media into the repo
+        if: always() && steps.gate.outputs.done == 'no'
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          MODE="${{ steps.gate.outputs.mode }}"
+          mkdir -p media/reels media/stories
+          # build() فایل نهایی را پیش از سنجش کیفیت می‌نویسد؛ پس فقط رندرِ همین اجرا
+          # که گیت کیفیت را پاس کرده کامیت می‌شود. بدون این شرط، یک رندر ردشده با
+          # مهر .voice کامیت می‌شد و اجرای بعدی آن را «آماده» می‌دید و منتشر می‌کرد.
+          QUALITY="no"
+          if [ -f output/automotive-short/quality.json ] && grep -q '"passed": true' output/automotive-short/quality.json; then
+            QUALITY="yes"
+          fi
+          if [ -f output/automotive-short/final_short.mp4 ] && [ "$MODE" != "cards" ] \
+             && [ "$QUALITY" = "yes" ] && [ "${{ steps.render.outcome }}" = "success" ]; then
+            # رندر تازهٔ همین اجرا همیشه برنده است؛ فایل قدیمی فقط وقتی می‌ماند
+            # که این اجرا رندر نکرده باشد (نیاز به رندر نداشته یا شکست خورده).
+            cp output/automotive-short/final_short.mp4 "media/reels/$DAY.mp4"
+            # مهر تأیید صدای Gemini؛ نبودن این فایل یعنی اجرای بعدی دوباره رندر می‌کند.
+            printf 'gemini\n' > "media/reels/$DAY.voice"
+          elif [ -f "media/reels/$DAY.mp4" ]; then
+            echo "ریلز $DAY از قبل در ریپو هست و در این اجرا رندر نشد؛ دست‌نخورده ماند."
+          else
+            echo "::warning::ویدیویی برای $DAY ساخته نشد؛ فقط کارت‌های استوری کامیت می‌شوند."
+          fi
+          if compgen -G "output/automotive-short/stories/$DAY-*.jpg" > /dev/null && [ "$MODE" != "voice" ]; then
+            cp output/automotive-short/stories/$DAY-*.jpg media/stories/
+          fi
+          ls -la media/reels media/stories | head -20
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f media/reels media/stories
+          if git diff --cached --quiet; then echo "چیزی برای کامیت نیست"; exit 0; fi
+          git commit -m "media(automotive): reel and stories for $DAY [skip ci]"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
+
+      - name: Schedule in Buffer (Reel + stories)
+        if: steps.gate.outputs.done == 'no' && steps.gate.outputs.mode == 'full' && (steps.gate.outputs.needs_render != 'yes' || steps.render.outcome == 'success')
+        env:
+          MEDIA_BASE: ${{ vars.BUFFER_MEDIA_BASE }}
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          if [ -z "$BUFFER_API_KEY" ] || [ -z "$BUFFER_CHANNEL_ID" ] || [ -z "$MEDIA_BASE" ]; then
+            echo "::error::تنظیمات بافر کامل نیست."
+            exit 1
+          fi
+          if [ ! -f "media/reels/$DAY.mp4" ]; then
+            echo "::error::ویدیوی $DAY در ریپو نیست؛ زمان‌بندی ریلز انجام نشد."
+            exit 1
+          fi
+          if [ ! -f "media/reels/$DAY.voice" ]; then
+            echo "::error::صدای Gemini برای $DAY تأیید نشده؛ نسخهٔ بدصدا زمان‌بندی نمی‌شود."
+            exit 1
+          fi
+          # force = این روز را دوباره بفرست (پست قبلی در بافر پاک شده است)
+          RESEND=""
+          if [ "${{ inputs.force }}" = "true" ]; then RESEND="--reset-ledger"; fi
+          sleep 10
+          curl -sI "$MEDIA_BASE/reels/$DAY.mp4" | head -3
+          set +e
+          if [ -f "media/stories/$DAY-4.jpg" ]; then
+            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" $RESEND --push 2>&1 | tee /tmp/buffer.log
+          else
+            echo "چهار کارت استوری کامل نیست؛ فقط ریلز زمان‌بندی می‌شود."
+            python -m src.buffer_schedule --days 1 --start "$DAY" --media-base "$MEDIA_BASE" $RESEND --no-stories --push 2>&1 | tee /tmp/buffer.log
+          fi
+          STATUS=${PIPESTATUS[0]}
+          mkdir -p media/diagnostics
+          {
+            echo
+            echo "--- buffer ---"
+            tail -40 /tmp/buffer.log 2>/dev/null
+          } >> "media/diagnostics/$DAY-render.log"
+          exit "$STATUS"
+
+      - name: Commit the Buffer ledger
+        if: always() && steps.gate.outputs.done == 'no' && steps.gate.outputs.mode == 'full'
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          git add -f media/scheduled 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "دفتر ثبت بافر تغییر نکرد"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: buffer ledger for $DAY [skip ci]" || exit 0
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "::warning::دفتر بافر کامیت نشد؛ اجرای بعدی ممکن است پست‌های جامانده را دوباره بسازد."
+
+      - name: Mark the date as scheduled
+        if: always() && steps.gate.outputs.done == 'no' && steps.gate.outputs.mode == 'full'
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          mkdir -p media/scheduled
+          if ! python -m src.buffer_schedule --days 1 --start "$DAY" --check-day; then
+            echo "::warning::همهٔ پست‌های $DAY در بافر ثبت نشدند؛ نشانگر نوشته نشد تا اجرای بعدی پست‌های جامانده را بفرستد."
+            exit 0
+          fi
+          printf 'scheduled %s\n' "$DAY" > "media/scheduled/$DAY.txt"
+          git add -f "media/scheduled/$DAY.txt"
+          git commit -m "chore: mark $DAY as scheduled [skip ci]" || exit 0
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "::warning::نشانگر زمان‌بندی کامیت نشد."
+
+      - name: Upload review media
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kermanji-daily-${{ steps.gate.outputs.day }}
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            output/automotive-short/final_short.mp4
+            output/automotive-short/thumbnail.jpg
+            output/automotive-short/metadata.json
+            output/automotive-short/error.txt
+            output/automotive-short/stories/*.jpg
+
+      - name: Summary
+        if: always()
+        run: |
+          DAY="${{ steps.gate.outputs.day }}"
+          {
+            echo "### Kermanji Auto Care — $DAY"
+            echo ""
+            echo "- حالت: ${{ steps.gate.outputs.mode }}"
+            echo "- رندر این اجرا: ${{ steps.render.outcome }} (لازم بود؟ ${{ steps.gate.outputs.needs_render }})"
+            echo "- استوری: $(ls media/stories/$DAY-*.jpg 2>/dev/null | wc -l) کارت"
+            echo "- صدای Gemini: $( [ -f media/reels/$DAY.voice ] && echo 'تأییدشده' || echo 'تأیید نشده' )"
+            echo "- وضعیت زمان‌بندی: $( [ -f media/scheduled/$DAY.txt ] && echo 'در بافر ثبت شد' || echo 'ثبت نشد' )"
+            echo "- پست‌های ثبت‌شده در بافر: $(python -m src.buffer_schedule --days 1 --start "$DAY" --check-day && echo 'همه' || echo 'ناقص')"
+          } >> "$GITHUB_STEP_SUMMARY"
