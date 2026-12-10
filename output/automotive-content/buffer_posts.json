@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-09",
-      "time_tehran": "20:30",
-      "title": "آب و رسوب در سوخت",
-      "placeholder_media": false,
-      "input": {
-        "text": "از دیروز تا امروز، این تفاوت رو دیدم.\n\nآب در باک باعث خاموشی، خوردگی و آسیب پمپ و انژکتور می‌شود.\nاز جای معتبر سوخت بگیر و در صورت شک، باک را بازرسی و فیلتر را تعویض کن.\n\nبعد از سوخت‌گیری ماشینت تغییر کرد؟\n\nاگه این علامت رو دیدی، همین امروز چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-09T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-09.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-09",
-      "time_tehran": "12:45",
-      "title": "آب و رسوب در سوخت",
-      "placeholder_media": false,
-      "input": {
-        "text": "قبل از حرکت، این‌ها رو چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-09T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-09-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-09",
-      "time_tehran": "21:00",
-      "title": "آب و رسوب در سوخت",
-      "placeholder_media": false,
-      "input": {
-        "text": "مهم‌ترینش: از جای معتبر سوخت بگیر و در صورت شک، باک را بازرسی و فیلتر را تعویض کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-09T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-09-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-09",
-      "time_tehran": "21:45",
-      "title": "آب و رسوب در سوخت",
-      "placeholder_media": false,
-      "input": {
-        "text": "بقیه لیست رو سیو کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-09T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-09-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-09",
-      "time_tehran": "22:15",
-      "title": "آب و رسوب در سوخت",
-      "placeholder_media": false,
-      "input": {
-        "text": "اگه این علامت رو دیدی، همین امروز چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-09T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-09-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-10",
       "time_tehran": "20:30",
       "title": "دفترچه مصرف روغن و ثبت کیلومتر",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-22-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-23",
+      "time_tehran": "20:30",
+      "title": "صدای جاده و یاتاقان چرخ",
+      "placeholder_media": false,
+      "input": {
+        "text": "«صدای جاده و یاتاقان چرخ» رو تو خونه هم می‌تونی چک کنی؛ این‌طوری.\n\nیاتاقان چرخ فرسوده صدایی شبیه غرش می‌دهد که با سرعت تغییر می‌کند و خطرناک است.\nچرخ را روی جک بچرخان و لقی و صدا را تست کن؛ یاتاقان معیوب را تعویض کن.\n\nصدای غرش با سرعت بیشتر می‌شود؟\n\nماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-23T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-23.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-23",
+      "time_tehran": "12:45",
+      "title": "صدای جاده و یاتاقان چرخ",
+      "placeholder_media": false,
+      "input": {
+        "text": "سه چیز درباره «صدای جاده و یاتاقان چرخ» که باید بدونی.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-23T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-23-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-23",
+      "time_tehran": "21:00",
+      "title": "صدای جاده و یاتاقان چرخ",
+      "placeholder_media": false,
+      "input": {
+        "text": "۱) یاتاقان چرخ فرسوده صدایی شبیه غرش می‌دهد که با سرعت تغییر می‌کند و خطرناک است.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-23T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-23-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-23",
+      "time_tehran": "21:45",
+      "title": "صدای جاده و یاتاقان چرخ",
+      "placeholder_media": false,
+      "input": {
+        "text": "۲) چرخ را روی جک بچرخان و لقی و صدا را تست کن؛ یاتاقان معیوب را تعویض کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-23T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-23-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-23",
+      "time_tehran": "22:15",
+      "title": "صدای جاده و یاتاقان چرخ",
+      "placeholder_media": false,
+      "input": {
+        "text": "ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-23T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-23-4.jpg"
             }
           }
         ],
