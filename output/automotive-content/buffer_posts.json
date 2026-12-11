@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-10",
-      "time_tehran": "20:30",
-      "title": "دفترچه مصرف روغن و ثبت کیلومتر",
-      "placeholder_media": false,
-      "input": {
-        "text": "تو کارگاه ما این چیزها رو با چشم خودت می‌بینی.\n\nبدون ثبت کیلومتر و مقدار، نمی‌شود فهمید مصرف روغن طبیعی است یا نشانه خرابی.\nکیلومتر و مقدار روغن اضافه‌شده را در یادداشت گوشی ثبت کن؛ سه سرویس کافی است تا الگو پیدا شود.\n\nکیلومتر سرویس بعدی‌ات را می‌دانی؟\n\nاین ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-10T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-10.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-10",
-      "time_tehran": "12:45",
-      "title": "دفترچه مصرف روغن و ثبت کیلومتر",
-      "placeholder_media": false,
-      "input": {
-        "text": "این جمله درسته یا غلط؟ «دفترچه مصرف روغن و ثبت کیلومتر»",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-10T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-10-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-10",
-      "time_tehran": "21:00",
-      "title": "دفترچه مصرف روغن و ثبت کیلومتر",
-      "placeholder_media": false,
-      "input": {
-        "text": "جواب درست رو تو اسلاید بعدی می‌بینی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-10T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-10-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-10",
-      "time_tehran": "21:45",
-      "title": "دفترچه مصرف روغن و ثبت کیلومتر",
-      "placeholder_media": false,
-      "input": {
-        "text": "دلیل فنی: بدون ثبت کیلومتر و مقدار، نمی‌شود فهمید مصرف روغن طبیعی است یا نشانه خرابی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-10T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-10-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-10",
-      "time_tehran": "22:15",
-      "title": "دفترچه مصرف روغن و ثبت کیلومتر",
-      "placeholder_media": false,
-      "input": {
-        "text": "این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-10T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-10-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-11",
       "time_tehran": "20:30",
       "title": "شیلنگ رادیاتور و واترپمپ",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-23-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-24",
+      "time_tehran": "20:30",
+      "title": "سرریز مخزن و بخار",
+      "placeholder_media": false,
+      "input": {
+        "text": "اگه «سرریز مخزن و بخار» رو اشتباه انتخاب کنی، بعداً پشیمون می‌شی.\n\nسرریز مخزن معمولاً از درب معیوب، هوا در سیستم یا واشر سرسیلندر می‌آید.\nدرب و فشار سیستم را تست کن و علت را قبل از سفر پیدا کن.\n\nبخار از کاپوتت بلند شده؟\n\nبرای دیدن پشت صحنه، ما رو دنبال کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-24T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-24.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-24",
+      "time_tehran": "12:45",
+      "title": "سرریز مخزن و بخار",
+      "placeholder_media": false,
+      "input": {
+        "text": "این هشدار رو جدی بگیر: افزودن مایع بدون رفع علت، مشکل را به موتور منتقل می‌کند.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-24T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-24-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-24",
+      "time_tehran": "21:00",
+      "title": "سرریز مخزن و بخار",
+      "placeholder_media": false,
+      "input": {
+        "text": "درب و فشار سیستم را تست کن و علت را قبل از سفر پیدا کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-24T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-24-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-24",
+      "time_tehran": "21:45",
+      "title": "سرریز مخزن و بخار",
+      "placeholder_media": false,
+      "input": {
+        "text": "برای بررسی فوری، دایرکت بده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-24T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-24-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-24",
+      "time_tehran": "22:15",
+      "title": "سرریز مخزن و بخار",
+      "placeholder_media": false,
+      "input": {
+        "text": "برای دیدن پشت صحنه، ما رو دنبال کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-24T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-24-4.jpg"
             }
           }
         ],
