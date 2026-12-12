@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-11",
-      "time_tehran": "20:30",
-      "title": "شیلنگ رادیاتور و واترپمپ",
-      "placeholder_media": false,
-      "input": {
-        "text": "این قطعه رو دست کم نگیر؛ موتور از همین‌جا شروع می‌کنه.\n\nشیلنگ فرسوده یا واترپمپ نشتی‌دار، فشار سیستم خنک‌کاری را از بین می‌برد.\nشیلنگ‌ها را با فشار تست و نشتی واترپمپ را بررسی کن.\n\nسطح ضدیخ ماشینت افت می‌کند؟\n\nماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-11T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-11.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-11",
-      "time_tehran": "12:45",
-      "title": "شیلنگ رادیاتور و واترپمپ",
-      "placeholder_media": false,
-      "input": {
-        "text": "سه چیز درباره «شیلنگ رادیاتور و واترپمپ» که باید بدونی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-11T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-11-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-11",
-      "time_tehran": "21:00",
-      "title": "شیلنگ رادیاتور و واترپمپ",
-      "placeholder_media": false,
-      "input": {
-        "text": "۱) شیلنگ فرسوده یا واترپمپ نشتی‌دار، فشار سیستم خنک‌کاری را از بین می‌برد.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-11T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-11-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-11",
-      "time_tehran": "21:45",
-      "title": "شیلنگ رادیاتور و واترپمپ",
-      "placeholder_media": false,
-      "input": {
-        "text": "۲) شیلنگ‌ها را با فشار تست و نشتی واترپمپ را بررسی کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-11T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-11-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-11",
-      "time_tehran": "22:15",
-      "title": "شیلنگ رادیاتور و واترپمپ",
-      "placeholder_media": false,
-      "input": {
-        "text": "ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-11T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-11-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-12",
       "time_tehran": "20:30",
       "title": "درب باک و بوی بنزین",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-24-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-25",
+      "time_tehran": "20:30",
+      "title": "لرزش موتور و کد میس‌فایر",
+      "placeholder_media": false,
+      "input": {
+        "text": "تصمیم امروزت، هزینه فردات رو مشخص می‌کنه.\n\nمیس‌فایر یعنی احتراق در یک سیلندر رخ نمی‌دهد؛ شمع، کویل یا انژکتور مقصر است.\nکد خطا را بخوان و شمع و کویل همان سیلندر را تست کن.\n\nچراغ چک ماشینت چشمک می‌زند؟\n\nاگه این علامت رو دیدی، همین امروز چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-25T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-25.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-25",
+      "time_tehran": "12:45",
+      "title": "لرزش موتور و کد میس‌فایر",
+      "placeholder_media": false,
+      "input": {
+        "text": "قبل از حرکت، این‌ها رو چک کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-25T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-25-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-25",
+      "time_tehran": "21:00",
+      "title": "لرزش موتور و کد میس‌فایر",
+      "placeholder_media": false,
+      "input": {
+        "text": "مهم‌ترینش: کد خطا را بخوان و شمع و کویل همان سیلندر را تست کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-25T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-25-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-25",
+      "time_tehran": "21:45",
+      "title": "لرزش موتور و کد میس‌فایر",
+      "placeholder_media": false,
+      "input": {
+        "text": "بقیه لیست رو سیو کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-25T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-25-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-25",
+      "time_tehran": "22:15",
+      "title": "لرزش موتور و کد میس‌فایر",
+      "placeholder_media": false,
+      "input": {
+        "text": "اگه این علامت رو دیدی، همین امروز چک کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-25T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-25-4.jpg"
             }
           }
         ],
