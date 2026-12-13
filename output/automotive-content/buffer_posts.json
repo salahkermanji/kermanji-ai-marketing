@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-12",
-      "time_tehran": "20:30",
-      "title": "درب باک و بوی بنزین",
-      "placeholder_media": false,
-      "input": {
-        "text": "یه نکته از کارگاه، برای جیب و برای ماشین.\n\nدرب باک نیمه‌بسته یا واشر خراب، بخار سوخت را بیرون می‌دهد و خطای سیستم بخار می‌سازد.\nواشر درب را چک و درب را تا صدای کلیک ببند.\n\nدرب باکت کامل بسته می‌شود؟\n\nبرای دیدن پشت صحنه، ما رو دنبال کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-12T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-12.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-12",
-      "time_tehran": "12:45",
-      "title": "درب باک و بوی بنزین",
-      "placeholder_media": false,
-      "input": {
-        "text": "این هشدار رو جدی بگیر: بوی بنزین در کابین، ریسک ایمنی است و نباید نادیده گرفته شود.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-12T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-12-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-12",
-      "time_tehran": "21:00",
-      "title": "درب باک و بوی بنزین",
-      "placeholder_media": false,
-      "input": {
-        "text": "واشر درب را چک و درب را تا صدای کلیک ببند.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-12T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-12-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-12",
-      "time_tehran": "21:45",
-      "title": "درب باک و بوی بنزین",
-      "placeholder_media": false,
-      "input": {
-        "text": "برای بررسی فوری، دایرکت بده.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-12T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-12-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-12",
-      "time_tehran": "22:15",
-      "title": "درب باک و بوی بنزین",
-      "placeholder_media": false,
-      "input": {
-        "text": "برای دیدن پشت صحنه، ما رو دنبال کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-12T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-12-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-13",
       "time_tehran": "20:30",
       "title": "دینام و شارژ باتری",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-25-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-26",
+      "time_tehran": "20:30",
+      "title": "پیچ تخلیه و واشر مسی",
+      "placeholder_media": false,
+      "input": {
+        "text": "«پیچ تخلیه و واشر مسی» یعنی یه قلم هزینه که از قبل قابل پیشگیریه.\n\nواشر مسی هر بار تعویض باید تازه باشد تا پیچ تخلیه آب‌بندی کامل داشته باشد.\nواشر تازه و گشتاور درست؛ پیچ معیوب را تعویض کن.\n\nواشر پیچ تخلیه در سرویس بعدی تعویض می‌شود؟\n\nاین ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-26T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-26.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-26",
+      "time_tehran": "12:45",
+      "title": "پیچ تخلیه و واشر مسی",
+      "placeholder_media": false,
+      "input": {
+        "text": "این جمله درسته یا غلط؟ «پیچ تخلیه و واشر مسی»",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-26T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-26-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-26",
+      "time_tehran": "21:00",
+      "title": "پیچ تخلیه و واشر مسی",
+      "placeholder_media": false,
+      "input": {
+        "text": "جواب درست رو تو اسلاید بعدی می‌بینی.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-26T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-26-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-26",
+      "time_tehran": "21:45",
+      "title": "پیچ تخلیه و واشر مسی",
+      "placeholder_media": false,
+      "input": {
+        "text": "دلیل فنی: واشر مسی هر بار تعویض باید تازه باشد تا پیچ تخلیه آب‌بندی کامل داشته باشد.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-26T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-26-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-26",
+      "time_tehran": "22:15",
+      "title": "پیچ تخلیه و واشر مسی",
+      "placeholder_media": false,
+      "input": {
+        "text": "این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-26T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-26-4.jpg"
             }
           }
         ],
