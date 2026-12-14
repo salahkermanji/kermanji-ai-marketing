@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-13",
-      "time_tehran": "20:30",
-      "title": "دینام و شارژ باتری",
-      "placeholder_media": false,
-      "input": {
-        "text": "بدون بازرسی، حتی خودروی سالم هم غافلگیرت می‌کنه.\n\nدینام وظیفه شارژ باتری را دارد؛ افت شارژ باعث خاموشی و استارت سخت می‌شود.\nولتاژ شارژ را اندازه بگیر و تسمه و اتصالات دینام را بررسی کن.\n\nباتری نو گذاشتی و باز مشکل داری؟\n\nاگه این علامت رو دیدی، همین امروز چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-13T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-13.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-13",
-      "time_tehran": "12:45",
-      "title": "دینام و شارژ باتری",
-      "placeholder_media": false,
-      "input": {
-        "text": "قبل از حرکت، این‌ها رو چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-13T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-13-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-13",
-      "time_tehran": "21:00",
-      "title": "دینام و شارژ باتری",
-      "placeholder_media": false,
-      "input": {
-        "text": "مهم‌ترینش: ولتاژ شارژ را اندازه بگیر و تسمه و اتصالات دینام را بررسی کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-13T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-13-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-13",
-      "time_tehran": "21:45",
-      "title": "دینام و شارژ باتری",
-      "placeholder_media": false,
-      "input": {
-        "text": "بقیه لیست رو سیو کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-13T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-13-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-13",
-      "time_tehran": "22:15",
-      "title": "دینام و شارژ باتری",
-      "placeholder_media": false,
-      "input": {
-        "text": "اگه این علامت رو دیدی، همین امروز چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-13T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-13-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-14",
       "time_tehran": "20:30",
       "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-26-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-27",
+      "time_tehran": "20:30",
+      "title": "انتخاب گرید روغن، ۵W-۳۰ یا ۱۰W-۴۰",
+      "placeholder_media": false,
+      "input": {
+        "text": "۹ تا از ۱۰ مشتری که می‌آن اینجا، این نکته رو نمی‌دونستن.\n\nگرید روغن یعنی رفتار روغن در سرما و غلظت آن در دمای کار موتور؛ عدد اول سختی روان شدن در سرما و عدد دوم غلظت در گرماست.\nگرید درست را از دفترچه راهنما یا برچسب زیر کاپوت بردار و همان را بمان؛ حدس نزن.\n\nگرید روغنی که الان استفاده می‌کنی چیه؟\n\nاین پست رو برای کسی بفرست که تازه ماشین خریده.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-27T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-27.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-27",
+      "time_tehran": "12:45",
+      "title": "انتخاب گرید روغن، ۵W-۳۰ یا ۱۰W-۴۰",
+      "placeholder_media": false,
+      "input": {
+        "text": "این سرویس چه کاری برای ماشینت می‌کنه؟",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-27T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-27-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-27",
+      "time_tehran": "21:00",
+      "title": "انتخاب گرید روغن، ۵W-۳۰ یا ۱۰W-۴۰",
+      "placeholder_media": false,
+      "input": {
+        "text": "گرید روغن یعنی رفتار روغن در سرما و غلظت آن در دمای کار موتور؛ عدد اول سختی روان شدن در سرما و عدد دوم غلظت در گرماست.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-27T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-27-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-27",
+      "time_tehran": "21:45",
+      "title": "انتخاب گرید روغن، ۵W-۳۰ یا ۱۰W-۴۰",
+      "placeholder_media": false,
+      "input": {
+        "text": "روغن غلیظ‌تر همیشه بهتر نیست؛ در موتورهای جدید مجاری باریک‌ترند و روغن باید سریع به همه‌جا برسد.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-27T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-27-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-27",
+      "time_tehran": "22:15",
+      "title": "انتخاب گرید روغن، ۵W-۳۰ یا ۱۰W-۴۰",
+      "placeholder_media": false,
+      "input": {
+        "text": "این پست رو برای کسی بفرست که تازه ماشین خریده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-27T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-27-4.jpg"
             }
           }
         ],
