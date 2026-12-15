@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-14",
-      "time_tehran": "20:30",
-      "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
-      "placeholder_media": false,
-      "input": {
-        "text": "به جای توی جاده موندن، این ۴۰ ثانیه رو ببین.\n\nبسته‌بندی جعلی با چاپ بی‌کیفیت و کد تأییدیه تکراری، روغن بی‌مشخصات را جای روغن اصلی می‌فروشد.\nقبل از خرید، کد تأییدیه و درپوش سالم را چک کن و از فروشنده فاکتور بگیر.\n\nآخرین روغنی که خریدی کد تأییدیه داشت؟\n\nاین ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-14T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-14.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-14",
-      "time_tehran": "12:45",
-      "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
-      "placeholder_media": false,
-      "input": {
-        "text": "این جمله درسته یا غلط؟ «روغن تقلبی و نشانه‌های بسته‌بندی»",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-14T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-14-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-14",
-      "time_tehran": "21:00",
-      "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
-      "placeholder_media": false,
-      "input": {
-        "text": "جواب درست رو تو اسلاید بعدی می‌بینی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-14T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-14-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-14",
-      "time_tehran": "21:45",
-      "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
-      "placeholder_media": false,
-      "input": {
-        "text": "دلیل فنی: بسته‌بندی جعلی با چاپ بی‌کیفیت و کد تأییدیه تکراری، روغن بی‌مشخصات را جای روغن اصلی می‌فروشد.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-14T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-14-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-14",
-      "time_tehran": "22:15",
-      "title": "روغن تقلبی و نشانه‌های بسته‌بندی",
-      "placeholder_media": false,
-      "input": {
-        "text": "این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-14T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-14-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-15",
       "time_tehran": "20:30",
       "title": "نشتی گیربکس",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-27-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-28",
+      "time_tehran": "20:30",
+      "title": "فیلتر هوا و مصرف سوخت",
+      "placeholder_media": false,
+      "input": {
+        "text": "این کار رو نکن، حتی اگه تو اینترنت دیده باشی.\n\nفیلتر هوای گرفته، نسبت هوا و سوخت را خراب می‌کند و موتور برای همان کار، سوخت بیشتری می‌سوزاند.\nفیلتر را در سرویس‌های دوره‌ای بازبینی و در مسیر خاکی زودتر تعویض کن.\n\nفیلتر هوای ماشینت آخرین بار کی عوض شد؟\n\nحتماً ذخیره کن و بعداً از ماشین خودت چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-28T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-28.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-28",
+      "time_tehran": "12:45",
+      "title": "فیلتر هوا و مصرف سوخت",
+      "placeholder_media": false,
+      "input": {
+        "text": "این هفته فقط: بازرسی رایگان.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-28T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-28-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-28",
+      "time_tehran": "21:00",
+      "title": "فیلتر هوا و مصرف سوخت",
+      "placeholder_media": false,
+      "input": {
+        "text": "برای خودروهایی با «فیلتر هوا و مصرف سوخت».",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-28T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-28-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-28",
+      "time_tehran": "21:45",
+      "title": "فیلتر هوا و مصرف سوخت",
+      "placeholder_media": false,
+      "input": {
+        "text": "جای محدود؛ دایرکت بده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-28T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-28-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-28",
+      "time_tehran": "22:15",
+      "title": "فیلتر هوا و مصرف سوخت",
+      "placeholder_media": false,
+      "input": {
+        "text": "حتماً ذخیره کن و بعداً از ماشین خودت چک کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-28T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-28-4.jpg"
             }
           }
         ],
