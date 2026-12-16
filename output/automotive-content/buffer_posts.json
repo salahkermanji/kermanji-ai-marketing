@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-15",
-      "time_tehran": "20:30",
-      "title": "نشتی گیربکس",
-      "placeholder_media": false,
-      "input": {
-        "text": "این رو یاد بگیر، یه بار برای همیشه.\n\nنشتی از کاسه‌نمد یا واشر کارتل گیربکس، سطح سیال و فشار هیدرولیک را کم می‌کند.\nمسیر نشتی را مشخص و آب‌بندی را تعویض کن؛ سطح را تا سرویس بعد چک کن.\n\nزیر وسط ماشینت لکه دیدی؟\n\nماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-15T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-15.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-15",
-      "time_tehran": "12:45",
-      "title": "نشتی گیربکس",
-      "placeholder_media": false,
-      "input": {
-        "text": "سه چیز درباره «نشتی گیربکس» که باید بدونی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-15T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-15-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-15",
-      "time_tehran": "21:00",
-      "title": "نشتی گیربکس",
-      "placeholder_media": false,
-      "input": {
-        "text": "۱) نشتی از کاسه‌نمد یا واشر کارتل گیربکس، سطح سیال و فشار هیدرولیک را کم می‌کند.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-15T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-15-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-15",
-      "time_tehran": "21:45",
-      "title": "نشتی گیربکس",
-      "placeholder_media": false,
-      "input": {
-        "text": "۲) مسیر نشتی را مشخص و آب‌بندی را تعویض کن؛ سطح را تا سرویس بعد چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-15T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-15-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-15",
-      "time_tehran": "22:15",
-      "title": "نشتی گیربکس",
-      "placeholder_media": false,
-      "input": {
-        "text": "ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-15T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-15-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-16",
       "time_tehran": "20:30",
       "title": "مسیرهای کوتاه شهری و عمر روغن",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-28-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-29",
+      "time_tehran": "20:30",
+      "title": "مایع خنک‌کننده و جوش آوردن",
+      "placeholder_media": false,
+      "input": {
+        "text": "این رو از یه تعمیرکار نشنو، از قطعه‌ش ببین.\n\nضدیخ نقطه جوش را بالا و نقطه انجماد را پایین می‌برد و از زنگ‌زدگی مسیر جلوگیری می‌کند.\nسطح و غلظت را چک کن و نشتی را قبل از سفر پیدا کن.\n\nسطح مخزن ضدیخ رو چک می‌کنی؟\n\nسرویس بعدی‌ات رو از حالا برنامه‌ریزی کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-29T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-29.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-29",
+      "time_tehran": "12:45",
+      "title": "مایع خنک‌کننده و جوش آوردن",
+      "placeholder_media": false,
+      "input": {
+        "text": "این جمله رو زیاد شنیدم...",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-29T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-29-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-29",
+      "time_tehran": "21:00",
+      "title": "مایع خنک‌کننده و جوش آوردن",
+      "placeholder_media": false,
+      "input": {
+        "text": "ولی واقعیت اینه: ضدیخ نقطه جوش را بالا و نقطه انجماد را پایین می‌برد و از زنگ‌زدگی مسیر جلوگیری می‌کند.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-29T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-29-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-29",
+      "time_tehran": "21:45",
+      "title": "مایع خنک‌کننده و جوش آوردن",
+      "placeholder_media": false,
+      "input": {
+        "text": "سطح و غلظت را چک کن و نشتی را قبل از سفر پیدا کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-29T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-29-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-29",
+      "time_tehran": "22:15",
+      "title": "مایع خنک‌کننده و جوش آوردن",
+      "placeholder_media": false,
+      "input": {
+        "text": "سرویس بعدی‌ات رو از حالا برنامه‌ریزی کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-29T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-29-4.jpg"
             }
           }
         ],
