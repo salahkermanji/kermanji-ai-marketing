@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-16",
-      "time_tehran": "20:30",
-      "title": "مسیرهای کوتاه شهری و عمر روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "«مسیرهای کوتاه شهری و عمر روغن» رو این‌طوری که فکر می‌کنی نیست؛ بذار نشونت بدم.\n\nدر سفرهای کوتاه، موتور به دمای کار نمی‌رسد و آب و سوخت در روغن باقی می‌ماند.\nدر استفاده شهری و مسیرهای زیر پنج کیلومتر، فاصله تعویض را کوتاه‌تر بگیر.\n\nروزانه چند کیلومتر در شهر می‌رانی؟\n\nبرای دیدن پشت صحنه، ما رو دنبال کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-16T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-16.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-16",
-      "time_tehran": "12:45",
-      "title": "مسیرهای کوتاه شهری و عمر روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "این هشدار رو جدی بگیر: تکیه بر عدد کیلومتر دفترچه در ترافیک شهری، سرویس را عقب می‌اندازد.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-16T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-16-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-16",
-      "time_tehran": "21:00",
-      "title": "مسیرهای کوتاه شهری و عمر روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "در استفاده شهری و مسیرهای زیر پنج کیلومتر، فاصله تعویض را کوتاه‌تر بگیر.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-16T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-16-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-16",
-      "time_tehran": "21:45",
-      "title": "مسیرهای کوتاه شهری و عمر روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "برای بررسی فوری، دایرکت بده.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-16T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-16-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-16",
-      "time_tehran": "22:15",
-      "title": "مسیرهای کوتاه شهری و عمر روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "برای دیدن پشت صحنه، ما رو دنبال کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-16T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-16-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-17",
       "time_tehran": "20:30",
       "title": "کنیستر و سیستم بخار سوخت",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-29-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-30",
+      "time_tehran": "20:30",
+      "title": "فشار باد لاستیک",
+      "placeholder_media": false,
+      "input": {
+        "text": "این اشتباه کوچیک، موتور رو خسته می‌کنه.\n\nفشار درست، سطح تماس لاستیک با جاده را تنظیم می‌کند؛ فشار کم مصرف و حرارت را بالا می‌برد.\nهر دو هفته و پیش از سفر طولانی، فشار را سرد اندازه بگیر.\n\nفشار باد لاستیکت رو کی چک کردی؟\n\nبرای مشاوره رایگان دایرکت بده.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-30T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-30.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-30",
+      "time_tehran": "12:45",
+      "title": "فشار باد لاستیک",
+      "placeholder_media": false,
+      "input": {
+        "text": "صبح ما با این شروع می‌شه.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-30T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-30-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-30",
+      "time_tehran": "21:00",
+      "title": "فشار باد لاستیک",
+      "placeholder_media": false,
+      "input": {
+        "text": "امروز یه خودرو با «فشار باد لاستیک» اومد.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-30T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-30-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-30",
+      "time_tehran": "21:45",
+      "title": "فشار باد لاستیک",
+      "placeholder_media": false,
+      "input": {
+        "text": "هر دو هفته و پیش از سفر طولانی، فشار را سرد اندازه بگیر.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-30T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-30-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-30",
+      "time_tehran": "22:15",
+      "title": "فشار باد لاستیک",
+      "placeholder_media": false,
+      "input": {
+        "text": "برای مشاوره رایگان دایرکت بده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-30T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-30-4.jpg"
             }
           }
         ],
