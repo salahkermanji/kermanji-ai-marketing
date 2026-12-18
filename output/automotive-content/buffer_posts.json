@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-17",
-      "time_tehran": "20:30",
-      "title": "کنیستر و سیستم بخار سوخت",
-      "placeholder_media": false,
-      "input": {
-        "text": "۹ تا از ۱۰ مشتری که می‌آن اینجا، این نکته رو نمی‌دونستن.\n\nکنیستر بخار بنزین را جمع می‌کند؛ گرفتگی یا شیر معیوب، بو و خطای EVAP می‌سازد.\nشیر و مسیر بخار را تست کن و از پر کردن بیش از حد باک پرهیز کن.\n\nتا لبه باک سوخت می‌زنی؟\n\nاگه این علامت رو دیدی، همین امروز چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-17T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-17.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-17",
-      "time_tehran": "12:45",
-      "title": "کنیستر و سیستم بخار سوخت",
-      "placeholder_media": false,
-      "input": {
-        "text": "قبل از حرکت، این‌ها رو چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-17T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-17-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-17",
-      "time_tehran": "21:00",
-      "title": "کنیستر و سیستم بخار سوخت",
-      "placeholder_media": false,
-      "input": {
-        "text": "مهم‌ترینش: شیر و مسیر بخار را تست کن و از پر کردن بیش از حد باک پرهیز کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-17T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-17-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-17",
-      "time_tehran": "21:45",
-      "title": "کنیستر و سیستم بخار سوخت",
-      "placeholder_media": false,
-      "input": {
-        "text": "بقیه لیست رو سیو کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-17T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-17-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-17",
-      "time_tehran": "22:15",
-      "title": "کنیستر و سیستم بخار سوخت",
-      "placeholder_media": false,
-      "input": {
-        "text": "اگه این علامت رو دیدی، همین امروز چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-17T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-17-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-18",
       "time_tehran": "20:30",
       "title": "دیاگ و خواندن کد خطا",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-30-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2026-12-31",
+      "time_tehran": "20:30",
+      "title": "سینتتیک، نیمه‌سینتتیک یا معدنی",
+      "placeholder_media": false,
+      "input": {
+        "text": "«سینتتیک، نیمه‌سینتتیک یا معدنی»؛ سه نکته که هیچ‌وقت بهت نگفتن.\n\nروغن سینتتیک پایداری دمایی و مقاومت به اکسید شدن بیشتری دارد و در موتورهای توربو یا پرکار توصیه می‌شود.\nبرای خودروی پرکار یا توربو سینتتیک، و برای موتورهای ساده و کم‌کار همان چیزی که سازنده گفته را انتخاب کن.\n\nسینتتیک می‌ریزی یا نیمه‌سینتتیک؟\n\nاین پست رو برای کسی بفرست که تازه ماشین خریده.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-31T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-31.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2026-12-31",
+      "time_tehran": "12:45",
+      "title": "سینتتیک، نیمه‌سینتتیک یا معدنی",
+      "placeholder_media": false,
+      "input": {
+        "text": "این سرویس چه کاری برای ماشینت می‌کنه؟",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-31T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-31-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2026-12-31",
+      "time_tehran": "21:00",
+      "title": "سینتتیک، نیمه‌سینتتیک یا معدنی",
+      "placeholder_media": false,
+      "input": {
+        "text": "روغن سینتتیک پایداری دمایی و مقاومت به اکسید شدن بیشتری دارد و در موتورهای توربو یا پرکار توصیه می‌شود.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-31T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-31-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2026-12-31",
+      "time_tehran": "21:45",
+      "title": "سینتتیک، نیمه‌سینتتیک یا معدنی",
+      "placeholder_media": false,
+      "input": {
+        "text": "ترکیب دو نوع روغن مختلف بدون تخلیه کامل، کیفیت نهایی را پایین می‌آورد.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-31T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-31-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2026-12-31",
+      "time_tehran": "22:15",
+      "title": "سینتتیک، نیمه‌سینتتیک یا معدنی",
+      "placeholder_media": false,
+      "input": {
+        "text": "این پست رو برای کسی بفرست که تازه ماشین خریده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2026-12-31T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-31-4.jpg"
             }
           }
         ],
