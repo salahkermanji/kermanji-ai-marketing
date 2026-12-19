@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-18",
-      "time_tehran": "20:30",
-      "title": "دیاگ و خواندن کد خطا",
-      "placeholder_media": false,
-      "input": {
-        "text": "این کار رو نکن، حتی اگه تو اینترنت دیده باشی.\n\nدیاگ مسیر عیب‌یابی را کوتاه می‌کند، ولی کد خطا فقط نشانه است نه تشخیص نهایی.\nکد را بخوان، داده زنده را ببین و علت را با تست تأیید کن.\n\nتا حالا کد خطای ماشینت رو خوندی؟\n\nاین ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-18T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-18.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-18",
-      "time_tehran": "12:45",
-      "title": "دیاگ و خواندن کد خطا",
-      "placeholder_media": false,
-      "input": {
-        "text": "این جمله درسته یا غلط؟ «دیاگ و خواندن کد خطا»",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-18T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-18-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-18",
-      "time_tehran": "21:00",
-      "title": "دیاگ و خواندن کد خطا",
-      "placeholder_media": false,
-      "input": {
-        "text": "جواب درست رو تو اسلاید بعدی می‌بینی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-18T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-18-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-18",
-      "time_tehran": "21:45",
-      "title": "دیاگ و خواندن کد خطا",
-      "placeholder_media": false,
-      "input": {
-        "text": "دلیل فنی: دیاگ مسیر عیب‌یابی را کوتاه می‌کند، ولی کد خطا فقط نشانه است نه تشخیص نهایی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-18T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-18-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-18",
-      "time_tehran": "22:15",
-      "title": "دیاگ و خواندن کد خطا",
-      "placeholder_media": false,
-      "input": {
-        "text": "این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-18T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-18-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-19",
       "time_tehran": "20:30",
       "title": "نشتی از پایه فیلتر روغن",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-31-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2027-01-01",
+      "time_tehran": "20:30",
+      "title": "فیلتر کابین و بوی داخل خودرو",
+      "placeholder_media": false,
+      "input": {
+        "text": "دو دقیقه وقت بده، یه هزینه رو حذف کن.\n\nفیلتر کابین گرد و غبار و ذرات را از هوای ورودی می‌گیرد؛ فیلتر کهنه بوی ماندگی و بخار شیشه می‌سازد.\nفیلتر کابین را حداقل سالی یک بار و در شهرهای پرگرد و خاک زودتر تعویض کن.\n\nهوای کابینت بو می‌ده؟\n\nحتماً ذخیره کن و بعداً از ماشین خودت چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-01T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2027-01-01.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2027-01-01",
+      "time_tehran": "12:45",
+      "title": "فیلتر کابین و بوی داخل خودرو",
+      "placeholder_media": false,
+      "input": {
+        "text": "این هفته فقط: بازرسی رایگان.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-01T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-01-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2027-01-01",
+      "time_tehran": "21:00",
+      "title": "فیلتر کابین و بوی داخل خودرو",
+      "placeholder_media": false,
+      "input": {
+        "text": "برای خودروهایی با «فیلتر کابین و بوی داخل خودرو».",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-01T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-01-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2027-01-01",
+      "time_tehran": "21:45",
+      "title": "فیلتر کابین و بوی داخل خودرو",
+      "placeholder_media": false,
+      "input": {
+        "text": "جای محدود؛ دایرکت بده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-01T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-01-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2027-01-01",
+      "time_tehran": "22:15",
+      "title": "فیلتر کابین و بوی داخل خودرو",
+      "placeholder_media": false,
+      "input": {
+        "text": "حتماً ذخیره کن و بعداً از ماشین خودت چک کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-01T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-01-4.jpg"
             }
           }
         ],
