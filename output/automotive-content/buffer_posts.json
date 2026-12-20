@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-19",
-      "time_tehran": "20:30",
-      "title": "نشتی از پایه فیلتر روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "این رو از یه تعمیرکار نشنو، از قطعه‌ش ببین.\n\nواشر پایه فیلتر یا رزوه معیوب، نشتی آرام و افت فشار ایجاد می‌کند.\nپایه و واشر را بازرسی و آب‌بندی را تعویض کن؛ گشتاور را طبق دفترچه ببند.\n\nزیر ماشینت لکه تازه دیدی؟\n\nماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-19T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-19.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-19",
-      "time_tehran": "12:45",
-      "title": "نشتی از پایه فیلتر روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "سه چیز درباره «نشتی از پایه فیلتر روغن» که باید بدونی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-19T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-19-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-19",
-      "time_tehran": "21:00",
-      "title": "نشتی از پایه فیلتر روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "۱) واشر پایه فیلتر یا رزوه معیوب، نشتی آرام و افت فشار ایجاد می‌کند.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-19T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-19-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-19",
-      "time_tehran": "21:45",
-      "title": "نشتی از پایه فیلتر روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "۲) پایه و واشر را بازرسی و آب‌بندی را تعویض کن؛ گشتاور را طبق دفترچه ببند.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-19T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-19-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-19",
-      "time_tehran": "22:15",
-      "title": "نشتی از پایه فیلتر روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "ماشینت رو بیار، ۱۰ دقیقه بازرسی رایگان روی ما.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-19T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-19-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-20",
       "time_tehran": "20:30",
       "title": "سیلندر اصلی ترمز",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-01-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2027-01-02",
+      "time_tehran": "20:30",
+      "title": "رنگ و عمر ضدیخ",
+      "placeholder_media": false,
+      "input": {
+        "text": "«رنگ و عمر ضدیخ» رو تو خونه هم می‌تونی چک کنی؛ این‌طوری.\n\nرنگ نشان‌دهنده نوع فرمولاسیون است و مخلوط کردن دو نوع، رسوب و افت خاصیت می‌آورد.\nهمان نوع مشخص‌شده سازنده را استفاده کن و در بازه توصیه‌شده تعویض کن.\n\nرنگ ضدیخ ماشینت چیه؟\n\nسرویس بعدی‌ات رو از حالا برنامه‌ریزی کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-02T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2027-01-02.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2027-01-02",
+      "time_tehran": "12:45",
+      "title": "رنگ و عمر ضدیخ",
+      "placeholder_media": false,
+      "input": {
+        "text": "این جمله رو زیاد شنیدم...",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-02T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-02-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2027-01-02",
+      "time_tehran": "21:00",
+      "title": "رنگ و عمر ضدیخ",
+      "placeholder_media": false,
+      "input": {
+        "text": "ولی واقعیت اینه: رنگ نشان‌دهنده نوع فرمولاسیون است و مخلوط کردن دو نوع، رسوب و افت خاصیت می‌آورد.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-02T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-02-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2027-01-02",
+      "time_tehran": "21:45",
+      "title": "رنگ و عمر ضدیخ",
+      "placeholder_media": false,
+      "input": {
+        "text": "همان نوع مشخص‌شده سازنده را استفاده کن و در بازه توصیه‌شده تعویض کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-02T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-02-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2027-01-02",
+      "time_tehran": "22:15",
+      "title": "رنگ و عمر ضدیخ",
+      "placeholder_media": false,
+      "input": {
+        "text": "سرویس بعدی‌ات رو از حالا برنامه‌ریزی کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-02T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-02-4.jpg"
             }
           }
         ],
