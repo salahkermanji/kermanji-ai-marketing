@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-20",
-      "time_tehran": "20:30",
-      "title": "سیلندر اصلی ترمز",
-      "placeholder_media": false,
-      "input": {
-        "text": "این اشتباه کوچیک، موتور رو خسته می‌کنه.\n\nسیلندر اصلی معیوب، فشار ترمز را نگه نمی‌دارد و پدال به‌تدریج پایین می‌رود.\nنشتی داخلی را تست کن و سیلندر یا کیت تعمیر را تعویض کن.\n\nپدال ترمزت وقتی نگه می‌داری پایین می‌ره؟\n\nبرای دیدن پشت صحنه، ما رو دنبال کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-20T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-20.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-20",
-      "time_tehran": "12:45",
-      "title": "سیلندر اصلی ترمز",
-      "placeholder_media": false,
-      "input": {
-        "text": "این هشدار رو جدی بگیر: با پدال رفته، رانندگی در ترافیک خطر جدی است.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-20T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-20-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-20",
-      "time_tehran": "21:00",
-      "title": "سیلندر اصلی ترمز",
-      "placeholder_media": false,
-      "input": {
-        "text": "نشتی داخلی را تست کن و سیلندر یا کیت تعمیر را تعویض کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-20T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-20-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-20",
-      "time_tehran": "21:45",
-      "title": "سیلندر اصلی ترمز",
-      "placeholder_media": false,
-      "input": {
-        "text": "برای بررسی فوری، دایرکت بده.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-20T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-20-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-20",
-      "time_tehran": "22:15",
-      "title": "سیلندر اصلی ترمز",
-      "placeholder_media": false,
-      "input": {
-        "text": "برای دیدن پشت صحنه، ما رو دنبال کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-20T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-20-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-21",
       "time_tehran": "20:30",
       "title": "سنسور جریان هوا",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-02-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2027-01-03",
+      "time_tehran": "20:30",
+      "title": "آج و ترک لاستیک",
+      "placeholder_media": false,
+      "input": {
+        "text": "اگه «آج و ترک لاستیک» رو اشتباه انتخاب کنی، بعداً پشیمون می‌شی.\n\nآج کم، تخلیه آب را مختل می‌کند و ترک دیواره خطر ترکیدگی را بالا می‌برد.\nعمق آج و تاریخ تولید لاستیک را چک کن و لاستیک ترک‌خورده را کنار بگذار.\n\nلاستیکت چند سالشه؟\n\nبرای مشاوره رایگان دایرکت بده.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-03T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2027-01-03.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2027-01-03",
+      "time_tehran": "12:45",
+      "title": "آج و ترک لاستیک",
+      "placeholder_media": false,
+      "input": {
+        "text": "صبح ما با این شروع می‌شه.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-03T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-03-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2027-01-03",
+      "time_tehran": "21:00",
+      "title": "آج و ترک لاستیک",
+      "placeholder_media": false,
+      "input": {
+        "text": "امروز یه خودرو با «آج و ترک لاستیک» اومد.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-03T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-03-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2027-01-03",
+      "time_tehran": "21:45",
+      "title": "آج و ترک لاستیک",
+      "placeholder_media": false,
+      "input": {
+        "text": "عمق آج و تاریخ تولید لاستیک را چک کن و لاستیک ترک‌خورده را کنار بگذار.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-03T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-03-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2027-01-03",
+      "time_tehran": "22:15",
+      "title": "آج و ترک لاستیک",
+      "placeholder_media": false,
+      "input": {
+        "text": "برای مشاوره رایگان دایرکت بده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-03T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-03-4.jpg"
             }
           }
         ],
