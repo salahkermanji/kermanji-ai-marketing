@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-21",
-      "time_tehran": "20:30",
-      "title": "سنسور جریان هوا",
-      "placeholder_media": false,
-      "input": {
-        "text": "«سنسور جریان هوا»؛ سه نکته که هیچ‌وقت بهت نگفتن.\n\nسنسور هوا مقدار هوای ورودی را می‌سنجد و آلودگی آن، نسبت سوخت را خراب می‌کند.\nبا اسپری مخصوص سنسور تمیز کن و در صورت خرابی تعویض کن.\n\nسنسور هوای ماشینت تمیز شده؟\n\nاگه این علامت رو دیدی، همین امروز چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-21T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-21.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-21",
-      "time_tehran": "12:45",
-      "title": "سنسور جریان هوا",
-      "placeholder_media": false,
-      "input": {
-        "text": "قبل از حرکت، این‌ها رو چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-21T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-21-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-21",
-      "time_tehran": "21:00",
-      "title": "سنسور جریان هوا",
-      "placeholder_media": false,
-      "input": {
-        "text": "مهم‌ترینش: با اسپری مخصوص سنسور تمیز کن و در صورت خرابی تعویض کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-21T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-21-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-21",
-      "time_tehran": "21:45",
-      "title": "سنسور جریان هوا",
-      "placeholder_media": false,
-      "input": {
-        "text": "بقیه لیست رو سیو کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-21T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-21-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-21",
-      "time_tehran": "22:15",
-      "title": "سنسور جریان هوا",
-      "placeholder_media": false,
-      "input": {
-        "text": "اگه این علامت رو دیدی، همین امروز چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-21T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-21-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-22",
       "time_tehran": "20:30",
       "title": "سنسور و گیج سطح روغن",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-03-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2027-01-04",
+      "time_tehran": "20:30",
+      "title": "استاندارد API و تأییدیه سازنده",
+      "placeholder_media": false,
+      "input": {
+        "text": "تصمیم امروزت، هزینه فردات رو مشخص می‌کنه.\n\nاستاندارد API و تأییدیه سازنده نشان می‌دهد روغن برای موتور، کاتالیست و توربوی همان خودرو آزمون شده است.\nقبل از خرید، کد تأییدیه روی بطری را با دفترچه خودرو تطبیق بده.\n\nکد تأییدیه روغن خودت رو می‌دونی؟\n\nاین پست رو برای کسی بفرست که تازه ماشین خریده.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-04T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2027-01-04.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2027-01-04",
+      "time_tehran": "12:45",
+      "title": "استاندارد API و تأییدیه سازنده",
+      "placeholder_media": false,
+      "input": {
+        "text": "این سرویس چه کاری برای ماشینت می‌کنه؟",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-04T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-04-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2027-01-04",
+      "time_tehran": "21:00",
+      "title": "استاندارد API و تأییدیه سازنده",
+      "placeholder_media": false,
+      "input": {
+        "text": "استاندارد API و تأییدیه سازنده نشان می‌دهد روغن برای موتور، کاتالیست و توربوی همان خودرو آزمون شده است.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-04T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-04-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2027-01-04",
+      "time_tehran": "21:45",
+      "title": "استاندارد API و تأییدیه سازنده",
+      "placeholder_media": false,
+      "input": {
+        "text": "روغن با گرید درست ولی بدون تأییدیه، انتخاب کامل و امنی نیست.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-04T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-04-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2027-01-04",
+      "time_tehran": "22:15",
+      "title": "استاندارد API و تأییدیه سازنده",
+      "placeholder_media": false,
+      "input": {
+        "text": "این پست رو برای کسی بفرست که تازه ماشین خریده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-04T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-04-4.jpg"
             }
           }
         ],
