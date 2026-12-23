@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-22",
-      "time_tehran": "20:30",
-      "title": "سنسور و گیج سطح روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "دو دقیقه وقت بده، یه هزینه رو حذف کن.\n\nسنسور سطح خراب، هشدار اشتباه یا هشدار دیرهنگام می‌دهد و اعتماد به داشبورد را کم می‌کند.\nسطح را دستی با گیج تأیید کن و در صورت اختلاف، سنسور را بررسی کن.\n\nهشدار روغن داشبوردت تا حالا روشن شده؟\n\nاین ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-22T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-22.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-22",
-      "time_tehran": "12:45",
-      "title": "سنسور و گیج سطح روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "این جمله درسته یا غلط؟ «سنسور و گیج سطح روغن»",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-22T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-22-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-22",
-      "time_tehran": "21:00",
-      "title": "سنسور و گیج سطح روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "جواب درست رو تو اسلاید بعدی می‌بینی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-22T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-22-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-22",
-      "time_tehran": "21:45",
-      "title": "سنسور و گیج سطح روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "دلیل فنی: سنسور سطح خراب، هشدار اشتباه یا هشدار دیرهنگام می‌دهد و اعتماد به داشبورد را کم می‌کند.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-22T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-22-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-22",
-      "time_tehran": "22:15",
-      "title": "سنسور و گیج سطح روغن",
-      "placeholder_media": false,
-      "input": {
-        "text": "این ویدیو رو سیو کن؛ روزی بهش نیاز پیدا می‌کنی.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-22T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-22-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-23",
       "time_tehran": "20:30",
       "title": "صدای جاده و یاتاقان چرخ",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-04-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2027-01-05",
+      "time_tehran": "20:30",
+      "title": "فیلتر بنزین و افت شتاب",
+      "placeholder_media": false,
+      "input": {
+        "text": "«فیلتر بنزین و افت شتاب» یعنی یه قلم هزینه که از قبل قابل پیشگیریه.\n\nفیلتر سوخت ذرات و آب معلق را نگه می‌دارد؛ گرفتگی آن فشار سوخت را کم می‌کند.\nدر فاصله‌های پیشنهادی سازنده یا هنگام افت فشار سوخت تعویض کن.\n\nفیلتر بنزینت کی عوض شده؟\n\nحتماً ذخیره کن و بعداً از ماشین خودت چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-05T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2027-01-05.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2027-01-05",
+      "time_tehran": "12:45",
+      "title": "فیلتر بنزین و افت شتاب",
+      "placeholder_media": false,
+      "input": {
+        "text": "این هفته فقط: بازرسی رایگان.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-05T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-05-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2027-01-05",
+      "time_tehran": "21:00",
+      "title": "فیلتر بنزین و افت شتاب",
+      "placeholder_media": false,
+      "input": {
+        "text": "برای خودروهایی با «فیلتر بنزین و افت شتاب».",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-05T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-05-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2027-01-05",
+      "time_tehran": "21:45",
+      "title": "فیلتر بنزین و افت شتاب",
+      "placeholder_media": false,
+      "input": {
+        "text": "جای محدود؛ دایرکت بده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-05T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-05-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2027-01-05",
+      "time_tehran": "22:15",
+      "title": "فیلتر بنزین و افت شتاب",
+      "placeholder_media": false,
+      "input": {
+        "text": "حتماً ذخیره کن و بعداً از ماشین خودت چک کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-05T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-05-4.jpg"
             }
           }
         ],
