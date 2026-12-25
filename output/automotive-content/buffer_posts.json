@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-24",
-      "time_tehran": "20:30",
-      "title": "سرریز مخزن و بخار",
-      "placeholder_media": false,
-      "input": {
-        "text": "اگه «سرریز مخزن و بخار» رو اشتباه انتخاب کنی، بعداً پشیمون می‌شی.\n\nسرریز مخزن معمولاً از درب معیوب، هوا در سیستم یا واشر سرسیلندر می‌آید.\nدرب و فشار سیستم را تست کن و علت را قبل از سفر پیدا کن.\n\nبخار از کاپوتت بلند شده؟\n\nبرای دیدن پشت صحنه، ما رو دنبال کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-24T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-24.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-24",
-      "time_tehran": "12:45",
-      "title": "سرریز مخزن و بخار",
-      "placeholder_media": false,
-      "input": {
-        "text": "این هشدار رو جدی بگیر: افزودن مایع بدون رفع علت، مشکل را به موتور منتقل می‌کند.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-24T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-24-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-24",
-      "time_tehran": "21:00",
-      "title": "سرریز مخزن و بخار",
-      "placeholder_media": false,
-      "input": {
-        "text": "درب و فشار سیستم را تست کن و علت را قبل از سفر پیدا کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-24T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-24-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-24",
-      "time_tehran": "21:45",
-      "title": "سرریز مخزن و بخار",
-      "placeholder_media": false,
-      "input": {
-        "text": "برای بررسی فوری، دایرکت بده.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-24T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-24-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-24",
-      "time_tehran": "22:15",
-      "title": "سرریز مخزن و بخار",
-      "placeholder_media": false,
-      "input": {
-        "text": "برای دیدن پشت صحنه، ما رو دنبال کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-24T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-24-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-25",
       "time_tehran": "20:30",
       "title": "لرزش موتور و کد میس‌فایر",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-06-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2027-01-07",
+      "time_tehran": "20:30",
+      "title": "روغن ترمز و نقطه جوش",
+      "placeholder_media": false,
+      "input": {
+        "text": "اگه ماشینت صبح‌ها بد استارت می‌خوره، این ویدیو برای توئه.\n\nروغن ترمز آب جذب می‌کند و نقطه جوش پایین می‌آید؛ در ترمزهای پیوسته حباب بخار و افت ترمز رخ می‌دهد.\nروغن ترمز را در بازه زمانی توصیه‌شده تعویض و سیستم را هواگیری کن.\n\nپدالت نرم شده؟\n\nبرای مشاوره رایگان دایرکت بده.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-07T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2027-01-07.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2027-01-07",
+      "time_tehran": "12:45",
+      "title": "روغن ترمز و نقطه جوش",
+      "placeholder_media": false,
+      "input": {
+        "text": "صبح ما با این شروع می‌شه.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-07T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-07-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2027-01-07",
+      "time_tehran": "21:00",
+      "title": "روغن ترمز و نقطه جوش",
+      "placeholder_media": false,
+      "input": {
+        "text": "امروز یه خودرو با «روغن ترمز و نقطه جوش» اومد.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-07T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-07-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2027-01-07",
+      "time_tehran": "21:45",
+      "title": "روغن ترمز و نقطه جوش",
+      "placeholder_media": false,
+      "input": {
+        "text": "روغن ترمز را در بازه زمانی توصیه‌شده تعویض و سیستم را هواگیری کن.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-07T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-07-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2027-01-07",
+      "time_tehran": "22:15",
+      "title": "روغن ترمز و نقطه جوش",
+      "placeholder_media": false,
+      "input": {
+        "text": "برای مشاوره رایگان دایرکت بده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-07T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-07-4.jpg"
             }
           }
         ],
