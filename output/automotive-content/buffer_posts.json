@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-25",
-      "time_tehran": "20:30",
-      "title": "لرزش موتور و کد میس‌فایر",
-      "placeholder_media": false,
-      "input": {
-        "text": "تصمیم امروزت، هزینه فردات رو مشخص می‌کنه.\n\nمیس‌فایر یعنی احتراق در یک سیلندر رخ نمی‌دهد؛ شمع، کویل یا انژکتور مقصر است.\nکد خطا را بخوان و شمع و کویل همان سیلندر را تست کن.\n\nچراغ چک ماشینت چشمک می‌زند؟\n\nاگه این علامت رو دیدی، همین امروز چک کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #فیلتر_هوا #فیلتر_کابین #مصرف_سوخت #سرویس_خودرو #فیلتر_بنزین",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-25T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-25.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-25",
-      "time_tehran": "12:45",
-      "title": "لرزش موتور و کد میس‌فایر",
-      "placeholder_media": false,
-      "input": {
-        "text": "قبل از حرکت، این‌ها رو چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-25T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-25-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-25",
-      "time_tehran": "21:00",
-      "title": "لرزش موتور و کد میس‌فایر",
-      "placeholder_media": false,
-      "input": {
-        "text": "مهم‌ترینش: کد خطا را بخوان و شمع و کویل همان سیلندر را تست کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-25T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-25-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-25",
-      "time_tehran": "21:45",
-      "title": "لرزش موتور و کد میس‌فایر",
-      "placeholder_media": false,
-      "input": {
-        "text": "بقیه لیست رو سیو کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-25T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-25-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-25",
-      "time_tehran": "22:15",
-      "title": "لرزش موتور و کد میس‌فایر",
-      "placeholder_media": false,
-      "input": {
-        "text": "اگه این علامت رو دیدی، همین امروز چک کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-25T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-25-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-26",
       "time_tehran": "20:30",
       "title": "پیچ تخلیه و واشر مسی",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-07-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2027-01-08",
+      "time_tehran": "20:30",
+      "title": "تسمه تایم و فاصله تعویض",
+      "placeholder_media": false,
+      "input": {
+        "text": "همین یه نکته، خیلی از سرویس‌های اضافی رو ازت می‌گیره.\n\nپاره شدن تسمه تایم در موتورهای مدل قدیمی، برخورد سوپاپ و پیستون و تعمیر سنگین را به دنبال دارد.\nفاصله تعویض سازنده را رعایت کن و تسمه، تسمه‌سفت‌کن و واترپمپ را با هم بررسی کن.\n\nتسمه تایم ماشینت کی عوض شده؟\n\nاین پست رو برای کسی بفرست که تازه ماشین خریده.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #نگهداری_خودرو #لاستیک #باتری_خودرو #معاینه_فنی #چکلیست_سفر",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-08T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2027-01-08.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2027-01-08",
+      "time_tehran": "12:45",
+      "title": "تسمه تایم و فاصله تعویض",
+      "placeholder_media": false,
+      "input": {
+        "text": "این سرویس چه کاری برای ماشینت می‌کنه؟",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-08T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-08-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2027-01-08",
+      "time_tehran": "21:00",
+      "title": "تسمه تایم و فاصله تعویض",
+      "placeholder_media": false,
+      "input": {
+        "text": "پاره شدن تسمه تایم در موتورهای مدل قدیمی، برخورد سوپاپ و پیستون و تعمیر سنگین را به دنبال دارد.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-08T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-08-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2027-01-08",
+      "time_tehran": "21:45",
+      "title": "تسمه تایم و فاصله تعویض",
+      "placeholder_media": false,
+      "input": {
+        "text": "تعویض فقط تسمه بدون تسمه‌سفت‌کن، ریسک را کامل حذف نمی‌کند.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-08T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-08-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2027-01-08",
+      "time_tehran": "22:15",
+      "title": "تسمه تایم و فاصله تعویض",
+      "placeholder_media": false,
+      "input": {
+        "text": "این پست رو برای کسی بفرست که تازه ماشین خریده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-08T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-08-4.jpg"
             }
           }
         ],
