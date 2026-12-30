@@ -4,149 +4,6 @@
     {
       "kind": "reel",
       "slot": "reel",
-      "date": "2026-12-29",
-      "time_tehran": "20:30",
-      "title": "مایع خنک‌کننده و جوش آوردن",
-      "placeholder_media": false,
-      "input": {
-        "text": "این رو از یه تعمیرکار نشنو، از قطعه‌ش ببین.\n\nضدیخ نقطه جوش را بالا و نقطه انجماد را پایین می‌برد و از زنگ‌زدگی مسیر جلوگیری می‌کند.\nسطح و غلظت را چک کن و نشتی را قبل از سفر پیدا کن.\n\nسطح مخزن ضدیخ رو چک می‌کنی؟\n\nسرویس بعدی‌ات رو از حالا برنامه‌ریزی کن.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #ضدیخ #روغن_ترمز #سیالات_خودرو #جوش_آوردن_خودرو #ترمز",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-29T17:00:00.000Z",
-        "assets": [
-          {
-            "video": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2026-12-29.mp4",
-              "metadata": {
-                "thumbnailOffset": 1500
-              }
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "reel",
-            "shouldShareToFeed": true
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-1",
-      "date": "2026-12-29",
-      "time_tehran": "12:45",
-      "title": "مایع خنک‌کننده و جوش آوردن",
-      "placeholder_media": false,
-      "input": {
-        "text": "این جمله رو زیاد شنیدم...",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-29T09:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-29-1.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-2",
-      "date": "2026-12-29",
-      "time_tehran": "21:00",
-      "title": "مایع خنک‌کننده و جوش آوردن",
-      "placeholder_media": false,
-      "input": {
-        "text": "ولی واقعیت اینه: ضدیخ نقطه جوش را بالا و نقطه انجماد را پایین می‌برد و از زنگ‌زدگی مسیر جلوگیری می‌کند.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-29T17:30:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-29-2.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-3",
-      "date": "2026-12-29",
-      "time_tehran": "21:45",
-      "title": "مایع خنک‌کننده و جوش آوردن",
-      "placeholder_media": false,
-      "input": {
-        "text": "سطح و غلظت را چک کن و نشتی را قبل از سفر پیدا کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-29T18:15:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-29-3.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "story",
-      "slot": "story-4",
-      "date": "2026-12-29",
-      "time_tehran": "22:15",
-      "title": "مایع خنک‌کننده و جوش آوردن",
-      "placeholder_media": false,
-      "input": {
-        "text": "سرویس بعدی‌ات رو از حالا برنامه‌ریزی کن.",
-        "channelId": "CHANNEL_ID",
-        "schedulingType": "automatic",
-        "mode": "customScheduled",
-        "dueAt": "2026-12-29T18:45:00.000Z",
-        "assets": [
-          {
-            "image": {
-              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2026-12-29-4.jpg"
-            }
-          }
-        ],
-        "metadata": {
-          "instagram": {
-            "type": "story",
-            "shouldShareToFeed": false
-          }
-        }
-      }
-    },
-    {
-      "kind": "reel",
-      "slot": "reel",
       "date": "2026-12-30",
       "time_tehran": "20:30",
       "title": "فشار باد لاستیک",
@@ -1992,6 +1849,149 @@
           {
             "image": {
               "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-11-4.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "reel",
+      "slot": "reel",
+      "date": "2027-01-12",
+      "time_tehran": "20:30",
+      "title": "بوی بنزین در روغن موتور",
+      "placeholder_media": false,
+      "input": {
+        "text": "ماشین سالم یعنی همین جزئیات؛ با من ببین.\n\nبوی بنزین در روغن یعنی سوخت به کارتل نفوذ کرده و لایه محافظ روغن را رقیق کرده است.\nسریع روغن و فیلتر را عوض کن و علت را با تست کمپرس و بررسی انژکتور پیدا کن.\n\nبوی بنزین زیر کاپوت حس می‌کنی؟\n\nاین پست رو برای کسی بفرست که تازه ماشین خریده.\n\n#KermanjiAutoCare #AutoService_Kermanji #تعویض_روغن #روغن_موتور #سرویس_دوره‌ای #فیلتر_روغن #نگهداری_خودرو",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-12T17:00:00.000Z",
+        "assets": [
+          {
+            "video": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/reels/2027-01-12.mp4",
+              "metadata": {
+                "thumbnailOffset": 1500
+              }
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "reel",
+            "shouldShareToFeed": true
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-1",
+      "date": "2027-01-12",
+      "time_tehran": "12:45",
+      "title": "بوی بنزین در روغن موتور",
+      "placeholder_media": false,
+      "input": {
+        "text": "این سرویس چه کاری برای ماشینت می‌کنه؟",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-12T09:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-12-1.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-2",
+      "date": "2027-01-12",
+      "time_tehran": "21:00",
+      "title": "بوی بنزین در روغن موتور",
+      "placeholder_media": false,
+      "input": {
+        "text": "بوی بنزین در روغن یعنی سوخت به کارتل نفوذ کرده و لایه محافظ روغن را رقیق کرده است.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-12T17:30:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-12-2.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-3",
+      "date": "2027-01-12",
+      "time_tehran": "21:45",
+      "title": "بوی بنزین در روغن موتور",
+      "placeholder_media": false,
+      "input": {
+        "text": "با روغن رقیق‌شده رانندگی نکن؛ سایش یاتاقان‌ها سریع شروع می‌شود.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-12T18:15:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-12-3.jpg"
+            }
+          }
+        ],
+        "metadata": {
+          "instagram": {
+            "type": "story",
+            "shouldShareToFeed": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "story",
+      "slot": "story-4",
+      "date": "2027-01-12",
+      "time_tehran": "22:15",
+      "title": "بوی بنزین در روغن موتور",
+      "placeholder_media": false,
+      "input": {
+        "text": "این پست رو برای کسی بفرست که تازه ماشین خریده.",
+        "channelId": "CHANNEL_ID",
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": "2027-01-12T18:45:00.000Z",
+        "assets": [
+          {
+            "image": {
+              "url": "https://raw.githubusercontent.com/salahkermanji/kermanji-ai-marketing/main/media/stories/2027-01-12-4.jpg"
             }
           }
         ],
